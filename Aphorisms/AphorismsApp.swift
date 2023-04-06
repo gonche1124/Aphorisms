@@ -11,7 +11,7 @@ import SwiftUI
 struct AphorismsApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplitView()
         }
     }
 }
