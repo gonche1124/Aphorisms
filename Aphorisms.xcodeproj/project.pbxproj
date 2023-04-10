@@ -46,7 +46,6 @@
 		8A48B46829DE845600EF949F = {
 			isa = PBXGroup;
 			children = (
-				8A48B48B29DE99ED00EF949F /* TopicList.swift */,
 				8A48B47329DE845600EF949F /* Aphorisms */,
 				8A48B47229DE845600EF949F /* Products */,
 			);
@@ -63,6 +62,7 @@
 		8A48B47329DE845600EF949F /* Aphorisms */ = {
 			isa = PBXGroup;
 			children = (
+				8A48B48B29DE99ED00EF949F /* TopicList.swift */,
 				8A48B47429DE845600EF949F /* AphorismsApp.swift */,
 				8A48B47629DE845600EF949F /* SplitView.swift */,
 				8A48B47829DE845900EF949F /* Assets.xcassets */,

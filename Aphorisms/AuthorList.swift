@@ -11,8 +11,13 @@ struct AuthorList: View {
     var body: some View {
         List{
             ForEach(1..<100){ num in
-                Text("Author number \(num)")
+                NavigationLink(value: num){
+                    Text("Author number \(num)")
+                }
             }
+        }
+        .navigationDestination(for: Int.self){ sele in
+            QuoteList()
         }
     }
 }

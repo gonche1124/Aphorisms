@@ -10,9 +10,14 @@ import SwiftUI
 struct TopicList: View {
     var body: some View {
         List{
-            ForEach(1..<50){ num in
-                Text("Topic \(num)")
+            ForEach(1..<100){ num in
+                NavigationLink(value: num){
+                    Text("Theme number \(num)")
+                }
             }
+        }
+        .navigationDestination(for: Int.self){ sele in
+            QuoteList()
         }
         
     }
