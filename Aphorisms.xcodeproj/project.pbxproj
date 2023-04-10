@@ -12,6 +12,10 @@
 		8A48B47929DE845900EF949F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8A48B47829DE845900EF949F /* Assets.xcassets */; };
 		8A48B47D29DE845900EF949F /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8A48B47C29DE845900EF949F /* Preview Assets.xcassets */; };
 		8A48B48429DE863A00EF949F /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48329DE863A00EF949F /* SidebarView.swift */; };
+		8A48B48629DE88EB00EF949F /* StackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48529DE88EB00EF949F /* StackView.swift */; };
+		8A48B48829DE8D6D00EF949F /* QuoteList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48729DE8D6D00EF949F /* QuoteList.swift */; };
+		8A48B48A29DE992900EF949F /* AuthorList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48929DE992900EF949F /* AuthorList.swift */; };
+		8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48B29DE99ED00EF949F /* TopicList.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -22,6 +26,10 @@
 		8A48B47A29DE845900EF949F /* Aphorisms.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Aphorisms.entitlements; sourceTree = "<group>"; };
 		8A48B47C29DE845900EF949F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		8A48B48329DE863A00EF949F /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		8A48B48529DE88EB00EF949F /* StackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StackView.swift; sourceTree = "<group>"; };
+		8A48B48729DE8D6D00EF949F /* QuoteList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteList.swift; sourceTree = "<group>"; };
+		8A48B48929DE992900EF949F /* AuthorList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorList.swift; sourceTree = "<group>"; };
+		8A48B48B29DE99ED00EF949F /* TopicList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicList.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -38,6 +46,7 @@
 		8A48B46829DE845600EF949F = {
 			isa = PBXGroup;
 			children = (
+				8A48B48B29DE99ED00EF949F /* TopicList.swift */,
 				8A48B47329DE845600EF949F /* Aphorisms */,
 				8A48B47229DE845600EF949F /* Products */,
 			);
@@ -60,6 +69,9 @@
 				8A48B47A29DE845900EF949F /* Aphorisms.entitlements */,
 				8A48B47B29DE845900EF949F /* Preview Content */,
 				8A48B48329DE863A00EF949F /* SidebarView.swift */,
+				8A48B48529DE88EB00EF949F /* StackView.swift */,
+				8A48B48729DE8D6D00EF949F /* QuoteList.swift */,
+				8A48B48929DE992900EF949F /* AuthorList.swift */,
 			);
 			path = Aphorisms;
 			sourceTree = "<group>";
@@ -142,9 +154,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8A48B48829DE8D6D00EF949F /* QuoteList.swift in Sources */,
 				8A48B47729DE845600EF949F /* SplitView.swift in Sources */,
 				8A48B47529DE845600EF949F /* AphorismsApp.swift in Sources */,
 				8A48B48429DE863A00EF949F /* SidebarView.swift in Sources */,
+				8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */,
+				8A48B48A29DE992900EF949F /* AuthorList.swift in Sources */,
+				8A48B48629DE88EB00EF949F /* StackView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

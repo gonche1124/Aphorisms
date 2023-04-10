@@ -7,11 +7,34 @@
 
 import SwiftUI
 
+
+//REFACTOR
+enum NavItem:Hashable {
+    case AllQuotes, Favorites, Authors, Themes, Tags
+}
+//REFACTOR
+
+
 struct SidebarView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        
+        List{
+            Section("Library"){
+                Text("Library")
+                Text("Authors")
+                Text("Themes")
+                Text("Favorites")
+            }
+            Section("Tags"){
+                ForEach(1..<35){ num in
+                    Text("Tags: \(num)")
+                }
+            }
+        }
+        
     }
 }
+
 
 struct SidebarView_Previews: PreviewProvider {
     static var previews: some View {

@@ -10,15 +10,11 @@ import SwiftUI
 struct SplitView: View {
     var body: some View {
         
-        NavigationSplitView(sidebar: {}, detail: {})
-        
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundColor(.accentColor)
-            Text("Hello, world!!")
-        }
-        .padding()
+        NavigationSplitView(sidebar: {
+            SidebarView()
+        }, detail: {
+            StackView()
+        })
     }
 }
 
