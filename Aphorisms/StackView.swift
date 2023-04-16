@@ -8,19 +8,42 @@
 import SwiftUI
 
 struct StackView: View {
+    
+    @Binding var selectedSideItem:NavItem?
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundColor(.accentColor)
-            Text("Hello, world!!")
+        NavigationStack{
+            Group{
+                if let selection = selectedSideItem{
+                    switch selection {
+                    case .AllQuotes:
+                        QuoteList()
+                    case .Authors:
+                        AuthorList()
+                    case .Themes:
+                        TopicList()
+                    case .FilteredQuotes(let predicate):
+                        QuoteList(myString:predicate.description)
+                    default:
+                        Text("Empty View of invalid case")
+                    }
+                }
+                else{
+                    Text("Select an item from the left")
+                }
+            }
+            .navigationDestination(for: Theme.self){ test in
+                    QuoteList(myString: test.quotePredicate.description)
+            }
+            .navigationDestination(for: Author.self){ test in
+                    QuoteList(myString: test.quotePredicate.description)
+            }
         }
-        .padding()
     }
 }
 
 struct StackView_Previews: PreviewProvider {
     static var previews: some View {
-        StackView()
+        StackView(selectedSideItem: .constant(.AllQuotes))
     }
 }

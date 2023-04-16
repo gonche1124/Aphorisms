@@ -8,18 +8,33 @@
 import SwiftUI
 
 struct SplitView: View {
+    
+    @State var selection:NavItem? = nil
+    
     var body: some View {
         
         NavigationSplitView(sidebar: {
-            SidebarView()
+            SidebarView(currentSelection: $selection)
         }, detail: {
-            StackView()
+            StackView(selectedSideItem: $selection)
+                
         })
+        .toolbar{
+            ToolbarItem(placement: .primaryAction){
+                Button(action: {print("Push me")}){
+                    Label("Add Quote", systemImage: "plus")
+                }
+            }
+        }
     }
 }
 
+
+// MARK: - Preview
 struct SplitView_Previews: PreviewProvider {
     static var previews: some View {
-        SplitView()
+       
+        SplitView(selection: .AllQuotes)
+        
     }
 }

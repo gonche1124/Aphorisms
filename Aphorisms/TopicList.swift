@@ -8,18 +8,21 @@
 import SwiftUI
 
 struct TopicList: View {
+    
+    let testCases:[Theme] = (1..<100).map{Theme(name: "Theme number \($0)")}
+    
+    @State private var searchText = ""
+    
     var body: some View {
         List{
-            ForEach(1..<100){ num in
-                NavigationLink(value: num){
-                    Text("Theme number \(num)")
+            ForEach(testCases){ theme in
+                NavigationLink(value: theme){
+                    Text(theme.name)
                 }
             }
         }
-        .navigationDestination(for: Int.self){ sele in
-            QuoteList()
-        }
-        
+        .searchable(text: $searchText, prompt: "Search for Theme")
+        .navigationTitle("Themes")
     }
 }
 

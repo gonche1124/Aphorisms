@@ -16,6 +16,9 @@
 		8A48B48829DE8D6D00EF949F /* QuoteList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48729DE8D6D00EF949F /* QuoteList.swift */; };
 		8A48B48A29DE992900EF949F /* AuthorList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48929DE992900EF949F /* AuthorList.swift */; };
 		8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48B29DE99ED00EF949F /* TopicList.swift */; };
+		8A48B49029E39C7000EF949F /* NavigationElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48F29E39C7000EF949F /* NavigationElement.swift */; };
+		8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */; };
+		8AE6171A29E90F6F004FF3BC /* SingleQuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* SingleQuoteView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,6 +33,9 @@
 		8A48B48729DE8D6D00EF949F /* QuoteList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteList.swift; sourceTree = "<group>"; };
 		8A48B48929DE992900EF949F /* AuthorList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorList.swift; sourceTree = "<group>"; };
 		8A48B48B29DE99ED00EF949F /* TopicList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicList.swift; sourceTree = "<group>"; };
+		8A48B48F29E39C7000EF949F /* NavigationElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationElement.swift; sourceTree = "<group>"; };
+		8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarLabel.swift; sourceTree = "<group>"; };
+		8AE6171929E90F6F004FF3BC /* SingleQuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SingleQuoteView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -69,9 +75,12 @@
 				8A48B47A29DE845900EF949F /* Aphorisms.entitlements */,
 				8A48B47B29DE845900EF949F /* Preview Content */,
 				8A48B48329DE863A00EF949F /* SidebarView.swift */,
+				8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */,
 				8A48B48529DE88EB00EF949F /* StackView.swift */,
 				8A48B48729DE8D6D00EF949F /* QuoteList.swift */,
 				8A48B48929DE992900EF949F /* AuthorList.swift */,
+				8A48B48F29E39C7000EF949F /* NavigationElement.swift */,
+				8AE6171929E90F6F004FF3BC /* SingleQuoteView.swift */,
 			);
 			path = Aphorisms;
 			sourceTree = "<group>";
@@ -157,8 +166,11 @@
 				8A48B48829DE8D6D00EF949F /* QuoteList.swift in Sources */,
 				8A48B47729DE845600EF949F /* SplitView.swift in Sources */,
 				8A48B47529DE845600EF949F /* AphorismsApp.swift in Sources */,
+				8AE6171A29E90F6F004FF3BC /* SingleQuoteView.swift in Sources */,
 				8A48B48429DE863A00EF949F /* SidebarView.swift in Sources */,
+				8A48B49029E39C7000EF949F /* NavigationElement.swift in Sources */,
 				8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */,
+				8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */,
 				8A48B48A29DE992900EF949F /* AuthorList.swift in Sources */,
 				8A48B48629DE88EB00EF949F /* StackView.swift in Sources */,
 			);

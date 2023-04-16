@@ -8,17 +8,21 @@
 import SwiftUI
 
 struct AuthorList: View {
+    
+    let testCases:[Author] = (1..<100).map{Author(name: "\($0)")}
+    
+    @State private var searchText = ""
+    
     var body: some View {
         List{
-            ForEach(1..<100){ num in
-                NavigationLink(value: num){
-                    Text("Author number \(num)")
+            ForEach(testCases){ author in
+                NavigationLink(value: author){
+                    Text("Author number: \(author.name)")
                 }
             }
         }
-        .navigationDestination(for: Int.self){ sele in
-            QuoteList()
-        }
+        .searchable(text: $searchText, prompt: "Search for Author")
+        .navigationTitle("Authors")
     }
 }
 
