@@ -11,6 +11,8 @@ struct SplitView: View {
     
     @State var selection:NavItem? = nil
     
+    
+    
     var body: some View {
         
         NavigationSplitView(sidebar: {
@@ -21,9 +23,10 @@ struct SplitView: View {
         })
         .toolbar{
             ToolbarItem(placement: .primaryAction){
-                Button(action: {print("Push me")}){
+                Button(action: {print("")}){
                     Label("Add Quote", systemImage: "plus")
                 }
+               
             }
         }
     }
