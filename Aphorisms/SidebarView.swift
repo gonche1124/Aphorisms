@@ -42,6 +42,8 @@ struct SidebarView: View {
 
 struct SidebarView_Previews: PreviewProvider {
     static var previews: some View {
-        SidebarView(currentSelection: .constant(.AllQuotes))
+        NavigationStack{
+            SidebarView(currentSelection: .constant(.AllQuotes))
+        }
     }
 }

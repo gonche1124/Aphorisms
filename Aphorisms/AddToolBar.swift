@@ -7,20 +7,24 @@
 
 import SwiftUI
 
-struct AddToolBar: View {
+struct AddToolBarButton: View {
     
     @State private var showingPopover = false
     
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-            .popover(isPresented: $showingPopover){
+        Button(action: { showingPopover.toggle()} ){
+            Label("Add Quote", systemImage: "plus")
+        }
+        .popover(isPresented: $showingPopover){
                 SingleQuoteView()
-            }
+                .frame(width:300, height: 350)
+        }
     }
 }
 
-struct AddToolBar_Previews: PreviewProvider {
+//MARK: - Preview
+struct AddToolBarButton_Previews: PreviewProvider {
     static var previews: some View {
-        AddToolBar()
+        AddToolBarButton()
     }
 }

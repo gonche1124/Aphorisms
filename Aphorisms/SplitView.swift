@@ -23,10 +23,10 @@ struct SplitView: View {
         })
         .toolbar{
             ToolbarItem(placement: .primaryAction){
-                Button(action: {print("")}){
-                    Label("Add Quote", systemImage: "plus")
-                }
-               
+//                Button(action: { print("")} ){
+//                    Label("Add Quote", systemImage: "plus")
+//                }
+                AddToolBarButton()
             }
         }
     }

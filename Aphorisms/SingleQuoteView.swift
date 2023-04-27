@@ -15,50 +15,78 @@ struct SingleQuoteView: View {
     @State private var isFavorite = true
     @State private var author = "John Wittgenstein"
     @State private var topic = "Courage"
-    @State private var quote = "There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain."
+    @State private var quote = "There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain.There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain."
     
     var body: some View {
+        
         Form{
-            //Text("Quote")
-            //    .font(.title)
-            TextEditor(text: $quote)
-                .border(.green)
-            
-            //Text(quote.quoteText)
-            //    .multilineTextAlignment(.center)
-            //Text("Favorite")
-            Toggle("Favorite", isOn: $isFavorite)
-            
-            TextField("Author:", text: $author)
-                .border(.green)
-            TextField("Theme:", text: $topic)
-                .border(.green)
-            Spacer()
-            HStack{
-                Button("Save", action: {print("Save")})
-                Button("Cancel", action: {print("Cancel")})
+            Section("Quote"){
+                TextField("Quote", text: $quote, prompt: Text("aaaa"), axis: .vertical)
+                    .lineLimit(4)
+                Toggle("Favorite", isOn: $isFavorite)
             }
-            //.frame(width: .infinity)
+            authorField
+            themeField
+            
+            //Spacer()
+            //HStack{
+                Button("Save", action: {print("Save")})
+                .frame(maxWidth: .infinity)
+                .border(.pink)
+
+                Button("Cancel", action: {print("Cancel")})
+            //}
             .border(.green)
-            
-            
+
+
         }
+        //.formStyle(.grouped)
         .padding()
-        //.border(.red)
-        //.padding()
+        .border(.blue)
+        .padding()
+        
     }
+    
+    /// Author field that is platform specific.
+    var authorField:some View{
+        #if os(iOS)
+        Section("Author"){
+            TextField("Author", text: $author)
+                .border(.green)
+        }
+        #else
+        TextField("Author", text: $author)
+            .border(.green)
+        #endif
+    }
+    
+    /// Theme field that is platform specific
+    var themeField:some View {
+        #if os(iOS)
+        Section("Theme"){
+            TextField("Theme", text: $topic)
+                .border(.green)
+        }
+        #else
+        TextField("Theme", text: $topic)
+            .border(.green)
+        #endif
+    }
+    
 }
 
 //MARK: - Preview
 struct SingleQuoteView_Previews: PreviewProvider {
     
-    static var testString:String = "There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain."
+    static var testString:String = "There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pa in."
     
     static var previews: some View {
         SingleQuoteView()
-            .frame(width:350, height: 400)
-        //SingleQuoteView(quote: Quote(quoteText: testString))
-        //    .previewDevice(PreviewDevice(rawValue: "iPhone 14 Pro Max"))
+            .frame(minWidth: 300, idealWidth: 300, maxWidth: 300, minHeight: 200, idealHeight: 250, maxHeight: .infinity, alignment:.top )
+            //.frame(width:300, height: 250, maxHeight:.infinity)
+            
+        SingleQuoteView()
+            .previewDevice(PreviewDevice(rawValue: "iPhone 14 Pro Max"))
             
     }
 }
