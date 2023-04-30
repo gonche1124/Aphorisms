@@ -10,13 +10,14 @@ import SwiftUI
 struct QuoteList: View {
     
     var myString:String = "test"
+    let testCases:[Quote] = mockQuotes
     
     @State private var searchText = ""
     
     var body: some View {
         List{
-            ForEach(1..<100){ item in
-                Text("Hello world \(item)")
+            ForEach(testCases){ item in
+                Text(item.quoteText)
             }
         }
         //.searchable(text: $searchText, prompt: "Search for Quotes")

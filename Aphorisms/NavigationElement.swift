@@ -34,68 +34,8 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     
 }
 
-//NOTES: Hashable for NavigationLink
-//NOTES Identifiable for ForEach
-struct Quote:Hashable{
-    var quoteText:String
-}
-
-extension Quote:Identifiable{
-    var id:Self{
-        return self
-    }
-}
-
-//Author
-struct Author:Hashable{
-    var name:String
-    var quotePredicate:NSPredicate{
-        return NSPredicate(format: "name CONTAINS[cd] %@", name)
-    }
-}
-
-extension Author:Identifiable{
-    var id:Self{
-        return self
-    }
-}
-
-//Theme
-struct Theme:Hashable{
-    var name:String
-    var quotePredicate:NSPredicate{
-        return NSPredicate(format: "name CONTAINS[cd] %@", name)
-    }
-}
-
-extension Theme:Identifiable{
-    var id:Self{
-        return self
-    }
-}
-
-//Tag
-struct Tag:Hashable{
-    var name:String
-    var quotePredicate:NSPredicate{
-        return NSPredicate(format: "name CONTAINS[cd] %@", name)
-    }
-}
-
-extension Tag:Identifiable{
-    var id:Self{
-        return self
-    }
-}
 
 
 
 
-//Extension to convert String class to Identifiable.
-// https://stackoverflow.com/questions/67977092/swiftui-initialzier-requires-string-conform-to-identifiable
-extension String:Identifiable{
-    public typealias ID = Int
-    public var id: Int {
-        return hash
-    }
-}
+

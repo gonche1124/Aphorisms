@@ -9,7 +9,8 @@ import SwiftUI
 
 struct TopicList: View {
     
-    let testCases:[Theme] = (1..<100).map{Theme(name: "Theme number \($0)")}
+    //let testCases:[Theme] = (1..<100).map{Theme(name: "Theme number \($0)")}
+    let testCases:[Theme] = Array(Set(mockQuotes.map{$0.theme}))
     
     @State private var searchText = ""
     
@@ -18,6 +19,7 @@ struct TopicList: View {
             ForEach(testCases){ theme in
                 NavigationLink(value: theme){
                     Text(theme.name)
+                        .badge(theme.totalItems)
                 }
             }
         }
@@ -28,6 +30,9 @@ struct TopicList: View {
 
 struct TopicList_Previews: PreviewProvider {
     static var previews: some View {
-        TopicList()
+        NavigationStack{
+            TopicList()
+        }
+        
     }
 }

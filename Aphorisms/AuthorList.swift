@@ -9,7 +9,7 @@ import SwiftUI
 
 struct AuthorList: View {
     
-    let testCases:[Author] = (1..<100).map{Author(name: "\($0)")}
+    let testCases:[Author] = Array(Set(mockQuotes.map{$0.author}))
     
     @State private var searchText = ""
     
@@ -17,7 +17,8 @@ struct AuthorList: View {
         List{
             ForEach(testCases){ author in
                 NavigationLink(value: author){
-                    Text("Author number: \(author.name)")
+                    Text(author.name)
+                        .badge(author.totalItems)
                 }
             }
         }
@@ -28,6 +29,9 @@ struct AuthorList: View {
 
 struct AuthorList_Previews: PreviewProvider {
     static var previews: some View {
-        AuthorList()
+        NavigationStack{
+            AuthorList()
+        }
+        
     }
 }

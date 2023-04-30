@@ -50,3 +50,14 @@ extension View{
     }
     
 }
+
+//MARK: - 
+//Extension to convert String class to Identifiable.
+// https://stackoverflow.com/questions/67977092/swiftui-initialzier-requires-string-conform-to-identifiable
+extension String:Identifiable{
+    public typealias ID = Int
+    public var id: Int {
+        return hash
+    }
+}
+

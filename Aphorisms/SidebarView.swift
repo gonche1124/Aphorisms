@@ -14,6 +14,8 @@ struct SidebarView: View {
     
     let testCases:[Tag] = (1..<100).map{Tag(name: "\($0)")}
     
+    let testCases2:[Tag] = Array(Set(mockQuotes.map{$0.tags}.flatMap{$0}))
+    
     var body: some View {
         
         List(selection:$currentSelection){
@@ -27,9 +29,9 @@ struct SidebarView: View {
                 }
             }
             Section("Tags"){
-                ForEach(testCases){ tag in
+                ForEach(testCases2){ tag in
                     NavigationLink(value: NavItem.FilteredQuotes(tag.quotePredicate)){
-                        Label("Tag numver"+tag.title, systemImage: tag.image)
+                        Label(tag.title, systemImage: tag.image)
                             .badge(tag.totalItems)
                     }
                 }
