@@ -17,14 +17,25 @@ struct AddToolBarButton: View {
         }
         .popover(isPresented: $showingPopover){
                 SingleQuoteView()
-                .frame(width:300, height: 350)
+                    .frame(width:300)
+                //.frame(width:300, height: 350)
         }
     }
 }
+
+
+
 
 //MARK: - Preview
 struct AddToolBarButton_Previews: PreviewProvider {
     static var previews: some View {
         AddToolBarButton()
+            .previewOn(.Mac)
+        
+        AddToolBarButton()
+            .previewOn(.iPhone)
+        
+        AddToolBarButton()
+            .previewOn(.tv)
     }
 }

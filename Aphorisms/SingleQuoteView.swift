@@ -9,9 +9,6 @@ import SwiftUI
 
 struct SingleQuoteView: View {
     
-    //var quote:Quote
-    //var isFavorite:Bool = true
-    
     @State private var isFavorite = true
     @State private var author = "John Wittgenstein"
     @State private var topic = "Courage"
@@ -20,31 +17,32 @@ struct SingleQuoteView: View {
     var body: some View {
         
         Form{
-            Section("Quote"){
-                TextField("Quote", text: $quote, prompt: Text("aaaa"), axis: .vertical)
-                    .lineLimit(4)
+            Section(quoteSectionTitle){
+                TextField("Quote:", text: $quote, prompt: Text("type the qiuote here"), axis: .vertical)
+                    .lineLimit(4...10)
                 Toggle("Favorite", isOn: $isFavorite)
             }
+            
             authorField
             themeField
+
+            Button(action: {}){
+                Text("Save")
+                    .frame(maxWidth: .infinity)
+            }
             
-            //Spacer()
-            //HStack{
-                Button("Save", action: {print("Save")})
-                .frame(maxWidth: .infinity)
-                .border(.pink)
-
-                Button("Cancel", action: {print("Cancel")})
-            //}
-            .border(.green)
-
-
         }
-        //.formStyle(.grouped)
-        .padding()
-        .border(.blue)
         .padding()
         
+    }
+    
+    ///Quote section title
+    var quoteSectionTitle:String{
+        #if os(iOS)
+        "Quote"
+        #else
+        ""
+        #endif
     }
     
     /// Author field that is platform specific.
@@ -52,11 +50,9 @@ struct SingleQuoteView: View {
         #if os(iOS)
         Section("Author"){
             TextField("Author", text: $author)
-                .border(.green)
         }
         #else
-        TextField("Author", text: $author)
-            .border(.green)
+        TextField("Author:", text: $author)
         #endif
     }
     
@@ -65,11 +61,9 @@ struct SingleQuoteView: View {
         #if os(iOS)
         Section("Theme"){
             TextField("Theme", text: $topic)
-                .border(.green)
         }
         #else
-        TextField("Theme", text: $topic)
-            .border(.green)
+        TextField("Theme:", text: $topic)
         #endif
     }
     
@@ -78,15 +72,14 @@ struct SingleQuoteView: View {
 //MARK: - Preview
 struct SingleQuoteView_Previews: PreviewProvider {
     
-    static var testString:String = "There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pa in."
-    
     static var previews: some View {
-        SingleQuoteView()
-            .frame(minWidth: 300, idealWidth: 300, maxWidth: 300, minHeight: 200, idealHeight: 250, maxHeight: .infinity, alignment:.top )
+        
+            SingleQuoteView()
+                .frame(minWidth: 300, idealWidth: 300, maxWidth: 300, minHeight: 200, idealHeight: 250, maxHeight: .infinity, alignment:.top )
             //.frame(width:300, height: 250, maxHeight:.infinity)
             
-        SingleQuoteView()
-            .previewDevice(PreviewDevice(rawValue: "iPhone 14 Pro Max"))
+            SingleQuoteView()
+                .previewOn(.iPhone)
             
     }
 }

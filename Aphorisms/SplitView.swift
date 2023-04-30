@@ -19,16 +19,15 @@ struct SplitView: View {
             SidebarView(currentSelection: $selection)
         }, detail: {
             StackView(selectedSideItem: $selection)
+                .toolbar{
+                    ToolbarItem(placement: .primaryAction){
+                        AddToolBarButton()
+                    }
+                }
                 
         })
-        .toolbar{
-            ToolbarItem(placement: .primaryAction){
-//                Button(action: { print("")} ){
-//                    Label("Add Quote", systemImage: "plus")
-//                }
-                AddToolBarButton()
-            }
-        }
+        //.navigationTitle("Test")
+ 
     }
 }
 
