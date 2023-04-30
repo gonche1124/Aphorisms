@@ -15,24 +15,33 @@ struct SingleQuoteView: View {
     @State private var quote = "There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain.There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain."
     
     var body: some View {
-        
-        Form{
-            Section(quoteSectionTitle){
-                TextField("Quote:", text: $quote, prompt: Text("type the qiuote here"), axis: .vertical)
-                    .lineLimit(4...10)
-                Toggle("Favorite", isOn: $isFavorite)
+      
+            Form{
+                //Text("New Quote")
+                
+                Text("New Quote")
+                    .font(.title)
+                    .listRowBackground(Color.clear)
+                
+                
+                Section(quoteSectionTitle){
+                    TextField("Quote:", text: $quote, prompt: Text("type the qiuote here"), axis: .vertical)
+                        .lineLimit(4...10)
+                    Toggle("Favorite", isOn: $isFavorite)
+                }
+                
+                authorField
+                themeField
+                
+                Button(action: {}){
+                    Text("Save")
+                        .frame(maxWidth: .infinity)
+                }
+                
             }
-            
-            authorField
-            themeField
-
-            Button(action: {}){
-                Text("Save")
-                    .frame(maxWidth: .infinity)
-            }
-            
-        }
-        //.padding()
+            //.padding()
+      
+      
         
     }
     
@@ -75,8 +84,7 @@ struct SingleQuoteView_Previews: PreviewProvider {
     static var previews: some View {
         
             SingleQuoteView()
-                .frame(minWidth: 300, idealWidth: 300, maxWidth: 300, minHeight: 200, idealHeight: 250, maxHeight: .infinity, alignment:.top )
-            //.frame(width:300, height: 250, maxHeight:.infinity)
+                .frame(width:300)
             
             SingleQuoteView()
                 .previewOn(.iPhone)

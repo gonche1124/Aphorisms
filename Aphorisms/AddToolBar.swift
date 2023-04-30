@@ -18,6 +18,7 @@ struct AddToolBarButton: View {
         .popover(isPresented: $showingPopover){
                 SingleQuoteView()
             #if os(macOS)
+                .padding()
                     .frame(width:300)
             #endif
                 //.frame(width:300, height: 350)

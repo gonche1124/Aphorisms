@@ -21,7 +21,7 @@ struct AuthorList: View {
                 }
             }
         }
-        //.searchable(text: $searchText, prompt: "Search for Author")
+        .searchable(text: $searchText, prompt: "Search for Author")
         .navigationTitle("Authors")
     }
 }
