@@ -32,7 +32,7 @@ struct SingleQuoteView: View {
             }
             
         }
-        .padding()
+        //.padding()
         
     }
     

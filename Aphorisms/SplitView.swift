@@ -17,15 +17,24 @@ struct SplitView: View {
         
         NavigationSplitView(sidebar: {
             SidebarView(currentSelection: $selection)
+                
         }, detail: {
             StackView(selectedSideItem: $selection)
-                .toolbar{
-                    ToolbarItem(placement: .primaryAction){
-                        AddToolBarButton()
-                    }
-                }
+              
                 
         })
+        .toolbar{
+            #if os(iOS)
+                ToolbarItem(placement: .bottomBar){ //principal (Centrado)
+                    AddToolBarButton()
+                }
+            #else
+            ToolbarItem(placement: .primaryAction){ //principal (Centrado)
+                AddToolBarButton()
+            }
+            #endif
+        }
+       
         //.navigationTitle("Test")
  
     }

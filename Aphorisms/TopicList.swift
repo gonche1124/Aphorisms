@@ -21,7 +21,7 @@ struct TopicList: View {
                 }
             }
         }
-        .searchable(text: $searchText, prompt: "Search for Theme")
+        //.searchable(text: $searchText, prompt: "Search for Theme")
         .navigationTitle("Themes")
     }
 }

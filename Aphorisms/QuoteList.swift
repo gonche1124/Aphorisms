@@ -19,7 +19,7 @@ struct QuoteList: View {
                 Text("Hello world \(item)")
             }
         }
-        .searchable(text: $searchText, prompt: "Search for Quotes")
+        //.searchable(text: $searchText, prompt: "Search for Quotes")
         .navigationTitle("Quotes")
     }
 }
