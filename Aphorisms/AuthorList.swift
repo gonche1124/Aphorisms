@@ -17,8 +17,12 @@ struct AuthorList: View {
         List{
             ForEach(testCases){ author in
                 NavigationLink(value: author){
-                    Text(author.name)
-                        .badge(author.totalItems)
+                    LabeledContent{
+                        Text(author.totalItems.formatted(.number))
+                    } label:{
+                        Text(author.name + "B")
+                        Text(author.stringOfThemes)
+                    }
                 }
             }
         }
@@ -27,6 +31,23 @@ struct AuthorList: View {
     }
 }
 
+//TEST with Labels
+struct AccentedLabeledContentStyle: LabeledContentStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack{
+            configuration.label
+            configuration.content
+        }
+        //LabeledContent(configuration)
+        //    .foregroundColor(.accentColor)
+    }
+}
+
+extension LabeledContentStyle where Self == AccentedLabeledContentStyle {
+    static var accent: AccentedLabeledContentStyle { .init() }
+}
+
+//MARK: - Preview
 struct AuthorList_Previews: PreviewProvider {
     static var previews: some View {
         NavigationStack{

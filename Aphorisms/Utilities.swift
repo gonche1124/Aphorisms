@@ -61,3 +61,17 @@ extension String:Identifiable{
     }
 }
 
+//MARK: -
+//TODO: Cusotm list based on max elements.
+//Custom list formatters
+//struct WrappedList:ListFormatStyle<Style:FormStyle, Array<String>> {
+//
+//}
+//extension ListFormatStyle{
+//
+//    init(type: ListFormatStyle.ListType, width:ListFormatStyle.Width, maxItems:Int){
+//
+//    }
+//
+//}
+

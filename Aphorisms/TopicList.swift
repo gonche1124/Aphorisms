@@ -18,8 +18,12 @@ struct TopicList: View {
         List{
             ForEach(testCases){ theme in
                 NavigationLink(value: theme){
-                    Text(theme.name)
-                        .badge(theme.totalItems)
+                    LabeledContent{
+                        Text(theme.totalItems.formatted(.number))
+                    } label: {
+                        Text(theme.name)
+                        Text(theme.stringOfAuthors)
+                    }
                 }
             }
         }
