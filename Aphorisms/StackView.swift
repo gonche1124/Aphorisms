@@ -33,10 +33,14 @@ struct StackView: View {
                 }
             }
             .navigationDestination(for: Theme.self){ test in
-                    QuoteList(myString: test.quotePredicate.description)
+                QuoteList(myString: test.quotePredicate.description)
             }
             .navigationDestination(for: Author.self){ test in
-                    QuoteList(myString: test.quotePredicate.description)
+                QuoteList(myString: test.quotePredicate.description)
+            }
+            .navigationDestination(for: Quote.self){ quote in
+                SingleQuoteView()
+                    .padding(.horizontal)
             }
         }
     }

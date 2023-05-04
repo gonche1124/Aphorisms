@@ -17,6 +17,7 @@
 		8A48B48A29DE992900EF949F /* AuthorList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48929DE992900EF949F /* AuthorList.swift */; };
 		8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48B29DE99ED00EF949F /* TopicList.swift */; };
 		8A48B49029E39C7000EF949F /* NavigationElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48F29E39C7000EF949F /* NavigationElement.swift */; };
+		8A5C189C2A021054004DE634 /* GoncheLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = 8A5C189B2A021054004DE634 /* GoncheLibrary */; };
 		8AA6A2F829F8F04A00CF20A0 /* AddToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */; };
 		8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAC4F2E29FDFC82000D172A /* Utilities.swift */; };
 		8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */; };
@@ -49,17 +50,26 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8A5C189C2A021054004DE634 /* GoncheLibrary in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		8A0C2DF22A01FC6C00E15788 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		8A48B46829DE845600EF949F = {
 			isa = PBXGroup;
 			children = (
 				8A48B47329DE845600EF949F /* Aphorisms */,
 				8A48B47229DE845600EF949F /* Products */,
+				8A0C2DF22A01FC6C00E15788 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -118,6 +128,9 @@
 			dependencies = (
 			);
 			name = Aphorisms;
+			packageProductDependencies = (
+				8A5C189B2A021054004DE634 /* GoncheLibrary */,
+			);
 			productName = Aphorisms;
 			productReference = 8A48B47129DE845600EF949F /* Aphorisms.app */;
 			productType = "com.apple.product-type.application";
@@ -146,6 +159,9 @@
 				Base,
 			);
 			mainGroup = 8A48B46829DE845600EF949F;
+			packageReferences = (
+				8A5C189A2A021054004DE634 /* XCRemoteSwiftPackageReference "GoncheLibrary" */,
+			);
 			productRefGroup = 8A48B47229DE845600EF949F /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -398,6 +414,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8A5C189A2A021054004DE634 /* XCRemoteSwiftPackageReference "GoncheLibrary" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/gonche1124/GoncheLibrary";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8A5C189B2A021054004DE634 /* GoncheLibrary */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8A5C189A2A021054004DE634 /* XCRemoteSwiftPackageReference "GoncheLibrary" */;
+			productName = GoncheLibrary;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8A48B46929DE845600EF949F /* Project object */;
 }

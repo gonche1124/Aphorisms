@@ -65,6 +65,7 @@ struct Author:Hashable{
     }
 }
 
+import GoncheLibrary
 extension Author:Identifiable{
     var id:Self{
         return self
@@ -78,20 +79,6 @@ extension Author:Identifiable{
     //TODO: Implement through Core Data
     var listOfThemes:[Theme]{
         Array(Array(Set(mockQuotes.map{$0.theme}).shuffled()).prefix(totTags.randomElement() ?? 2)) //.prefix(totTags.randomElement() ?? 2)
-    }
-    
-    //TODO: Extractto make more efficient
-    var stringOfThemes:String{
-        let max = 5
-        if max - self.listOfThemes.count < 0 {
-            return self.listOfThemes.map{$0.name}.formatted(.list(type: .and, width: .standard))
-        }else{
-            let diff = self.listOfThemes.count - max
-            var newA = self.listOfThemes.map{$0.name}
-            let test = newA.formatted(.list(type: .and, width: .standard))
-            return test//.formatted(.list(type: .and, width: .standard))
-        }
-        //self.listOfThemes.map{$0.name}.formatted(.list(type: .and, width: .standard))
     }
 }
 
@@ -117,21 +104,6 @@ extension Theme:Identifiable{
     //TODO: Implekent through Core Data.
     var listOfAuthors:[Author]{
         Array(Array(Set(mockQuotes.map{$0.author}).shuffled()).prefix(totTags.randomElement() ?? 2)) //.prefix(totTags.randomElement() ?? 2)
-    }
-    
-    //TODO: Remove formatter so is more energy efficient.
-    //TODO: Extractto make more efficient
-    var stringOfAuthors:String{
-        let max = 5
-        if max - self.listOfAuthors.count < 0 {
-            return self.listOfAuthors.map{$0.name}.formatted(.list(type: .and, width: .standard))
-        }else{
-            let diff = self.listOfAuthors.count - max
-            var newA = self.listOfAuthors.map{$0.name}
-            let test = newA.formatted(.list(type: .and, width: .standard))
-            return test//.formatted(.list(type: .and, width: .standard))
-        }
-        //self.listOfThemes.map{$0.name}.formatted(.list(type: .and, width: .standard))
     }
 }
 

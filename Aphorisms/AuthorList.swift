@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+
 struct AuthorList: View {
     
     let testCases:[Author] = Array(Set(mockQuotes.map{$0.author}))
@@ -21,7 +22,7 @@ struct AuthorList: View {
                         Text(author.totalItems.formatted(.number))
                     } label:{
                         Text(author.name + "B")
-                        Text(author.stringOfThemes)
+                        Text(author.listOfThemes.map{$0.name}.formatted(.listWrapped(3)))
                     }
                 }
             }

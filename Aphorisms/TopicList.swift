@@ -22,7 +22,7 @@ struct TopicList: View {
                         Text(theme.totalItems.formatted(.number))
                     } label: {
                         Text(theme.name)
-                        Text(theme.stringOfAuthors)
+                        Text(theme.listOfAuthors.map{$0.name}.formatted(.listWrapped(3)))
                     }
                 }
             }

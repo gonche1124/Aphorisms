@@ -17,16 +17,51 @@ struct QuoteList: View {
     var body: some View {
         List{
             ForEach(testCases){ item in
-                Text(item.quoteText)
+                NavigationLink(value: item){
+                    QuoteCell(quote: item)
+                        .padding(.horizontal)
+                        .padding(.bottom)
+                        .frame(maxWidth: .infinity)
+                }
             }
         }
-        //.searchable(text: $searchText, prompt: "Search for Quotes")
+        .searchable(text: $searchText, prompt: "Search for Quotes")
         .navigationTitle("Quotes")
     }
 }
 
+//MARK: - Cell View
+struct QuoteCell:View{
+    var quote:Quote
+    
+    var body: some View{
+        Grid(alignment: .leading, verticalSpacing: 5){
+            GridRow{
+                Text(quote.quoteText)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+            }
+            
+            GridRow{
+                Text(quote.authorName)
+                    .multilineTextAlignment(.leading)
+                    .foregroundColor(.secondary)
+                    .gridCellAnchor(UnitPoint(x: 0.65, y: 0))
+            }
+        }
+    }
+}
+
+//MARK: - Preview
 struct QuoteList_Previews: PreviewProvider {
     static var previews: some View {
-        QuoteList()
+        NavigationStack{
+            QuoteList()
+        }
+        
+        NavigationStack{
+            QuoteList()
+        }
+        .previewOn(.iPhone)
     }
 }

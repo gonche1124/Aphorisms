@@ -14,11 +14,12 @@ struct SingleQuoteView: View {
     @State private var topic = "Courage"
     @State private var quote = "There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain.There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain."
     
+    //Controls:
+    @State private var canSave:Bool = false
+    
     var body: some View {
       
             Form{
-                //Text("New Quote")
-                
                 Text("New Quote")
                     .font(.title)
                     .listRowBackground(Color.clear)
@@ -32,17 +33,8 @@ struct SingleQuoteView: View {
                 
                 authorField
                 themeField
-                
-                Button(action: {}){
-                    Text("Save")
-                        .frame(maxWidth: .infinity)
-                }
-                
+                saveButton
             }
-            //.padding()
-      
-      
-        
     }
     
     ///Quote section title
@@ -76,6 +68,15 @@ struct SingleQuoteView: View {
         #endif
     }
     
+    /// Save Button
+    var saveButton:some View{
+        Button(action: {}){
+            Text("Save")
+                .frame(maxWidth: .infinity)
+        }
+        .disabled(!canSave)
+    }
+    
 }
 
 //MARK: - Preview
@@ -84,7 +85,9 @@ struct SingleQuoteView_Previews: PreviewProvider {
     static var previews: some View {
         
             SingleQuoteView()
+                .padding()
                 .frame(width:300)
+                .previewOn(.Mac)
             
             SingleQuoteView()
                 .previewOn(.iPhone)
