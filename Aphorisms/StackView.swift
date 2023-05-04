@@ -39,13 +39,14 @@ struct StackView: View {
                 QuoteList(myString: test.quotePredicate.description)
             }
             .navigationDestination(for: Quote.self){ quote in
-                SingleQuoteView()
+                SingleQuoteView(.update(quote: quote))
                     .padding(.horizontal)
             }
         }
     }
 }
 
+//MARK: - Preview
 struct StackView_Previews: PreviewProvider {
     static var previews: some View {
         StackView(selectedSideItem: .constant(.AllQuotes))

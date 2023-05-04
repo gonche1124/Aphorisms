@@ -17,13 +17,14 @@ struct SingleQuoteView: View {
     //Controls:
     @State private var canSave:Bool = false
     
+    var viewType:SingleQuoteViewType
+    
     var body: some View {
       
             Form{
-                Text("New Quote")
+                Text(viewType.title)
                     .font(.title)
                     .listRowBackground(Color.clear)
-                
                 
                 Section(quoteSectionTitle){
                     TextField("Quote:", text: $quote, prompt: Text("type the qiuote here"), axis: .vertical)
@@ -78,6 +79,29 @@ struct SingleQuoteView: View {
     }
     
 }
+
+//Adds the quote type to display and the initializers
+extension SingleQuoteView {
+    
+    /// Default initializer
+    init(_ type:SingleQuoteViewType = .new) {
+        self.viewType = type
+    }
+    
+    enum SingleQuoteViewType{
+        case new, update(quote:Quote)
+        
+        var title:String{
+            self == .new ? "New Quote" : "Update Quote"
+        }
+    }
+}
+
+
+extension SingleQuoteView.SingleQuoteViewType:Equatable{
+    
+}
+
 
 //MARK: - Preview
 struct SingleQuoteView_Previews: PreviewProvider {
