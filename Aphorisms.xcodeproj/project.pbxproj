@@ -18,6 +18,7 @@
 		8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48B29DE99ED00EF949F /* TopicList.swift */; };
 		8A48B49029E39C7000EF949F /* NavigationElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48F29E39C7000EF949F /* NavigationElement.swift */; };
 		8A5C189C2A021054004DE634 /* GoncheLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = 8A5C189B2A021054004DE634 /* GoncheLibrary */; };
+		8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */; };
 		8AA6A2F829F8F04A00CF20A0 /* AddToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */; };
 		8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAC4F2E29FDFC82000D172A /* Utilities.swift */; };
 		8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */; };
@@ -38,6 +39,7 @@
 		8A48B48929DE992900EF949F /* AuthorList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorList.swift; sourceTree = "<group>"; };
 		8A48B48B29DE99ED00EF949F /* TopicList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicList.swift; sourceTree = "<group>"; };
 		8A48B48F29E39C7000EF949F /* NavigationElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationElement.swift; sourceTree = "<group>"; };
+		8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationTwoLineTitle.swift; sourceTree = "<group>"; };
 		8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddToolBar.swift; sourceTree = "<group>"; };
 		8AAC4F2E29FDFC82000D172A /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
 		8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitiesStruct.swift; sourceTree = "<group>"; };
@@ -100,6 +102,7 @@
 				8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */,
 				8AAC4F2E29FDFC82000D172A /* Utilities.swift */,
 				8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */,
+				8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */,
 			);
 			path = Aphorisms;
 			sourceTree = "<group>";
@@ -193,6 +196,7 @@
 				8A48B47529DE845600EF949F /* AphorismsApp.swift in Sources */,
 				8AE6171A29E90F6F004FF3BC /* SingleQuoteView.swift in Sources */,
 				8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */,
+				8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */,
 				8A48B48429DE863A00EF949F /* SidebarView.swift in Sources */,
 				8A48B49029E39C7000EF949F /* NavigationElement.swift in Sources */,
 				8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */,
