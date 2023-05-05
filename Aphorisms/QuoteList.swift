@@ -26,7 +26,7 @@ struct QuoteList: View {
             }
         }
         .searchable(text: $searchText, prompt: "Search for Quotes")
-        .navigationTitle("Quotes")
+        .navigationTitle("Quotes (showing\(345345))")
     }
 }
 

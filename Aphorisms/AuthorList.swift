@@ -28,24 +28,8 @@ struct AuthorList: View {
             }
         }
         .searchable(text: $searchText, prompt: "Search for Author")
-        .navigationTitle("Authors")
+        .navigationTitle("Authors showing(\(34555))") //Visible or Total
     }
-}
-
-//TEST with Labels
-struct AccentedLabeledContentStyle: LabeledContentStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        HStack{
-            configuration.label
-            configuration.content
-        }
-        //LabeledContent(configuration)
-        //    .foregroundColor(.accentColor)
-    }
-}
-
-extension LabeledContentStyle where Self == AccentedLabeledContentStyle {
-    static var accent: AccentedLabeledContentStyle { .init() }
 }
 
 //MARK: - Preview
