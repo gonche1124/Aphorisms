@@ -11,6 +11,8 @@ import SwiftUI
 
 //MARK: -
 //MARK: Preview helper for different devices
+
+//TODO: MOVE TO Framework
 enum BasePreviewType:String, CaseIterable{
     case iPhone, iPadMini, Mac, iPadAir, tv, watch
     
@@ -60,18 +62,3 @@ extension String:Identifiable{
         return hash
     }
 }
-
-//MARK: -
-//TODO: Cusotm list based on max elements.
-//Custom list formatters
-//struct WrappedList:ListFormatStyle<Style:FormStyle, Array<String>> {
-//
-//}
-//extension ListFormatStyle{
-//
-//    init(type: ListFormatStyle.ListType, width:ListFormatStyle.Width, maxItems:Int){
-//
-//    }
-//
-//}
-

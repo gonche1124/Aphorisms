@@ -36,6 +36,12 @@ struct SingleQuoteView: View {
                 themeField
                 saveButton
             }
+            .toolbar{
+                //Make conditionall on type
+                Button("Trash"){}
+                Button("Share"){}
+                Button("Edit"){}
+            }
     }
     
     ///Quote section title

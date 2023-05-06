@@ -26,7 +26,7 @@ struct QuoteList: View {
             }
         }
         .searchable(text: $searchText, prompt: "Search for Quotes")
-        .navigationTitle("Quotes (showing\(345345))")
+        .responsiveNavigationTitle("Quotes", subtitle: "Showing 34454")
     }
 }
 

@@ -28,7 +28,7 @@ struct AuthorList: View {
             }
         }
         .searchable(text: $searchText, prompt: "Search for Author")
-        .navigationTitle("Authors showing(\(34555))") //Visible or Total
+        .responsiveNavigationTitle("Authors", subtitle: "Showing 34454")
     }
 }
 

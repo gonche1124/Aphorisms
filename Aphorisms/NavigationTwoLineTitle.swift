@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+//TODO: MOve into Framework
 //adds a 2 line navigation title that is platform specific
 struct AdjustbleNavigationTwoLineTitle:ViewModifier{
     

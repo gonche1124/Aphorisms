@@ -10,9 +10,10 @@ import SwiftUI
 struct StackView: View {
     
     @Binding var selectedSideItem:NavItem?
+    @State private var testingPath = NavigationPath()
     
     var body: some View {
-        NavigationStack{
+        NavigationStack(path:$testingPath){
             Group{
                 if let selection = selectedSideItem{
                     switch selection {
