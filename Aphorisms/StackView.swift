@@ -25,6 +25,8 @@ struct StackView: View {
                         TopicList()
                     case .FilteredQuotes(let predicate):
                         QuoteList(myString:predicate.description)
+                    case .Favorites:
+                        QuoteList(myString:"Favorite View")
                     default:
                         Text("Empty View of invalid case")
                     }
@@ -41,8 +43,11 @@ struct StackView: View {
             }
             .navigationDestination(for: Quote.self){ quote in
                 QuoteView(quote: quote)
-//                EnterQuoteView(.update(quote: quote))
-//                    .padding(.horizontal)
+            }
+        }
+        .toolbar{
+            ToolbarItem(placement: .primaryAction){
+                AddToolBarButton()
             }
         }
     }

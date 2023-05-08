@@ -15,11 +15,39 @@ struct QuoteView: View {
     
     var body: some View {
         VStack{
+            HStack{
+                Image(systemName: "heart.fill")
+                Spacer()
+                Text(quote.themeName)
+                    .font(.callout)
+                    .foregroundColor(.red)
+            }
+            
             Text(quote.quoteText)
+                .multilineTextAlignment(.center)
+                .italic()
             Text(quote.authorName)
-            Text(quote.themeName)
-            Text("Total tags: \(quote.tags.count)")
+                .foregroundColor(.secondary)
+            
+            
+            GroupBox(content: {
+                HStack{
+                    ForEach(quote.tags){ tag in
+                        Text("\(tag.name)")
+                    }
+                    Spacer()
+                }
+            }, label: {
+                Text("Total Tags: \(quote.tags.count)")
+            })
+            .frame(maxWidth: .infinity, alignment: .leading)
+            
+            
+            
+        
+            
         }
+        .padding()
         .toolbar{
             Menu(content: {
                 Button(action: {isEditing.toggle()}, label: {
@@ -45,10 +73,12 @@ struct QuoteView: View {
         
 }
 
+//MARRK: - Preview
 struct QuoteView_Previews: PreviewProvider {
     static var previews: some View {
         
             QuoteView(quote: mockQuotes.first!)
+                .frame(maxWidth:450)
         
         
     }

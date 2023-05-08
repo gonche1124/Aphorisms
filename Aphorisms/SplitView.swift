@@ -21,21 +21,21 @@ struct SplitView: View {
         
         NavigationSplitView(columnVisibility: $columnVisibility){
             SidebarView(currentSelection: $selection)
-                #if os(iOS)
-                    .toolbar{
-                        ToolbarItem{ fullMenu }
-                    }
-                #endif
+//                #if os(iOS)
+//                    .toolbar{
+//                        ToolbarItem{ fullMenu }
+//                    }
+//                #endif
                 
         } detail: {
             StackView(selectedSideItem: $selection)
-            #if os(iOS)
-                .toolbar{
-                    ToolbarItem(placement: .navigationBarTrailing){
-                        newQuoteButton
-                    }
-                }
-            #endif
+//            #if os(iOS)
+//                .toolbar{
+//                    ToolbarItem(placement: .navigationBarTrailing){
+//                        newQuoteButton
+//                    }
+//                }
+//            #endif
                 
         }
         .onChange(of: columnVisibility){ new in
@@ -44,9 +44,9 @@ struct SplitView: View {
         .onChange(of: selection){ new in
             print(selection)
         }
-        .toolbar{
-            ToolbarItem{ fullMenu }
-        }
+//        .toolbar{
+//            ToolbarItem{ fullMenu }
+//        }
         .sheet(isPresented: $showingPopover){
             
                 EnterQuoteView()

@@ -43,12 +43,10 @@ struct SidebarView: View {
         #if os(iOS)
         .listStyle(.insetGrouped)
         #endif
-        
-        
         .toolbar{
-            ToolbarItem(placement: .secondaryAction){
+            ToolbarItem(placement: .primaryAction){
                 Button(action: {}, label: {
-                    Label("New Tag", systemImage: "plus.circle")
+                    Label("New Tag", systemImage: "tag.fill")
                 })
             }
         }
