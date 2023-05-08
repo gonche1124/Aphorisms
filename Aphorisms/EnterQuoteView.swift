@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct SingleQuoteView: View {
+struct EnterQuoteView: View {
     
     @State private var isFavorite = true
     @State private var author = "John Wittgenstein"
@@ -16,32 +16,39 @@ struct SingleQuoteView: View {
     
     //Controls:
     @State private var canSave:Bool = false
+//    @State private var isEditing:Bool = false
+    @Environment(\.presentationMode) var presentationMode
     
     var viewType:SingleQuoteViewType
     
     var body: some View {
-      
+        NavigationStack{
             Form{
-                Text(viewType.title)
-                    .font(.title)
-                    .listRowBackground(Color.clear)
-                
                 Section(quoteSectionTitle){
-                    TextField("Quote:", text: $quote, prompt: Text("type the qiuote here"), axis: .vertical)
+                    TextField("Quote:", text: $quote, prompt: Text("type the quote here"), axis: .vertical)
                         .lineLimit(4...10)
+                        .frame(maxWidth: 450)
+                        .padding(.horizontal)
                     Toggle("Favorite", isOn: $isFavorite)
                 }
-                
                 authorField
+                    .padding(.horizontal)
                 themeField
-                saveButton
+                    .padding(.horizontal)
+
             }
+            .padding(.vertical)
+            .navigationTitle(viewType.title)
             .toolbar{
-                //Make conditionall on type
-                Button("Trash"){}
-                Button("Share"){}
-                Button("Edit"){}
+                ToolbarItem(placement: .primaryAction){
+                    Button("Save"){}
+                        .disabled(!canSave)
+                }
+                ToolbarItem(placement: .cancellationAction){
+                    Button("Cancel"){presentationMode.wrappedValue.dismiss()}
+                }
             }
+        }
     }
     
     ///Quote section title
@@ -86,8 +93,16 @@ struct SingleQuoteView: View {
     
 }
 
+//Functions
+extension EnterQuoteView{
+    func deleteQuote(){
+        print("Delete Quote")
+    }
+    
+}
+
 //Adds the quote type to display and the initializers
-extension SingleQuoteView {
+extension EnterQuoteView {
     
     /// Default initializer
     init(_ type:SingleQuoteViewType = .new) {
@@ -103,10 +118,7 @@ extension SingleQuoteView {
     }
 }
 
-
-extension SingleQuoteView.SingleQuoteViewType:Equatable{
-    
-}
+extension EnterQuoteView.SingleQuoteViewType:Equatable{}
 
 
 //MARK: - Preview
@@ -114,12 +126,11 @@ struct SingleQuoteView_Previews: PreviewProvider {
     
     static var previews: some View {
         
-            SingleQuoteView()
-                .padding()
+            EnterQuoteView()
                 .frame(width:300)
                 .previewOn(.Mac)
             
-            SingleQuoteView()
+            EnterQuoteView()
                 .previewOn(.iPhone)
             
     }

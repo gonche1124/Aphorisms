@@ -20,11 +20,12 @@
 		8A5C189C2A021054004DE634 /* GoncheLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = 8A5C189B2A021054004DE634 /* GoncheLibrary */; };
 		8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */; };
 		8A9254252A05F87F006B2BE2 /* AddTagButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9254242A05F87E006B2BE2 /* AddTagButton.swift */; };
+		8A9254272A0742C9006B2BE2 /* QuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9254262A0742C9006B2BE2 /* QuoteView.swift */; };
 		8AA6A2F829F8F04A00CF20A0 /* AddToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */; };
 		8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAC4F2E29FDFC82000D172A /* Utilities.swift */; };
 		8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */; };
 		8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */; };
-		8AE6171A29E90F6F004FF3BC /* SingleQuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* SingleQuoteView.swift */; };
+		8AE6171A29E90F6F004FF3BC /* EnterQuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -42,11 +43,12 @@
 		8A48B48F29E39C7000EF949F /* NavigationElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationElement.swift; sourceTree = "<group>"; };
 		8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationTwoLineTitle.swift; sourceTree = "<group>"; };
 		8A9254242A05F87E006B2BE2 /* AddTagButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTagButton.swift; sourceTree = "<group>"; };
+		8A9254262A0742C9006B2BE2 /* QuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteView.swift; sourceTree = "<group>"; };
 		8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddToolBar.swift; sourceTree = "<group>"; };
 		8AAC4F2E29FDFC82000D172A /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
 		8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitiesStruct.swift; sourceTree = "<group>"; };
 		8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarLabel.swift; sourceTree = "<group>"; };
-		8AE6171929E90F6F004FF3BC /* SingleQuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SingleQuoteView.swift; sourceTree = "<group>"; };
+		8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterQuoteView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -100,7 +102,8 @@
 				8A48B48729DE8D6D00EF949F /* QuoteList.swift */,
 				8A48B48929DE992900EF949F /* AuthorList.swift */,
 				8A48B48F29E39C7000EF949F /* NavigationElement.swift */,
-				8AE6171929E90F6F004FF3BC /* SingleQuoteView.swift */,
+				8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */,
+				8A9254262A0742C9006B2BE2 /* QuoteView.swift */,
 				8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */,
 				8A9254242A05F87E006B2BE2 /* AddTagButton.swift */,
 				8AAC4F2E29FDFC82000D172A /* Utilities.swift */,
@@ -197,7 +200,8 @@
 				8A48B48829DE8D6D00EF949F /* QuoteList.swift in Sources */,
 				8A48B47729DE845600EF949F /* SplitView.swift in Sources */,
 				8A48B47529DE845600EF949F /* AphorismsApp.swift in Sources */,
-				8AE6171A29E90F6F004FF3BC /* SingleQuoteView.swift in Sources */,
+				8A9254272A0742C9006B2BE2 /* QuoteView.swift in Sources */,
+				8AE6171A29E90F6F004FF3BC /* EnterQuoteView.swift in Sources */,
 				8A9254252A05F87F006B2BE2 /* AddTagButton.swift in Sources */,
 				8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */,
 				8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */,

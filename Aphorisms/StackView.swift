@@ -40,8 +40,9 @@ struct StackView: View {
                 QuoteList(myString: test.quotePredicate.description)
             }
             .navigationDestination(for: Quote.self){ quote in
-                SingleQuoteView(.update(quote: quote))
-                    .padding(.horizontal)
+                QuoteView(quote: quote)
+//                EnterQuoteView(.update(quote: quote))
+//                    .padding(.horizontal)
             }
         }
     }

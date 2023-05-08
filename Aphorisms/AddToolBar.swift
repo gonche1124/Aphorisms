@@ -16,7 +16,7 @@ struct AddToolBarButton: View {
             Label("Add Quote", systemImage: "plus")
         }
         .popover(isPresented: $showingPopover){
-                SingleQuoteView()
+                EnterQuoteView()
             #if os(macOS)
                 .padding()
                     .frame(width:300)
