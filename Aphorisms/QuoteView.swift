@@ -22,8 +22,8 @@ struct QuoteView: View {
         }
         .toolbar{
             Menu(content: {
-                Button(action: {}, label: {
-                    Label("Delete Quote", systemImage: "trash")
+                Button(action: {isEditing.toggle()}, label: {
+                    Label("Edit Details", systemImage: "pencil")
                 })
                 Button(action: {}, label: {
                     Label("Love Quote", systemImage: "heart")
@@ -31,10 +31,15 @@ struct QuoteView: View {
                 Button(action: {}, label: {
                     Label("Share Quote", systemImage: "square.and.arrow.up")
                 })
-                Button(action: {isEditing.toggle()}, label: {
-                    Label("Edit Details", systemImage: "pencil")
+                Divider()
+                Button(action: {}, label: {
+                    Label("Delete Quote", systemImage: "trash")
                 })
+                
             }, label: {Label("More Actions", systemImage: "ellipsis.circle")})
+        }
+        .sheet(isPresented: $isEditing){
+            EnterQuoteView(.update(quote))
         }
     }
         

@@ -93,24 +93,21 @@ struct EnterQuoteView: View {
     
 }
 
-//Functions
-extension EnterQuoteView{
-    func deleteQuote(){
-        print("Delete Quote")
-    }
-    
-}
-
 //Adds the quote type to display and the initializers
 extension EnterQuoteView {
     
     /// Default initializer
     init(_ type:SingleQuoteViewType = .new) {
         self.viewType = type
+        if case SingleQuoteViewType.update(let value) = type{
+            self._quote = State(initialValue: value.quoteText)
+            self._author = State(initialValue: value.authorName)
+            self._topic = State(initialValue: value.themeName)
+        }
     }
     
     enum SingleQuoteViewType{
-        case new, update(quote:Quote)
+        case new, update(_ quote:Quote)
         
         var title:String{
             self == .new ? "New Quote" : "Update Quote"
