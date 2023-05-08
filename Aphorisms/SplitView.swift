@@ -9,7 +9,7 @@ import SwiftUI
 
 struct SplitView: View {
     
-    @State var selection:NavItem? = nil
+    @State var selection:NavItem? //= .AllQuotes
     
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
     

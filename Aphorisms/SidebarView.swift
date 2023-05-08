@@ -28,6 +28,7 @@ struct SidebarView: View {
                     }
                 }
             }
+    
             Section("Tags"){
                 ForEach(testCases2){ tag in
                     NavigationLink(value: NavItem.FilteredQuotes(tag.quotePredicate)){
@@ -35,6 +36,20 @@ struct SidebarView: View {
                             .badge(tag.totalItems)
                     }
                 }
+            }
+            
+        }
+       
+        #if os(iOS)
+        .listStyle(.insetGrouped)
+        #endif
+        
+        
+        .toolbar{
+            ToolbarItem(placement: .secondaryAction){
+                Button(action: {}, label: {
+                    Label("New Tag", systemImage: "plus.circle")
+                })
             }
         }
         
