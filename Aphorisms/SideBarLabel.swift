@@ -43,7 +43,7 @@ extension NavItem: SideBarDisplayable{
 }
 
 // Tag conformance
-extension Tag:SideBarDisplayable{
+extension TagStruct:SideBarDisplayable{
     var title: String {
         self.name
     }

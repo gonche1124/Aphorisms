@@ -16,12 +16,12 @@ let totTags = [3,5,1,2,4]
 let totWords = [25, 35, 45, 55, 65, 50, 40, 30]
 
 let mockQuotes = (1..<300).map{ item in
-    let au = Author(name: Array(loremIpsumAuthorList.shuffled().prefix(2)).joined(separator:" "))
-    let to = Theme(name: loremIpsumTheme.randomElement() ?? "Empty")
-    let tg = loremIpsumTags.shuffled().prefix(totTags.randomElement() ?? 1).map{Tag(name: $0)}
+    let au = AuthorStruct(name: Array(loremIpsumAuthorList.shuffled().prefix(2)).joined(separator:" "))
+    let to = ThemeStruct(name: loremIpsumTheme.randomElement() ?? "Empty")
+    let tg = loremIpsumTags.shuffled().prefix(totTags.randomElement() ?? 1).map{TagStruct(name: $0)}
     let qt = loremIpsumList.shuffled().prefix(totWords.randomElement() ?? 10).joined(separator: " ")
     
-    let quote = Quote(quoteText: qt, author: au, theme: to, tags: tg)
+    let quote = QuoteStruct(quoteText: qt, author: au, theme: to, tags: tg)
     return quote
 }
 
@@ -29,21 +29,21 @@ let mockQuotes = (1..<300).map{ item in
 //NOTES Identifiable for ForEach to work
 
 //MARK: -
-struct Quote:Hashable{
+struct QuoteStruct:Hashable{
     var quoteText:String
-    var author:Author
-    var theme:Theme
-    var tags:[Tag]
+    var author:AuthorStruct
+    var theme:ThemeStruct
+    var tags:[TagStruct]
 }
 
-extension Quote:Identifiable{
+extension QuoteStruct:Identifiable{
     var id:Self{
         return self
     }
 }
 
 //Convinience getters
-extension Quote{
+extension QuoteStruct{
     /// Shortcut for the authors name
     var authorName:String{
         self.author.name
@@ -58,7 +58,7 @@ extension Quote{
 //MARK: -
 //MARK: Auhtor
 //Author
-struct Author:Hashable{
+struct AuthorStruct:Hashable{
     var name:String
     var quotePredicate:NSPredicate{
         return NSPredicate(format: "name CONTAINS[cd] %@", name)
@@ -66,7 +66,7 @@ struct Author:Hashable{
 }
 
 import GoncheLibrary
-extension Author:Identifiable{
+extension AuthorStruct:Identifiable{
     var id:Self{
         return self
     }
@@ -77,21 +77,21 @@ extension Author:Identifiable{
     }
     
     //TODO: Implement through Core Data
-    var listOfThemes:[Theme]{
+    var listOfThemes:[ThemeStruct]{
         Array(Array(Set(mockQuotes.map{$0.theme}).shuffled()).prefix(totTags.randomElement() ?? 2)) //.prefix(totTags.randomElement() ?? 2)
     }
 }
 
 //MARK: -
 //MARK: Theme
-struct Theme:Hashable{
+struct ThemeStruct:Hashable{
     var name:String
     var quotePredicate:NSPredicate{
         return NSPredicate(format: "name CONTAINS[cd] %@", name)
     }
 }
 
-extension Theme:Identifiable{
+extension ThemeStruct:Identifiable{
     var id:Self{
         return self
     }
@@ -102,21 +102,21 @@ extension Theme:Identifiable{
     }
     
     //TODO: Implekent through Core Data.
-    var listOfAuthors:[Author]{
+    var listOfAuthors:[AuthorStruct]{
         Array(Array(Set(mockQuotes.map{$0.author}).shuffled()).prefix(totTags.randomElement() ?? 2)) //.prefix(totTags.randomElement() ?? 2)
     }
 }
 
 //MARK: -
 //MARK: Tag
-struct Tag:Hashable{
+struct TagStruct:Hashable{
     var name:String
     var quotePredicate:NSPredicate{
         return NSPredicate(format: "name CONTAINS[cd] %@", name)
     }
 }
 
-extension Tag:Identifiable{
+extension TagStruct:Identifiable{
     var id:Self{
         return self
     }

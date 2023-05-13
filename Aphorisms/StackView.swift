@@ -35,13 +35,13 @@ struct StackView: View {
                     Text("Select an item from the left")
                 }
             }
-            .navigationDestination(for: Theme.self){ test in
+            .navigationDestination(for: ThemeStruct.self){ test in
                 QuoteList(myString: test.quotePredicate.description)
             }
-            .navigationDestination(for: Author.self){ test in
+            .navigationDestination(for: AuthorStruct.self){ test in
                 QuoteList(myString: test.quotePredicate.description)
             }
-            .navigationDestination(for: Quote.self){ quote in
+            .navigationDestination(for: QuoteStruct.self){ quote in
                 QuoteView(quote: quote)
             }
         }

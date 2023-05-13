@@ -10,7 +10,7 @@ import SwiftUI
 struct TopicList: View {
     
     //let testCases:[Theme] = (1..<100).map{Theme(name: "Theme number \($0)")}
-    let testCases:[Theme] = Array(Set(mockQuotes.map{$0.theme}))
+    let testCases:[ThemeStruct] = Array(Set(mockQuotes.map{$0.theme}))
     
     @State private var searchText = ""
     

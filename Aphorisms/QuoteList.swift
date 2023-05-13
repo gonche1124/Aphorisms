@@ -10,7 +10,7 @@ import SwiftUI
 struct QuoteList: View {
     
     var myString:String = "test"
-    let testCases:[Quote] = mockQuotes
+    let testCases:[QuoteStruct] = mockQuotes
     
     @State private var searchText = ""
     
@@ -32,7 +32,7 @@ struct QuoteList: View {
 
 //MARK: - Cell View
 struct QuoteCell:View{
-    var quote:Quote
+    var quote:QuoteStruct
     
     var body: some View{
         Grid(alignment: .leading, verticalSpacing: 5){

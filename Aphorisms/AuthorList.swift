@@ -10,7 +10,7 @@ import SwiftUI
 
 struct AuthorList: View {
     
-    let testCases:[Author] = Array(Set(mockQuotes.map{$0.author}))
+    let testCases:[AuthorStruct] = Array(Set(mockQuotes.map{$0.author}))
     
     @State private var searchText = ""
     

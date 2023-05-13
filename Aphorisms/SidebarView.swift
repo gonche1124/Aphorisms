@@ -12,9 +12,9 @@ struct SidebarView: View {
     
     @Binding var currentSelection:NavItem?
     
-    let testCases:[Tag] = (1..<100).map{Tag(name: "\($0)")}
+    let testCases:[TagStruct] = (1..<100).map{TagStruct(name: "\($0)")}
     
-    let testCases2:[Tag] = Array(Set(mockQuotes.map{$0.tags}.flatMap{$0}))
+    let testCases2:[TagStruct] = Array(Set(mockQuotes.map{$0.tags}.flatMap{$0}))
     
     var body: some View {
         
@@ -28,6 +28,9 @@ struct SidebarView: View {
                     }
                 }
             }
+            #if os(macOS)
+            .collapsible(false)
+            #endif
     
             Section("Tags"){
                 ForEach(testCases2){ tag in
@@ -37,9 +40,12 @@ struct SidebarView: View {
                     }
                 }
             }
-            
+            #if os(macOS)
+            .collapsible(false)
+            #endif
         }
-       
+        
+        
         #if os(iOS)
         .listStyle(.insetGrouped)
         #endif

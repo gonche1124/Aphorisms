@@ -102,7 +102,10 @@ struct SplitView_Previews: PreviewProvider {
     static var previews: some View {
      
         SplitView(selection: .AllQuotes)
+            .environment(\.managedObjectContext, previewContext)
       
        
     }
 }
+
+

@@ -62,3 +62,10 @@ extension String:Identifiable{
         return hash
     }
 }
+
+//MARK: Preview
+extension PreviewProvider{
+    static var previewContext:NSManagedObjectContext {
+        PersistenceController.preview.container.viewContext
+    }
+}

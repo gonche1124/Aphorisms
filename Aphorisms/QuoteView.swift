@@ -9,31 +9,25 @@ import SwiftUI
 
 struct QuoteView: View {
     
-    var quote:Quote
+    //Environment Variables
+    @Environment(\.managedObjectContext) private var viewContext
+    
+    var quote:QuoteStruct
     
     @State private var isEditing:Bool = false //present Modal
     
     var body: some View {
         VStack(spacing:10){
-            HStack{
-                Image(systemName: "heart.fill")
-                Spacer()
-                Text(quote.themeName)
-                    .textCase(.uppercase)
-                    .bold()
-                    .foregroundColor(.red)
-            }
+            topView
             Spacer()
-            
             Text(quote.quoteText)
                 .font(.title2)
                 .multilineTextAlignment(.center)
                 .italic()
+                .padding(.horizontal)
             Text(quote.authorName)
                 .foregroundColor(.secondary)
-                //.border(.red)
-                //.frame(maxWidth:.infinity)
-                //.border(.blue)
+                .font(.title3)
                 .frame(maxWidth:.infinity,alignment: Alignment.init(horizontal: .leadingTwoThirds, vertical: .center))
             
             Spacer()
@@ -74,6 +68,17 @@ struct QuoteView: View {
             EnterQuoteView(.update(quote))
         }
     }
+    var topView: some View{
+        HStack{
+            Image(systemName: "heart.fill")
+                .imageScale(.large)
+            Spacer()
+            Text(quote.themeName)
+                .textCase(.uppercase)
+                .bold()
+                .foregroundColor(.accentColor)
+        }
+    }
         
 }
 
@@ -107,6 +112,7 @@ struct QuoteView_Previews: PreviewProvider {
         
             QuoteView(quote: mockQuotes.first!)
                 .frame(maxWidth:450)
+                .environment(\.managedObjectContext, previewContext)
         
         
     }
