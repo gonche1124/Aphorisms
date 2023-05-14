@@ -9,39 +9,50 @@ import SwiftUI
 
 struct TopicList: View {
     
-    //let testCases:[Theme] = (1..<100).map{Theme(name: "Theme number \($0)")}
-    let testCases:[ThemeStruct] = Array(Set(mockQuotes.map{$0.theme}))
+    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)], animation: .default)
+    var topics:FetchedResults<Theme>
     
     @State private var searchText = ""
     
     var body: some View {
         List{
-            ForEach(testCases){ theme in
+            ForEach(topics){ theme in
                 NavigationLink(value: theme){
                     LabeledContent{
-                        Text(theme.totalItems.formatted(.number))
+                        Text(theme.totalQuotes.formatted(.number))
                     } label: {
-                        Text(theme.name)
-                        Text(theme.listOfAuthors.map{$0.name}.formatted(.listWrapped(3)))
+                        Text(theme.unwrappedName)
+                        Text(theme.authorList.map{$0.unwrappedName}.formatted(.listWrapped(5)))
                     }
                 }
             }
         }
-        .searchable(text: $searchText, prompt: "Search for Theme")
-        .responsiveNavigationTitle("Themes", subtitle: "Displayig 2675")
+        .searchable(text: $searchText, prompt: "Search for Theme"){
+            ForEach(topics){ result in
+                Text("Are you looking for \(result.unwrappedName)").searchCompletion(result.unwrappedName)
+            }
+        }
+        .responsiveNavigationTitle("Themes", subtitle: "Displayig \(totalQuotesString)")
     }
+    
+    /// Total quotes formated with commas
+    var totalQuotesString:String{
+        topics.count.formatted(.number)
+    }
+    
 }
 
 
 
 
 
-
+//MARK: - Preview
 struct TopicList_Previews: PreviewProvider {
     static var previews: some View {
         NavigationStack{
             TopicList()
         }
+        .environment(\.managedObjectContext, previewContext)
         
     }
 }

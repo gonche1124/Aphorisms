@@ -10,9 +10,7 @@ import CoreData
 
 
 struct AuthorList: View {
-    
-    //let testCases:[AuthorStruct] = Array(Set(mockQuotes.map{$0.author}))
-    
+        
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var authors:FetchedResults<Author>
     
@@ -35,6 +33,7 @@ struct AuthorList: View {
         .responsiveNavigationTitle("Authors", subtitle: "Showing \(totalQuotesString)")
     }
     
+    /// Total quotes formated with commas
     var totalQuotesString:String{
         authors.count.formatted(.number)
     }

@@ -43,13 +43,13 @@ struct QuoteCell:View{
     var body: some View{
         Grid(alignment: .leading, verticalSpacing: 5){
             GridRow{
-                Text(quote.quoteText ?? "")
+                Text(quote.unwrappedQuoteText)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
             }
             
             GridRow{
-                Text(quote.author?.name ?? "")
+                Text(quote.unwrappedAuthorName)
                     .multilineTextAlignment(.leading)
                     .foregroundColor(.secondary)
                     .gridCellAnchor(UnitPoint(x: 0.65, y: 0))

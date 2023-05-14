@@ -26,9 +26,10 @@ let mockQuotes = (1..<300).map{ item in
     return quote
 }
 
+
+
 //NOTES: Hashable for NavigationLink to work
 //NOTES Identifiable for ForEach to work
-
 //MARK: -
 struct QuoteStruct:Hashable{
     var quoteText:String
@@ -47,10 +48,8 @@ extension QuoteStruct:Identifiable{
     static var empty:Self{
         QuoteStruct(quoteText: "", favorite: false, author: .empty, theme: .empty, tags: [])
     }
-    
-    
-    
 }
+
 
 //Convinience getters
 extension QuoteStruct{
@@ -65,6 +64,8 @@ extension QuoteStruct{
     }
 }
 
+extension QuoteStruct:Codable{}
+
 //MARK: -
 //MARK: Auhtor
 //Author
@@ -74,7 +75,6 @@ struct AuthorStruct:Hashable{
         return NSPredicate(format: "name CONTAINS[cd] %@", name)
     }
 }
-
 
 extension AuthorStruct:Identifiable{
     var id:Self{
@@ -96,6 +96,8 @@ extension AuthorStruct:Identifiable{
         Array(Array(Set(mockQuotes.map{$0.theme}).shuffled()).prefix(totTags.randomElement() ?? 2)) //.prefix(totTags.randomElement() ?? 2)
     }
 }
+
+extension AuthorStruct:Codable{}
 
 //MARK: -
 //MARK: Theme
@@ -127,6 +129,8 @@ extension ThemeStruct:Identifiable{
     }
 }
 
+extension ThemeStruct:Codable{}
+
 //MARK: -
 //MARK: Tag
 struct TagStruct:Hashable{
@@ -146,3 +150,5 @@ extension TagStruct:Identifiable{
         TagStruct(name: "")
     }
 }
+
+extension TagStruct:Codable{}

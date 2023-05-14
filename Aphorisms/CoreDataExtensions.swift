@@ -41,4 +41,23 @@ extension Theme{
         name ?? ""
     }
     
+    ///Unique list of Themes
+    var authorList:[Author]{
+        let quoteSet =  quotes as? Set<Quote> ?? []
+        return quoteSet.compactMap{$0.author}.uniqued()
+    }
+    
+}
+
+//MARK: - Quote
+extension Quote{
+    
+    var unwrappedQuoteText:String{
+        quoteText ?? ""
+    }
+    
+    var unwrappedAuthorName:String{
+        author?.unwrappedName ?? ""
+    }
+    
 }
