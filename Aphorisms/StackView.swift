@@ -18,15 +18,17 @@ struct StackView: View {
                 if let selection = selectedSideItem{
                     switch selection {
                     case .AllQuotes:
-                        QuoteList()
+                        QuoteList(predicate: NSPredicate(value: true))
                     case .Authors:
                         AuthorList()
                     case .Themes:
                         TopicList()
                     case .FilteredQuotes(let predicate):
-                        QuoteList(myString:predicate.description)
+                        QuoteList(predicate: predicate)
+                        //QuoteList(myString:predicate.description)
                     case .Favorites:
-                        QuoteList(myString:"Favorite View")
+                        QuoteList(predicate: NSPredicate(value: true))
+                        //QuoteList(myString:"Favorite View")
                     default:
                         Text("Empty View of invalid case")
                     }
@@ -36,12 +38,15 @@ struct StackView: View {
                 }
             }
             .navigationDestination(for: ThemeStruct.self){ test in
-                QuoteList(myString: test.quotePredicate.description)
+                QuoteList(predicate: test.quotePredicate)
+                //QuoteList(myString: test.quotePredicate.description)
             }
             .navigationDestination(for: AuthorStruct.self){ test in
-                QuoteList(myString: test.quotePredicate.description)
+                QuoteList(predicate: test.quotePredicate)
+                //QuoteList(myString: test.quotePredicate.description)
             }
             .navigationDestination(for: QuoteStruct.self){ quote in
+                
                 QuoteView(quote: quote)
             }
         }

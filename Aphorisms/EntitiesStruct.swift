@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import GoncheLibrary
 
 //MARK: - MOCK Data
 let loremIpsumList = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce facilisis ligula arcu, sollicitudin consectetur erat elementum ut. Integer consequat imperdiet efficitur. Duis libero enim, commodo in ligula nec, pharetra vulputate metus. Aenean pharetra, velit in vulputate posuere, sem leo laoreet nunc, in imperdiet ex enim non diam. Integer efficitur volutpat orci, non egestas velit laoreet ac Vestibulum imperdiet id mauris rhoncus convallis. Nam molestie ultricies sem convallis maximus. Sed ligula lorem, maximus nec finibus quis, fermentum sed tortor".components(separatedBy: " ")
@@ -21,7 +22,7 @@ let mockQuotes = (1..<300).map{ item in
     let tg = loremIpsumTags.shuffled().prefix(totTags.randomElement() ?? 1).map{TagStruct(name: $0)}
     let qt = loremIpsumList.shuffled().prefix(totWords.randomElement() ?? 10).joined(separator: " ")
     
-    let quote = QuoteStruct(quoteText: qt, author: au, theme: to, tags: tg)
+    let quote = QuoteStruct(quoteText: qt, favorite:false,author: au, theme: to, tags: tg)
     return quote
 }
 
@@ -31,6 +32,7 @@ let mockQuotes = (1..<300).map{ item in
 //MARK: -
 struct QuoteStruct:Hashable{
     var quoteText:String
+    var favorite:Bool
     var author:AuthorStruct
     var theme:ThemeStruct
     var tags:[TagStruct]
@@ -40,6 +42,14 @@ extension QuoteStruct:Identifiable{
     var id:Self{
         return self
     }
+    
+    /// Empty Theme
+    static var empty:Self{
+        QuoteStruct(quoteText: "", favorite: false, author: .empty, theme: .empty, tags: [])
+    }
+    
+    
+    
 }
 
 //Convinience getters
@@ -65,10 +75,15 @@ struct AuthorStruct:Hashable{
     }
 }
 
-import GoncheLibrary
+
 extension AuthorStruct:Identifiable{
     var id:Self{
         return self
+    }
+    
+    /// Empty Theme
+    static var empty:Self{
+        AuthorStruct(name: "")
     }
     
     //TODO: Implement through Core Data.
@@ -96,6 +111,11 @@ extension ThemeStruct:Identifiable{
         return self
     }
     
+    /// Empty Theme
+    static var empty:Self{
+        ThemeStruct(name: "")
+    }
+    
     //TODO: Implement through Core Data.
     var totalItems:Int{
         return 33
@@ -119,5 +139,10 @@ struct TagStruct:Hashable{
 extension TagStruct:Identifiable{
     var id:Self{
         return self
+    }
+    
+    /// Empty Theme
+    static var empty:Self{
+        TagStruct(name: "")
     }
 }

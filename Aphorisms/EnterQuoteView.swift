@@ -6,18 +6,19 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct EnterQuoteView: View {
     
-    @State private var isFavorite = true
-    @State private var author = loremIpsumAuthorList.randomElement() ?? "aa"
-    @State private var topic = loremIpsumTheme.randomElement() ?? "bb"
-    @State private var quote = "There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain.There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain."
+    //Environment:
+    @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.presentationMode) var presentationMode
     
     //Controls:
     @State private var canSave:Bool = false
+    @State private var quote:QuoteStruct = .empty
+    //@State private var quote:Quote
 
-    @Environment(\.presentationMode) var presentationMode
     
     var viewType:SingleQuoteViewType
     
@@ -33,20 +34,21 @@ struct EnterQuoteView: View {
         NavigationStack{
             Form{
                 Section(quoteSectionTitle){
-                    TextField("Quote:", text: $quote, prompt: Text("type the quote here"), axis: .vertical)
+                    TextField("Quote:", text: $quote.quoteText, prompt: Text("type the quote here"), axis: .vertical)
                         .lineLimit(4...10)
                         .frame(maxWidth: 450)
                         .padding(.horizontal)
-                    Toggle("Favorite", isOn: $isFavorite)
+                    Toggle("Favorite", isOn: $quote.favorite)
                 }
-                Picker(selection: $author, label: Text("Author")) {
+                
+                Picker(selection: $quote.author.name, label: Text("Author")) {
                     ForEach(Array(Set(loremIpsumAuthorList)), id: \.self) {
                            Text($0).tag($0)
                     }
                 }
                 .padding(.horizontal)
                 
-                Picker(selection:$topic, label:Text("Theme")){
+                Picker(selection:$quote.theme.name, label:Text("Theme")){
                     ForEach(Array(Set(loremIpsumTheme)), id: \.self){
                         Text($0).tag($0)
                     }
@@ -94,9 +96,7 @@ struct EnterQuoteView: View {
                 Text(pickerSelection)
                     //.padding(.leading)
                     .frame(maxWidth:.infinity, alignment: .leading)
-                    //.background(Color.primary.colorInvert())
-                    //.buttonStyle(.borderedProminent)
-                    //.textFieldStyle(.squareBorder)
+        
             }, label: {
                 Text("Author:")
             })
@@ -118,10 +118,10 @@ struct EnterQuoteView: View {
     var authorField:some View{
         #if os(iOS)
         Section("Author"){
-            TextField("Author", text: $author)
+            TextField("Author", text: $quote.author.name)
         }
         #else
-        TextField("Author:", text: $author)
+        TextField("Author:", text: $quote.author.name)
         #endif
     }
     
@@ -129,10 +129,10 @@ struct EnterQuoteView: View {
     var themeField:some View {
         #if os(iOS)
         Section("Theme"){
-            TextField("Theme", text: $topic)
+            TextField("Theme", text: $quote.theme.name)
         }
         #else
-        TextField("Theme:", text: $topic)
+        TextField("Theme:", text: $quote.theme.name)
         #endif
     }
     
@@ -154,10 +154,9 @@ extension EnterQuoteView {
     init(_ type:SingleQuoteViewType = .new) {
         self.viewType = type
         if case SingleQuoteViewType.update(let value) = type{
-            self._quote = State(initialValue: value.quoteText)
-            self._author = State(initialValue: value.authorName)
-            self._topic = State(initialValue: value.themeName)
+            self._quote = State(initialValue: value)
         }
+        
     }
     
     enum SingleQuoteViewType{

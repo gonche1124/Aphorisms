@@ -6,29 +6,37 @@
 //
 
 import SwiftUI
+import CoreData
 
 
 struct AuthorList: View {
     
-    let testCases:[AuthorStruct] = Array(Set(mockQuotes.map{$0.author}))
+    //let testCases:[AuthorStruct] = Array(Set(mockQuotes.map{$0.author}))
+    
+    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
+    var authors:FetchedResults<Author>
     
     @State private var searchText = ""
     
     var body: some View {
         List{
-            ForEach(testCases){ author in
+            ForEach(authors){ author in
                 NavigationLink(value: author){
                     LabeledContent{
-                        Text(author.totalItems.formatted(.number))
+                        Text(author.totalQuotes.formatted(.number))
                     } label:{
-                        Text(author.name + "B")
-                        Text(author.listOfThemes.map{$0.name}.formatted(.listWrapped(3)))
+                        Text(author.unwrappedName)
+                        Text(author.themeList.map{$0.unwrappedName}.formatted(.listWrapped(5)))
                     }
                 }
             }
         }
         .searchable(text: $searchText, prompt: "Search for Author")
-        .responsiveNavigationTitle("Authors", subtitle: "Showing 34454")
+        .responsiveNavigationTitle("Authors", subtitle: "Showing \(totalQuotesString)")
+    }
+    
+    var totalQuotesString:String{
+        authors.count.formatted(.number)
     }
 }
 
@@ -38,6 +46,7 @@ struct AuthorList_Previews: PreviewProvider {
         NavigationStack{
             AuthorList()
         }
+        .environment(\.managedObjectContext, previewContext)
         
     }
 }

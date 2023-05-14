@@ -6,17 +6,18 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct QuoteList: View {
     
-    var myString:String = "test"
-    let testCases:[QuoteStruct] = mockQuotes
+    @FetchRequest(sortDescriptors: [SortDescriptor(\.quoteText)], animation: .default)
+    var quotes:FetchedResults<Quote>
     
     @State private var searchText = ""
     
     var body: some View {
         List{
-            ForEach(testCases){ item in
+            ForEach(quotes){ item in
                 NavigationLink(value: item){
                     QuoteCell(quote: item)
                         .padding(.horizontal)
@@ -28,22 +29,27 @@ struct QuoteList: View {
         .searchable(text: $searchText, prompt: "Search for Quotes")
         .responsiveNavigationTitle("Quotes", subtitle: "Showing 34454")
     }
+    
+    /// initialier based on a predicate.
+    init(predicate:NSPredicate = NSPredicate(value: true)){
+        
+    }
 }
 
 //MARK: - Cell View
 struct QuoteCell:View{
-    var quote:QuoteStruct
+    var quote:Quote
     
     var body: some View{
         Grid(alignment: .leading, verticalSpacing: 5){
             GridRow{
-                Text(quote.quoteText)
+                Text(quote.quoteText ?? "")
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
             }
             
             GridRow{
-                Text(quote.authorName)
+                Text(quote.author?.name ?? "")
                     .multilineTextAlignment(.leading)
                     .foregroundColor(.secondary)
                     .gridCellAnchor(UnitPoint(x: 0.65, y: 0))
@@ -58,10 +64,12 @@ struct QuoteList_Previews: PreviewProvider {
         NavigationStack{
             QuoteList()
         }
+        .environment(\.managedObjectContext, previewContext)
         
         NavigationStack{
             QuoteList()
         }
         .previewOn(.iPhone)
+        .environment(\.managedObjectContext, previewContext)
     }
 }

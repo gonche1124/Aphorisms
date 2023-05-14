@@ -24,6 +24,8 @@
 		8A5FC98B2A0E12BA006F5E24 /* Persistance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */; };
 		8A9254252A05F87F006B2BE2 /* AddTagButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9254242A05F87E006B2BE2 /* AddTagButton.swift */; };
 		8A9254272A0742C9006B2BE2 /* QuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9254262A0742C9006B2BE2 /* QuoteView.swift */; };
+		8AA070F72A109F1800D6A70C /* CoreDataExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA070F62A109F1800D6A70C /* CoreDataExtensions.swift */; };
+		8AA070FA2A10A59400D6A70C /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = 8AA070F92A10A59400D6A70C /* Algorithms */; };
 		8AA6A2F829F8F04A00CF20A0 /* AddToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */; };
 		8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAC4F2E29FDFC82000D172A /* Utilities.swift */; };
 		8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */; };
@@ -50,6 +52,7 @@
 		8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistance.swift; sourceTree = "<group>"; };
 		8A9254242A05F87E006B2BE2 /* AddTagButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTagButton.swift; sourceTree = "<group>"; };
 		8A9254262A0742C9006B2BE2 /* QuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteView.swift; sourceTree = "<group>"; };
+		8AA070F62A109F1800D6A70C /* CoreDataExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataExtensions.swift; sourceTree = "<group>"; };
 		8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddToolBar.swift; sourceTree = "<group>"; };
 		8AAC4F2E29FDFC82000D172A /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
 		8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitiesStruct.swift; sourceTree = "<group>"; };
@@ -62,6 +65,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8AA070FA2A10A59400D6A70C /* Algorithms in Frameworks */,
 				8A5C189C2A021054004DE634 /* GoncheLibrary in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -118,6 +122,7 @@
 				8A28D1F92A0CAE4F0068DA20 /* SelectionListView.swift */,
 				8A5FC9672A0E03FB006F5E24 /* Model.xcdatamodeld */,
 				8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */,
+				8AA070F62A109F1800D6A70C /* CoreDataExtensions.swift */,
 			);
 			path = Aphorisms;
 			sourceTree = "<group>";
@@ -148,6 +153,7 @@
 			name = Aphorisms;
 			packageProductDependencies = (
 				8A5C189B2A021054004DE634 /* GoncheLibrary */,
+				8AA070F92A10A59400D6A70C /* Algorithms */,
 			);
 			productName = Aphorisms;
 			productReference = 8A48B47129DE845600EF949F /* Aphorisms.app */;
@@ -179,6 +185,7 @@
 			mainGroup = 8A48B46829DE845600EF949F;
 			packageReferences = (
 				8A5C189A2A021054004DE634 /* XCRemoteSwiftPackageReference "GoncheLibrary" */,
+				8AA070F82A10A59400D6A70C /* XCRemoteSwiftPackageReference "swift-algorithms" */,
 			);
 			productRefGroup = 8A48B47229DE845600EF949F /* Products */;
 			projectDirPath = "";
@@ -216,6 +223,7 @@
 				8A9254252A05F87F006B2BE2 /* AddTagButton.swift in Sources */,
 				8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */,
 				8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */,
+				8AA070F72A109F1800D6A70C /* CoreDataExtensions.swift in Sources */,
 				8A48B48429DE863A00EF949F /* SidebarView.swift in Sources */,
 				8A48B49029E39C7000EF949F /* NavigationElement.swift in Sources */,
 				8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */,
@@ -450,6 +458,14 @@
 				minimumVersion = 1.0.0;
 			};
 		};
+		8AA070F82A10A59400D6A70C /* XCRemoteSwiftPackageReference "swift-algorithms" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-algorithms.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -457,6 +473,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 8A5C189A2A021054004DE634 /* XCRemoteSwiftPackageReference "GoncheLibrary" */;
 			productName = GoncheLibrary;
+		};
+		8AA070F92A10A59400D6A70C /* Algorithms */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8AA070F82A10A59400D6A70C /* XCRemoteSwiftPackageReference "swift-algorithms" */;
+			productName = Algorithms;
 		};
 /* End XCSwiftPackageProductDependency section */
 

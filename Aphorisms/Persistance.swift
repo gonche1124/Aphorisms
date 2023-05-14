@@ -16,7 +16,7 @@ struct PersistenceController {
         let viewContext = result.container.viewContext
         
         //Set up Dummy Quotes
-        let mockQuotes = (1..<300).map{ item in
+        let mockQuotes = (1..<100).map{ item in
             var au = Author(context: viewContext)
             au.name = Array(loremIpsumAuthorList.shuffled().prefix(2)).joined(separator:" ")
             
