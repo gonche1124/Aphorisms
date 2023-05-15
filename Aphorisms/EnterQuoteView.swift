@@ -38,7 +38,7 @@ struct EnterQuoteView: View {
                         .lineLimit(4...10)
                         .frame(maxWidth: 450)
                         .padding(.horizontal)
-                    Toggle("Favorite", isOn: $quote.favorite)
+                    //Toggle("Favorite", isOn: $quote.favorite)
                 }
                 
                 Picker(selection: $quote.author.name, label: Text("Author")) {
@@ -48,7 +48,7 @@ struct EnterQuoteView: View {
                 }
                 .padding(.horizontal)
                 
-                Picker(selection:$quote.theme.name, label:Text("Theme")){
+                Picker(selection:$quote.topic.name, label:Text("Theme")){
                     ForEach(Array(Set(loremIpsumTheme)), id: \.self){
                         Text($0).tag($0)
                     }
@@ -132,7 +132,7 @@ struct EnterQuoteView: View {
             TextField("Theme", text: $quote.theme.name)
         }
         #else
-        TextField("Theme:", text: $quote.theme.name)
+        TextField("Theme:", text: $quote.topic.name)
         #endif
     }
     

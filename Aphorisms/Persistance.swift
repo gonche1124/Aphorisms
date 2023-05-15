@@ -16,25 +16,27 @@ struct PersistenceController {
         let viewContext = result.container.viewContext
         
         //Set up Dummy Quotes
-        let mockQuotes = (1..<100).map{ item in
-            var au = Author(context: viewContext)
-            au.name = Array(loremIpsumAuthorList.shuffled().prefix(2)).joined(separator:" ")
-            
-            var to = Theme(context: viewContext)
-            to.name = loremIpsumTheme.randomElement() ?? "Empty"
-            
-            var tg = loremIpsumTags.shuffled().prefix(totTags.randomElement() ?? 1).map{
-                var tempTag = Tag(context: viewContext)
-                tempTag.name = $0
-                return tempTag
-            }
-            
-            var qt = Quote(context: viewContext)
-            qt.author = au
-            qt.theme = to
-            qt.quoteText = loremIpsumList.shuffled().prefix(totWords.randomElement() ?? 10).joined(separator: " ")
-            return qt
-        }
+//        let mockQuotes = (1..<100).map{ item in
+//            var au = Author(context: viewContext)
+//            au.name = Array(loremIpsumAuthorList.shuffled().prefix(2)).joined(separator:" ")
+//            
+//            var to = Theme(context: viewContext)
+//            to.name = loremIpsumTheme.randomElement() ?? "Empty"
+//            
+//            var tg = loremIpsumTags.shuffled().prefix(totTags.randomElement() ?? 1).map{
+//                var tempTag = Tag(context: viewContext)
+//                tempTag.name = $0
+//                return tempTag
+//            }
+//            
+//            var qt = Quote(context: viewContext)
+//            qt.author = au
+//            qt.theme = to
+//            qt.quoteText = loremIpsumList.shuffled().prefix(totWords.randomElement() ?? 10).joined(separator: " ")
+//            return qt
+//        }
+        
+        let test = Importer().decodeLocalQuotes("AZQuotes100")
         
 //        for _ in 0..<10 {
 //            let newItem = Item(context: viewContext)

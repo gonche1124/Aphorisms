@@ -22,7 +22,7 @@ let mockQuotes = (1..<300).map{ item in
     let tg = loremIpsumTags.shuffled().prefix(totTags.randomElement() ?? 1).map{TagStruct(name: $0)}
     let qt = loremIpsumList.shuffled().prefix(totWords.randomElement() ?? 10).joined(separator: " ")
     
-    let quote = QuoteStruct(quoteText: qt, favorite:false,author: au, theme: to, tags: tg)
+    let quote = QuoteStruct(quoteText: qt, favorite:false,author: au, topic: to, tags: tg)
     return quote
 }
 
@@ -33,9 +33,9 @@ let mockQuotes = (1..<300).map{ item in
 //MARK: -
 struct QuoteStruct:Hashable{
     var quoteText:String
-    var favorite:Bool
+    var favorite:Bool?
     var author:AuthorStruct
-    var theme:ThemeStruct
+    var topic:ThemeStruct
     var tags:[TagStruct]
 }
 
@@ -46,7 +46,7 @@ extension QuoteStruct:Identifiable{
     
     /// Empty Theme
     static var empty:Self{
-        QuoteStruct(quoteText: "", favorite: false, author: .empty, theme: .empty, tags: [])
+        QuoteStruct(quoteText: "", favorite: false, author: .empty, topic: .empty, tags: [])
     }
 }
 
@@ -60,7 +60,7 @@ extension QuoteStruct{
     
     /// Shortcut for the theme
     var themeName:String{
-        self.theme.name
+        self.topic.name
     }
 }
 
@@ -93,7 +93,7 @@ extension AuthorStruct:Identifiable{
     
     //TODO: Implement through Core Data
     var listOfThemes:[ThemeStruct]{
-        Array(Array(Set(mockQuotes.map{$0.theme}).shuffled()).prefix(totTags.randomElement() ?? 2)) //.prefix(totTags.randomElement() ?? 2)
+        Array(Array(Set(mockQuotes.map{$0.topic}).shuffled()).prefix(totTags.randomElement() ?? 2)) //.prefix(totTags.randomElement() ?? 2)
     }
 }
 
