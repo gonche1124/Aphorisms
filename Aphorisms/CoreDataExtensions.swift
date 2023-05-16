@@ -73,10 +73,10 @@ extension Tag{
     }
     
     ///Unique list of Themes
-//    var authorList:[Author]{
-//        let quoteSet =  quotes as? Set<Quote> ?? []
-//        return quoteSet.compactMap{$0.author}.uniqued()
-//    }
+    var quoteList:[Quote]{
+        let quoteSet =  quotes as? Set<Quote> ?? []
+        return quoteSet.compactMap{$0}.uniqued() //Not really neccesaary
+    }
     
     
     /// Initializer from a Struct
@@ -84,6 +84,13 @@ extension Tag{
         self.init(context: context)
         self.name = fromStruct.name
     }
+    
+    //Returns the predicate that fetches all quotes with the given tag
+    var quotePredicate:NSPredicate{
+        NSPredicate(format: "ANY hasTags.tagName == %@", unwrappedName)
+    }
+    
+    
     
 }
 
@@ -105,6 +112,37 @@ extension Quote{
         self.author = Author(fromStruct: fromStruct.author, in: context)
         self.theme = Theme(fromStruct: fromStruct.topic, in: context)
         
-        
+        for tagStruct in fromStruct.tags{
+            self.addToTags(Tag(fromStruct: tagStruct, in: context))
+        }
     }
+}
+//
+//extension NSManagedObject{
+//    
+//    static func totalObjects(in context:NSManagedObjectContext)->Int{
+//        
+//        
+//        
+//        let fr = NSFetchRequest<NSFetchRequestResult>(entityName: Self.entity().name!)
+//        let count = try? context.count(for: fr)
+//        return count ?? 0
+//    }
+//    
+//}
+
+extension NSManagedObjectContext{
+    
+    func totalObjects(entity:NSEntityDescription)-> Int{
+        guard let name = entity.name else {
+            return 0
+        }
+        
+        let fr = NSFetchRequest<NSFetchRequestResult>(entityName: name)
+        guard let tot = try? self.count(for: fr) else {
+            return 0
+        }
+        return tot
+    }
+    
 }

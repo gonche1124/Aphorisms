@@ -16,8 +16,29 @@ struct AphorismsApp: App {
         WindowGroup {
             SplitView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                .onAppear(){
+                    loadDemoQuotes()
+                }
             
         }
         
+        
+        
+    }
+    
+    func loadDemoQuotes(){
+        //Load Dummy dataset from AZQuotes100
+        let Azquotes100 = Importer().decodeLocalQuotes("AZQuotes100")
+        for quote in Azquotes100{
+            _ = Quote(fromStruct: quote, in: persistenceController.container.viewContext)
+        }
+        
+        //Load dummyquotes from WSQuotes100
+        let Wsquotes100 = Importer().decodeLocalQuotes("WSQuotes100")
+        for quote in Wsquotes100{
+            _ = Quote(fromStruct: quote, in: persistenceController.container.viewContext)
+        }
+        
+        try? persistenceController.container.viewContext.save()
     }
 }

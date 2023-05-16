@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import CoreData
 
 
 enum NavItem:Hashable, Identifiable, CustomStringConvertible {
@@ -31,6 +32,27 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     var id:Self{
         return self
     }
+    
+    //Returns the Entity
+    var entity:NSEntityDescription{
+        switch self {
+        case .AllQuotes, .Favorites:
+            return Quote.entity()
+        case .Authors:
+            return Author.entity()
+        case .Themes:
+            return Theme.entity()
+        case .Tags:
+            return Tag.entity()
+        default:
+            return NSManagedObject.entity()
+        }
+    }
+    
+    //TODO
+//    var fr:NSFetchRequest<NSFetchRequestResult>{
+//        switch
+//    }
     
 }
 

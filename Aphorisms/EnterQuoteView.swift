@@ -19,6 +19,11 @@ struct EnterQuoteView: View {
     @State private var quote:QuoteStruct = .empty
     //@State private var quote:Quote
 
+    //Core Data Arrays
+    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
+    var authors: FetchedResults<Author>
+    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
+    var themes:FetchedResults<Theme>
     
     var viewType:SingleQuoteViewType
     
@@ -41,19 +46,22 @@ struct EnterQuoteView: View {
                     //Toggle("Favorite", isOn: $quote.favorite)
                 }
                 
-                Picker(selection: $quote.author.name, label: Text("Author")) {
-                    ForEach(Array(Set(loremIpsumAuthorList)), id: \.self) {
-                           Text($0).tag($0)
+                //Author:
+                Picker(selection: $quote.author, label: Text("Author")){
+                    ForEach(authors){ author in
+                        Text(author.unwrappedName).tag(author)
                     }
                 }
                 .padding(.horizontal)
                 
-                Picker(selection:$quote.topic.name, label:Text("Theme")){
-                    ForEach(Array(Set(loremIpsumTheme)), id: \.self){
-                        Text($0).tag($0)
+                //Theme:
+                Picker(selection: $quote.topic, label: Text("Theme")){
+                    ForEach(themes){ topic in
+                        Text(topic.unwrappedName).tag(topic)
                     }
                 }
                 .padding(.horizontal)
+                
             }
             .padding(.vertical)
             .navigationTitle(viewType.title)

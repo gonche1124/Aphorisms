@@ -15,33 +15,18 @@ struct PersistenceController {
         let result = PersistenceController(inMemory: true)
         let viewContext = result.container.viewContext
         
-        //Set up Dummy Quotes
-//        let mockQuotes = (1..<100).map{ item in
-//            var au = Author(context: viewContext)
-//            au.name = Array(loremIpsumAuthorList.shuffled().prefix(2)).joined(separator:" ")
-//            
-//            var to = Theme(context: viewContext)
-//            to.name = loremIpsumTheme.randomElement() ?? "Empty"
-//            
-//            var tg = loremIpsumTags.shuffled().prefix(totTags.randomElement() ?? 1).map{
-//                var tempTag = Tag(context: viewContext)
-//                tempTag.name = $0
-//                return tempTag
-//            }
-//            
-//            var qt = Quote(context: viewContext)
-//            qt.author = au
-//            qt.theme = to
-//            qt.quoteText = loremIpsumList.shuffled().prefix(totWords.randomElement() ?? 10).joined(separator: " ")
-//            return qt
-//        }
+        //Load Dummy dataset from AZQuotes100
+        let Azquotes100 = Importer().decodeLocalQuotes("AZQuotes100Preview")
+        for quote in Azquotes100{
+            _ = Quote(fromStruct: quote, in: viewContext)
+        }
         
-        let test = Importer().decodeLocalQuotes("AZQuotes100")
+        //Load dummyquotes from WSQuotes100
+        let Wsquotes100 = Importer().decodeLocalQuotes("WSQuotes100Preview")
+        for quote in Wsquotes100{
+            _ = Quote(fromStruct: quote, in: viewContext)
+        }
         
-//        for _ in 0..<10 {
-//            let newItem = Item(context: viewContext)
-//            newItem.timestamp = Date()
-//        }
         do {
             try viewContext.save()
         } catch {
@@ -55,7 +40,7 @@ struct PersistenceController {
 
     let container: NSPersistentContainer
 
-    init(inMemory: Bool = false) {
+    init(inMemory: Bool = true) { //TODO: set to false to preserve changes
         container = NSPersistentContainer(name: "Model")
         if inMemory {
             container.persistentStoreDescriptions.first!.url = URL(fileURLWithPath: "/dev/null")

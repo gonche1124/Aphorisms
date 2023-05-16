@@ -27,7 +27,7 @@ struct QuoteList: View {
             }
         }
         .searchable(text: $searchText, prompt: "Search for Quotes")
-        .responsiveNavigationTitle("Quotes", subtitle: "Showing 34454")
+        .responsiveNavigationTitle("Quotes", subtitle: "Showing \(quotes.count.formatted(.number))")
     }
     
     /// initialier based on a predicate.

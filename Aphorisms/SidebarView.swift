@@ -6,15 +6,16 @@
 //
 
 import SwiftUI
+import CoreData
 
 
 struct SidebarView: View {
     
     @Binding var currentSelection:NavItem?
+    @Environment(\.managedObjectContext) private var viewContext
     
-    let testCases:[TagStruct] = (1..<100).map{TagStruct(name: "\($0)")}
-    
-    let testCases2:[TagStruct] = Array(Set(mockQuotes.map{$0.tags}.flatMap{$0}))
+    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
+    var tags:FetchedResults<Tag>
     
     var body: some View {
         
@@ -23,7 +24,7 @@ struct SidebarView: View {
                 ForEach(NavItem.libraryCases){ item in
                     NavigationLink(value: item){
                         Label(item.title, systemImage: item.image)
-                            .badge(item.totalItems)
+                            .badge(viewContext.totalObjects(entity: item.entity))
                         
                     }
                 }
@@ -33,10 +34,10 @@ struct SidebarView: View {
             #endif
     
             Section("Tags"){
-                ForEach(testCases2){ tag in
+                ForEach(tags) { tag in
                     NavigationLink(value: NavItem.FilteredQuotes(tag.quotePredicate)){
-                        Label(tag.title, systemImage: tag.image)
-                            .badge(tag.totalItems)
+                        Label(tag.unwrappedName, systemImage: "tag")
+                            .badge(Int(tag.totalQuotes))
                     }
                 }
             }
@@ -66,5 +67,6 @@ struct SidebarView_Previews: PreviewProvider {
         NavigationStack{
             SidebarView(currentSelection: .constant(.AllQuotes))
         }
+        .environment(\.managedObjectContext, previewContext)
     }
 }

@@ -46,7 +46,6 @@ struct StackView: View {
                 //QuoteList(myString: test.quotePredicate.description)
             }
             .navigationDestination(for: QuoteStruct.self){ quote in
-                
                 QuoteView(quote: quote)
             }
         }
@@ -62,5 +61,7 @@ struct StackView: View {
 struct StackView_Previews: PreviewProvider {
     static var previews: some View {
         StackView(selectedSideItem: .constant(.AllQuotes))
+            .environment(\.managedObjectContext, previewContext)
     }
+    
 }
