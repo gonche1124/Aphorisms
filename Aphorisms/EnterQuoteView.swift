@@ -8,6 +8,19 @@
 import SwiftUI
 import CoreData
 
+//TODO: Move inot its own extension
+extension Binding {
+    init(_ source: Binding<Value?>, _ defaultValue: Value) {
+        // Ensure a non-nil value in `source`.
+        if source.wrappedValue == nil {
+            source.wrappedValue = defaultValue
+        }
+        // Unsafe unwrap because *we* know it's non-nil now.
+        self.init(source)!
+    }
+}
+
+
 struct EnterQuoteView: View {
     
     //Environment:
@@ -28,12 +41,12 @@ struct EnterQuoteView: View {
     var viewType:SingleQuoteViewType
     
     //Temporary
-    var authorList = loremIpsumAuthorList
-    var themeList = loremIpsumTheme
+//    var authorList = loremIpsumAuthorList
+//    var themeList = loremIpsumTheme
     
     //test:
-    @State private var pickerSelection = "One"
-    private var testArray = (1..<100).map{"Num \($0)"}
+//    @State private var pickerSelection = "One"
+//    private var testArray = (1..<100).map{"Num \($0)"}
     
     var body: some View {
         NavigationStack{
@@ -78,40 +91,40 @@ struct EnterQuoteView: View {
     }
     
     /// TESTING
-    var authorFieldPicker:some View{
-        #if os(iOS)
-        Section("Author"){
-            NavigationLink(destination: {
-                SelectionListView()
-                
-            }, label: {
-                //Text("Author:")
-                //TextField("My title", text: $pickerSelection)
-                    
-                LabeledContent(content: {
-                    Text(pickerSelection)
-                }, label: {
-                    Text("Author:")
-                })
-            })
-        }
-        #else
-        NavigationLink(destination: {
-            SelectionListView()
-            
-        }, label: {
-            LabeledContent(content: {
-                Text(pickerSelection)
-                    //.padding(.leading)
-                    .frame(maxWidth:.infinity, alignment: .leading)
-        
-            }, label: {
-                Text("Author:")
-            })
-
-        })
-        #endif
-    }
+//    var authorFieldPicker:some View{
+//        #if os(iOS)
+//        Section("Author"){
+//            NavigationLink(destination: {
+//                SelectionListView()
+//
+//            }, label: {
+//                //Text("Author:")
+//                //TextField("My title", text: $pickerSelection)
+//
+//                LabeledContent(content: {
+//                    Text(pickerSelection)
+//                }, label: {
+//                    Text("Author:")
+//                })
+//            })
+//        }
+//        #else
+//        NavigationLink(destination: {
+//            SelectionListView()
+//
+//        }, label: {
+//            LabeledContent(content: {
+//                Text(pickerSelection)
+//                    //.padding(.leading)
+//                    .frame(maxWidth:.infinity, alignment: .leading)
+//
+//            }, label: {
+//                Text("Author:")
+//            })
+//
+//        })
+//        #endif
+//    }
     
     ///Quote section title
     var quoteSectionTitle:String{
@@ -162,13 +175,14 @@ extension EnterQuoteView {
     init(_ type:SingleQuoteViewType = .new) {
         self.viewType = type
         if case SingleQuoteViewType.update(let value) = type{
-            self._quote = State(initialValue: value)
+            self._quote = State(initialValue: value.quoteStruct)
+            //TODO: Include the NSMANAgedObjectID
         }
         
     }
     
     enum SingleQuoteViewType{
-        case new, update(_ quote:QuoteStruct)
+        case new, update(_ quote:Quote)
         
         var title:String{
             self == .new ? "New Quote" : "Update Quote"

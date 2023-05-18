@@ -37,15 +37,15 @@ struct StackView: View {
                     Text("Select an item from the left")
                 }
             }
-            .navigationDestination(for: ThemeStruct.self){ test in
-                QuoteList(predicate: test.quotePredicate)
+            .navigationDestination(for: Theme.self){ topic in
+                QuoteList(predicate: topic.quotePredicate)
                 //QuoteList(myString: test.quotePredicate.description)
             }
-            .navigationDestination(for: AuthorStruct.self){ test in
-                QuoteList(predicate: test.quotePredicate)
+            .navigationDestination(for: Author.self){ author in
+                QuoteList(predicate: author.quotePredicate)
                 //QuoteList(myString: test.quotePredicate.description)
             }
-            .navigationDestination(for: QuoteStruct.self){ quote in
+            .navigationDestination(for: Quote.self){ quote in
                 QuoteView(quote: quote)
             }
         }

@@ -12,7 +12,7 @@ struct QuoteView: View {
     //Environment Variables
     @Environment(\.managedObjectContext) private var viewContext
     
-    var quote:QuoteStruct
+    var quote:Quote
     
     @State private var isEditing:Bool = false //present Modal
     
@@ -20,12 +20,12 @@ struct QuoteView: View {
         VStack(spacing:10){
             topView
             Spacer()
-            Text(quote.quoteText)
+            Text(quote.unwrappedQuoteText)
                 .font(.title2)
                 .multilineTextAlignment(.center)
                 .italic()
                 .padding(.horizontal)
-            Text(quote.authorName)
+            Text(quote.unwrappedAuthorName)
                 .foregroundColor(.secondary)
                 .font(.title3)
                 .frame(maxWidth:.infinity,alignment: Alignment.init(horizontal: .leadingTwoThirds, vertical: .center))
@@ -33,15 +33,15 @@ struct QuoteView: View {
             Spacer()
             GroupBox(content: {
                 HStack{
-                    ForEach(quote.tags){ tag in
-                        Text("\(tag.name)")
+                    ForEach(quote.tagArray){ tag in
+                        Text("\(tag.unwrappedName)")
                             .padding(.horizontal)
                             .background(Capsule().fill(.blue))
                     }
                     Spacer()
                 }
             }, label: {
-                Text("Total Tags: \(quote.tags.count)")
+                Text("Total Tags: \(quote.tagArray.count)")
             })
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -73,7 +73,7 @@ struct QuoteView: View {
             Image(systemName: "heart.fill")
                 .imageScale(.large)
             Spacer()
-            Text(quote.themeName)
+            Text(quote.unwrappedTopicName)
                 .textCase(.uppercase)
                 .bold()
                 .foregroundColor(.accentColor)
@@ -108,9 +108,12 @@ extension VerticalAlignment {
 
 //MARRK: - Preview
 struct QuoteView_Previews: PreviewProvider {
+    
+    
+    
     static var previews: some View {
-        
-            QuoteView(quote: mockQuotes.first!)
+        let sampleQuote = Quote(fromStruct: mockQuotes.first!, in: previewContext)
+            return QuoteView(quote: sampleQuote)
                 .frame(maxWidth:450)
                 .environment(\.managedObjectContext, previewContext)
         

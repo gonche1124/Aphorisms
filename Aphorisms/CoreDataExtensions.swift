@@ -19,7 +19,12 @@ extension Sequence where Element: Hashable {
 }
 
 
-
+////MARK: Custom Protocols
+//protocol Unwrappable{
+//
+//    /// main value to display unwrapped
+//    var unwrappedValue:String{ get }
+//}
 
 //MARK: - Author
 extension Author{
@@ -40,7 +45,18 @@ extension Author{
         self.init(context: context)
         self.name = fromStruct.name
     }
+    
+    //Returns the predicate that fetches all quotes with the given Theme
+    var quotePredicate:NSPredicate{
+        NSPredicate(format: "author.name == %@", unwrappedName)
+    }
+    
+    /// returns a struct
+    var authorStruct:AuthorStruct{
+        AuthorStruct(name: self.unwrappedName)
+    }
 }
+
 
 //MARK: - Theme
 extension Theme{
@@ -62,7 +78,17 @@ extension Theme{
         self.name = fromStruct.name
     }
     
+    //Returns the predicate that fetches all quotes with the given Theme
+    var quotePredicate:NSPredicate{
+        NSPredicate(format: "topic.name == %@", unwrappedName)
+    }
+    
+    var themeStruct:ThemeStruct{
+        ThemeStruct(name: self.unwrappedName)
+    }
+    
 }
+
 
 //MARK: - Tag
 extension Tag{
@@ -90,9 +116,11 @@ extension Tag{
         NSPredicate(format: "ANY hasTags.tagName == %@", unwrappedName)
     }
     
-    
-    
+    var tagStruct:TagStruct{
+        TagStruct(name: unwrappedName)
+    }
 }
+
 
 //MARK: - Quote
 extension Quote{
@@ -103,6 +131,14 @@ extension Quote{
     
     var unwrappedAuthorName:String{
         author?.unwrappedName ?? ""
+    }
+    
+    var unwrappedTopicName:String{
+        theme?.unwrappedName ?? ""
+    }
+    
+    var tagArray:[Tag]{
+        return Array(tags as? Set<Tag> ?? [])
     }
     
     convenience init(fromStruct:QuoteStruct, in context:NSManagedObjectContext){
@@ -116,20 +152,12 @@ extension Quote{
             self.addToTags(Tag(fromStruct: tagStruct, in: context))
         }
     }
+    
+    var quoteStruct:QuoteStruct{
+        QuoteStruct(quoteText: self.unwrappedQuoteText, author: AuthorStruct(name: unwrappedAuthorName), topic: ThemeStruct(name: unwrappedTopicName), tags: self.tagArray.map{$0.tagStruct})
+    }
 }
-//
-//extension NSManagedObject{
-//    
-//    static func totalObjects(in context:NSManagedObjectContext)->Int{
-//        
-//        
-//        
-//        let fr = NSFetchRequest<NSFetchRequestResult>(entityName: Self.entity().name!)
-//        let count = try? context.count(for: fr)
-//        return count ?? 0
-//    }
-//    
-//}
+
 
 extension NSManagedObjectContext{
     

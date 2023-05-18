@@ -35,6 +35,12 @@ struct PersistenceController {
             let nsError = error as NSError
             fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
         }
+        
+        //let a :[Author] = Importer().duplicateEntities(context: viewContext)
+        let a :[String] = Importer().duplicateEntities(for: Author.self, keypath: \.unwrappedName, context: viewContext)
+        print(a)
+        print(a.count)
+        
         return result
     }()
 
