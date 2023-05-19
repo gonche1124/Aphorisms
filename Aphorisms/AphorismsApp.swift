@@ -27,18 +27,33 @@ struct AphorismsApp: App {
     }
     
     func loadDemoQuotes(){
+        //background context
+        let backgroundContext = persistenceController.container.newBackgroundContext()
+        
         //Load Dummy dataset from AZQuotes100
         let Azquotes100 = Importer().decodeLocalQuotes("AZQuotes100")
         for quote in Azquotes100{
-            _ = Quote(fromStruct: quote, in: persistenceController.container.viewContext)
+            _ = Quote(fromStruct: quote, in: backgroundContext)
         }
         
         //Load dummyquotes from WSQuotes100
         let Wsquotes100 = Importer().decodeLocalQuotes("WSQuotes100")
         for quote in Wsquotes100{
-            _ = Quote(fromStruct: quote, in: persistenceController.container.viewContext)
+            _ = Quote(fromStruct: quote, in: backgroundContext)
         }
         
-        try? persistenceController.container.viewContext.save()
+        //Remove Duplicates
+        let dubAuthorNames :[String] = Importer().duplicateEntities(for: Author.self, keypath: \.unwrappedName, context: backgroundContext)
+        dubAuthorNames.forEach{ name in
+            Importer().mergeAuthors(withName: name, context: backgroundContext)
+        }
+        
+        //Remove Duplicates
+        let dubThemesNames:[String] = Importer().duplicateEntities(for: Theme.self, keypath: \.unwrappedName, context: backgroundContext)
+        dubThemesNames.forEach{ name in
+            Importer().mergeTheme(withName: name, context: backgroundContext)
+        }
+        
+        try? backgroundContext.save()
     }
 }

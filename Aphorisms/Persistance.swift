@@ -27,6 +27,13 @@ struct PersistenceController {
             _ = Quote(fromStruct: quote, in: viewContext)
         }
         
+        //let a :[Author] = Importer().duplicateEntities(context: viewContext)
+        //TODO: Move to background Task
+        let dubAuthorNames :[String] = Importer().duplicateEntities(for: Author.self, keypath: \.unwrappedName, context: viewContext)
+        dubAuthorNames.forEach{ name in
+            Importer().mergeAuthors(withName: name, context: viewContext)
+        }
+        
         do {
             try viewContext.save()
         } catch {
@@ -36,10 +43,10 @@ struct PersistenceController {
             fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
         }
         
-        //let a :[Author] = Importer().duplicateEntities(context: viewContext)
-        let a :[String] = Importer().duplicateEntities(for: Author.self, keypath: \.unwrappedName, context: viewContext)
-        print(a)
-        print(a.count)
+      
+        
+        //print(dubAuthorNames)
+        //print(dubAuthorNames.count)
         
         return result
     }()

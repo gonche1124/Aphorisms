@@ -35,24 +35,7 @@ struct Importer{
     }
     
     
-    /// Duplicate GENERICS based as long as NSMAnagedObetc conforms to unwrappable
-//    func duplicateEntities<T>(context:NSManagedObjectContext)->[T] where T:NSManagedObject, T:Unwrappable {
-//        guard let entityName = T.entity().name else {
-//            return []
-//        }
-//        let request = NSFetchRequest<T>(entityName: entityName)
-//        guard let  results = try? context.fetch(request) else {
-//            return []
-//        }
-//
-//        let grouppedArray = Dictionary(results.map{($0.unwrappedValue, 1)}, uniquingKeysWith: +)
-//        let duplicateValues = grouppedArray.filter{$1 > 1}.keys
-//        let output = results.filter{ entity in
-//            duplicateValues.contains(entity.unwrappedValue)
-//        }
-//        return output
-//    }
-    
+    /// Gets the list of duplicate entities and returns the keypath passed as parameter.
     func duplicateEntities<T>(for: T.Type, keypath:KeyPath<T, String>, context:NSManagedObjectContext)->[String] where T:NSManagedObject {
         //Check that the entity name is not empty
         guard let entityName = T.entity().name else {
@@ -69,16 +52,53 @@ struct Importer{
         let duplicateValues = grouppedArray.filter{$1 > 1}.keys
         return Array(duplicateValues)
         
-//        let output = results.filter{ entity in
-//            //print("===" + entity[keyPath: keypath] + "\(duplicateValues.contains(entity[keyPath: keypath]))")
-//            return duplicateValues.contains(entity[keyPath: keypath])
-//        }
-//        return output
     }
     
     //Merge N Authors
+    func mergeAuthors(withName:String, context:NSManagedObjectContext){
+        //Checks it is still a duplicate
+        let fr = NSFetchRequest<Author>(entityName: "Author")
+        fr.predicate = NSPredicate(format: "name == %@", withName)
+        guard var duplicateAuthors = try? context.fetch(fr), duplicateAuthors.count > 1 else {
+            return
+        }
+        
+        //Define winner and loosers
+        let winner = duplicateAuthors.first!
+        duplicateAuthors.removeFirst()
+        
+        duplicateAuthors.forEach { author in
+            guard let quotes = author.quotes else { return }
+            for case let quote as Quote in quotes{
+                quote.author = winner
+                context.delete(author)
+            }
+        }
+        
+    }
+    
     
     //Merge N Themes
+    func mergeTheme(withName:String, context:NSManagedObjectContext){
+        //Checks it is still a duplicate
+        let fr = NSFetchRequest<Theme>(entityName: "Theme")
+        fr.predicate = NSPredicate(format: "name == %@", withName)
+        guard var duplicateThemes = try? context.fetch(fr), duplicateThemes.count > 1 else {
+            return
+        }
+        
+        //Define winner and loosers
+        let winner = duplicateThemes.first!
+        duplicateThemes.removeFirst()
+        duplicateThemes.forEach { topic in
+            guard let quotes = topic.quotes else { return }
+            for case let quote as Quote in quotes{
+                quote.theme = winner
+                context.delete(topic)
+            }
+        }
+        
+    }
     
     //Merge N Tags
     
@@ -87,13 +107,73 @@ struct Importer{
     
 }
 
-
-
-
-
-//from URL JSON to Structs
-
-
-//From Structs to Core Data
-
-//Read asset from the Assets file
+//private func deduplicateAndWait(tagObjectIDs: [NSManagedObjectID]) {
+//    // Make any store changes on a background context
+//    let taskContext = persistentContainer.backgroundContext()
+//
+//    // Use performAndWait because each step relies on the sequence.
+//    // Because historyQueue runs in the background, waiting won’t block the main queue.
+//    taskContext.performAndWait {
+//        tagObjectIDs.forEach { tagObjectID in
+//            deduplicate(tagObjectID: tagObjectID, performingContext: taskContext)
+//        }
+//        // Save the background context to trigger a notification and merge the result into the viewContext.
+//        taskContext.save(with: .deduplicate)
+//    }
+//}
+//
+///**
+// Deduplicate a single tag.
+// */
+//private func deduplicate(tagObjectID: NSManagedObjectID, performingContext: NSManagedObjectContext) {
+//    guard let tag = performingContext.object(with: tagObjectID) as? Tag,
+//        let tagName = tag.name else {
+//        fatalError("###\(#function): Failed to retrieve a valid tag with ID: \(tagObjectID)")
+//    }
+//
+//    // Fetch all tags with the same name, sorted by uuid.
+//    let fetchRequest: NSFetchRequest<Tag> = Tag.fetchRequest()
+//    fetchRequest.sortDescriptors = [NSSortDescriptor(key: Schema.Tag.uuid.rawValue, ascending: true)]
+//    fetchRequest.predicate = NSPredicate(format: "\(Schema.Tag.name.rawValue) == %@", tagName)
+//
+//    // Return if there are no duplicates.
+//    guard var duplicatedTags = try? performingContext.fetch(fetchRequest), duplicatedTags.count > 1 else {
+//        return
+//    }
+//    print("###\(#function): Deduplicating tag with name: \(tagName), count: \(duplicatedTags.count)")
+//
+//    // Pick the first tag as the winner.
+//    let winner = duplicatedTags.first!
+//    duplicatedTags.removeFirst()
+//    remove(duplicatedTags: duplicatedTags, winner: winner, performingContext: performingContext)
+//}
+//
+///**
+// Remove duplicate tags from their respective posts, replacing them with the winner.
+// */
+//private func remove(duplicatedTags: [Tag], winner: Tag, performingContext: NSManagedObjectContext) {
+//    duplicatedTags.forEach { tag in
+//        defer { performingContext.delete(tag) }
+//        guard let posts = tag.posts else { return }
+//
+//        for case let post as Post in posts {
+//            if let mutableTags: NSMutableSet = post.tags?.mutableCopy() as? NSMutableSet {
+//                if mutableTags.contains(tag) {
+//                    mutableTags.remove(tag)
+//                    mutableTags.add(winner)
+//                }
+//            }
+//        }
+//    }
+//}
+//
+//
+//
+//
+//
+////from URL JSON to Structs
+//
+//
+////From Structs to Core Data
+//
+////Read asset from the Assets file
