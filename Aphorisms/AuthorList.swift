@@ -14,7 +14,7 @@ struct AuthorList: View {
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var authors:FetchedResults<Author>
     
-    @State private var searchText = ""
+    @State private var searchString = ""
     
     var body: some View {
         List{
@@ -29,13 +29,24 @@ struct AuthorList: View {
                 }
             }
         }
-        .searchable(text: $searchText, prompt: "Search for Author")
+        .searchable(text: $searchString, prompt: "Search for Author")
+        .onChange(of: searchString, perform: updatePredicate)
         .responsiveNavigationTitle("Authors", subtitle: "Showing \(totalQuotesString)")
     }
     
     /// Total quotes formated with commas
     var totalQuotesString:String{
         authors.count.formatted(.number)
+    }
+    
+    /// Returns the mixed Predicate or the base depending on the search string
+    func updatePredicate(_ searchString:String){
+        if searchString.isEmpty {
+            authors.nsPredicate = NSPredicate(value: true)
+        }else{
+            let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
+            authors.nsPredicate = newPredicate
+        }
     }
 }
 

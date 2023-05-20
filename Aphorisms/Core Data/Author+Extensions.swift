@@ -7,6 +7,7 @@
 
 import Foundation
 import CoreData
+import Algorithms
 
 extension Author{
     
@@ -23,7 +24,7 @@ extension Author{
     ///Unique list of Themes
     var themeList:[Theme]{
         let quoteSet =  quotes as? Set<Quote> ?? []
-        return quoteSet.compactMap{$0.theme}.uniqued()
+        return quoteSet.compactMap{$0.theme}.uniqued().map{$0}
     }
     
     /// Initializer from a Struct

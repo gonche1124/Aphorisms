@@ -7,6 +7,7 @@
 
 import Foundation
 import CoreData
+import Algorithms
 
 extension Theme{
    
@@ -15,7 +16,7 @@ extension Theme{
         name ?? ""
     }
     
-    ///Remove de diacritics
+    /// Remove de diacritics
     var unwrappedSearchName:String{
         unwrappedName.folding(options:  [.diacriticInsensitive, .widthInsensitive, .caseInsensitive], locale: .current)
     }
@@ -23,7 +24,7 @@ extension Theme{
     ///Unique list of Themes
     var authorList:[Author]{
         let quoteSet =  quotes as? Set<Quote> ?? []
-        return quoteSet.compactMap{$0.author}.uniqued()
+        return quoteSet.compactMap{$0.author}.uniqued().map{$0}
     }
     
     /// Initializer from a Struct

@@ -12,7 +12,7 @@ struct TopicList: View {
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)], animation: .default)
     var topics:FetchedResults<Theme>
     
-    @State private var searchText = ""
+    @State private var searchString = ""
     
     var body: some View {
         List{
@@ -27,17 +27,24 @@ struct TopicList: View {
                 }
             }
         }
-        .searchable(text: $searchText, prompt: "Search for Theme"){
-            ForEach(topics){ result in
-                Text("Are you looking for \(result.unwrappedName)").searchCompletion(result.unwrappedName)
-            }
-        }
+        .searchable(text: $searchString, prompt: "Search for Theme")
+        .onChange(of: searchString, perform: updatePredicate)
         .responsiveNavigationTitle("Themes", subtitle: "Displayig \(totalQuotesString)")
     }
     
     /// Total quotes formated with commas
     var totalQuotesString:String{
         topics.count.formatted(.number)
+    }
+    
+    /// Returns the mixed Predicate or the base depending on the search string
+    func updatePredicate(_ searchString:String){
+        if searchString.isEmpty {
+            topics.nsPredicate = NSPredicate(value: true)
+        }else{
+            let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
+            topics.nsPredicate = newPredicate
+        }
     }
     
 }

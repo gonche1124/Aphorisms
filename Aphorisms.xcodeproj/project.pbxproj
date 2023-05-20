@@ -24,7 +24,6 @@
 		8A5FC98B2A0E12BA006F5E24 /* Persistance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */; };
 		8A9254252A05F87F006B2BE2 /* AddTagButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9254242A05F87E006B2BE2 /* AddTagButton.swift */; };
 		8A9254272A0742C9006B2BE2 /* QuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9254262A0742C9006B2BE2 /* QuoteView.swift */; };
-		8AA070F72A109F1800D6A70C /* CoreDataExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA070F62A109F1800D6A70C /* CoreDataExtensions.swift */; };
 		8AA070FA2A10A59400D6A70C /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = 8AA070F92A10A59400D6A70C /* Algorithms */; };
 		8AA070FC2A10B0EE00D6A70C /* ImporterExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA070FB2A10B0EE00D6A70C /* ImporterExporter.swift */; };
 		8AA6A2F829F8F04A00CF20A0 /* AddToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */; };
@@ -34,6 +33,7 @@
 		8ABEA47A2A184F1500DEEBB4 /* Author+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4792A184F1500DEEBB4 /* Author+Extensions.swift */; };
 		8ABEA47C2A184F6900DEEBB4 /* Theme+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA47B2A184F6900DEEBB4 /* Theme+Extensions.swift */; };
 		8ABEA47E2A184FB200DEEBB4 /* Tag+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA47D2A184FB200DEEBB4 /* Tag+Extensions.swift */; };
+		8ABEA4802A18530300DEEBB4 /* NSManagedObjectContext+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA47F2A18530300DEEBB4 /* NSManagedObjectContext+Extensions.swift */; };
 		8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */; };
 		8AE6171A29E90F6F004FF3BC /* EnterQuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */; };
 /* End PBXBuildFile section */
@@ -57,7 +57,6 @@
 		8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistance.swift; sourceTree = "<group>"; };
 		8A9254242A05F87E006B2BE2 /* AddTagButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTagButton.swift; sourceTree = "<group>"; };
 		8A9254262A0742C9006B2BE2 /* QuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteView.swift; sourceTree = "<group>"; };
-		8AA070F62A109F1800D6A70C /* CoreDataExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataExtensions.swift; sourceTree = "<group>"; };
 		8AA070FB2A10B0EE00D6A70C /* ImporterExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImporterExporter.swift; sourceTree = "<group>"; };
 		8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddToolBar.swift; sourceTree = "<group>"; };
 		8AAC4F2E29FDFC82000D172A /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
@@ -66,6 +65,7 @@
 		8ABEA4792A184F1500DEEBB4 /* Author+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Author+Extensions.swift"; sourceTree = "<group>"; };
 		8ABEA47B2A184F6900DEEBB4 /* Theme+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme+Extensions.swift"; sourceTree = "<group>"; };
 		8ABEA47D2A184FB200DEEBB4 /* Tag+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tag+Extensions.swift"; sourceTree = "<group>"; };
+		8ABEA47F2A18530300DEEBB4 /* NSManagedObjectContext+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSManagedObjectContext+Extensions.swift"; sourceTree = "<group>"; };
 		8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarLabel.swift; sourceTree = "<group>"; };
 		8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterQuoteView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -133,7 +133,6 @@
 				8A28D1F92A0CAE4F0068DA20 /* SelectionListView.swift */,
 				8A5FC9672A0E03FB006F5E24 /* Model.xcdatamodeld */,
 				8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */,
-				8AA070F62A109F1800D6A70C /* CoreDataExtensions.swift */,
 				8AA070FB2A10B0EE00D6A70C /* ImporterExporter.swift */,
 			);
 			path = Aphorisms;
@@ -154,6 +153,7 @@
 				8ABEA4792A184F1500DEEBB4 /* Author+Extensions.swift */,
 				8ABEA47B2A184F6900DEEBB4 /* Theme+Extensions.swift */,
 				8ABEA47D2A184FB200DEEBB4 /* Tag+Extensions.swift */,
+				8ABEA47F2A18530300DEEBB4 /* NSManagedObjectContext+Extensions.swift */,
 			);
 			path = "Core Data";
 			sourceTree = "<group>";
@@ -251,8 +251,8 @@
 				8A9254252A05F87F006B2BE2 /* AddTagButton.swift in Sources */,
 				8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */,
 				8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */,
-				8AA070F72A109F1800D6A70C /* CoreDataExtensions.swift in Sources */,
 				8A48B48429DE863A00EF949F /* SidebarView.swift in Sources */,
+				8ABEA4802A18530300DEEBB4 /* NSManagedObjectContext+Extensions.swift in Sources */,
 				8A48B49029E39C7000EF949F /* NavigationElement.swift in Sources */,
 				8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */,
 				8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */,

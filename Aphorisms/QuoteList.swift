@@ -15,8 +15,7 @@ struct QuoteList: View {
     
     @State private var searchText = ""
     
-    var title:String = "Quotes"
-    
+    var title:String = "Quotes" //Default value for title
     private var basePredicate :NSPredicate = NSPredicate(value: true)
     
     var body: some View {
@@ -31,14 +30,7 @@ struct QuoteList: View {
             }
         }
         .searchable(text: $searchText, prompt: "Search for Quotes")
-        .onChange(of: searchText) { newValue in
-            quotes.nsPredicate = newValue.isEmpty ? basePredicate : NSPredicate(format: "quoteText CONTAINS %@", newValue)
-                }
-//        {
-//            ForEach(quotes) { result in
-//                Text("Are you looking for \(result.unwrappedAuthorName)?").searchCompletion(result.unwrappedAuthorName)
-//            }
-//        }
+        .onChange(of: searchText, perform: updatePredicate)
         .responsiveNavigationTitle(title, subtitle: "Showing \(quotes.count.formatted(.number))")
     }
     
@@ -51,19 +43,20 @@ struct QuoteList: View {
         if let title = title {
             self.title = "Quotes for " + title
         }
-        
+    }
+    
+    /// Returns the mixed Predicate or the base depending on the search string
+    func updatePredicate(_ searchString:String){
+        if searchString.isEmpty {
+            quotes.nsPredicate = basePredicate
+        }else{
+            let newPredicate = NSPredicate(format: "quoteText CONTAINS[cd] %@", searchString)
+            quotes.nsPredicate = NSCompoundPredicate(type: .and, subpredicates: [basePredicate, newPredicate])
+        }
     }
 }
 
-//init(_ forPredicate:NSPredicate = .tp) {
-//    print("Will create View for predicate: \(forPredicate)")
-//    //let quoteSort: SortDescriptor = SortDescriptor(\Quote.quoteBody, order: .reverse)
-//    let qfr:FetchRequest<Quote> = FetchRequest(sortDescriptors: Quote.sortDescriptor, predicate: forPredicate, animation: .default)
-//    _quotes = qfr
-//    basePredicate = forPredicate
-//    testString = forPredicate.description
-//    print("Did create View for predicate: \(forPredicate)")
-//}
+
 
 //MARK: - Cell View
 struct QuoteCell:View{

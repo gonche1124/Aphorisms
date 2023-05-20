@@ -7,6 +7,7 @@
 
 import Foundation
 import CoreData
+import Algorithms
 
 extension Tag{
     
@@ -23,7 +24,7 @@ extension Tag{
     ///Unique list of Themes
     var quoteList:[Quote]{
         let quoteSet =  quotes as? Set<Quote> ?? []
-        return quoteSet.compactMap{$0}.uniqued() //Not really neccesaary
+        return quoteSet.compactMap{$0}.uniqued().map{$0}
     }
     
     
