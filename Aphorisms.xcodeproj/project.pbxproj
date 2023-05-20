@@ -110,8 +110,8 @@
 		8A48B47329DE845600EF949F /* Aphorisms */ = {
 			isa = PBXGroup;
 			children = (
+				8ABEA4812A18643E00DEEBB4 /* Lists */,
 				8ABEA4762A184DF100DEEBB4 /* Core Data */,
-				8A48B48B29DE99ED00EF949F /* TopicList.swift */,
 				8A48B47429DE845600EF949F /* AphorismsApp.swift */,
 				8A48B47629DE845600EF949F /* SplitView.swift */,
 				8A48B47829DE845900EF949F /* Assets.xcassets */,
@@ -120,8 +120,6 @@
 				8A48B48329DE863A00EF949F /* SidebarView.swift */,
 				8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */,
 				8A48B48529DE88EB00EF949F /* StackView.swift */,
-				8A48B48729DE8D6D00EF949F /* QuoteList.swift */,
-				8A48B48929DE992900EF949F /* AuthorList.swift */,
 				8A48B48F29E39C7000EF949F /* NavigationElement.swift */,
 				8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */,
 				8A9254262A0742C9006B2BE2 /* QuoteView.swift */,
@@ -156,6 +154,16 @@
 				8ABEA47F2A18530300DEEBB4 /* NSManagedObjectContext+Extensions.swift */,
 			);
 			path = "Core Data";
+			sourceTree = "<group>";
+		};
+		8ABEA4812A18643E00DEEBB4 /* Lists */ = {
+			isa = PBXGroup;
+			children = (
+				8A48B48929DE992900EF949F /* AuthorList.swift */,
+				8A48B48729DE8D6D00EF949F /* QuoteList.swift */,
+				8A48B48B29DE99ED00EF949F /* TopicList.swift */,
+			);
+			path = Lists;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
