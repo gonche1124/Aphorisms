@@ -38,11 +38,11 @@ struct StackView: View {
                 }
             }
             .navigationDestination(for: Theme.self){ topic in
-                QuoteList(predicate: topic.quotePredicate)
+                QuoteList(predicate: topic.quotePredicate, title: topic.unwrappedName)
                 //QuoteList(myString: test.quotePredicate.description)
             }
             .navigationDestination(for: Author.self){ author in
-                QuoteList(predicate: author.quotePredicate)
+                QuoteList(predicate: author.quotePredicate, title:author.unwrappedName)
                 //QuoteList(myString: test.quotePredicate.description)
             }
             .navigationDestination(for: Quote.self){ quote in

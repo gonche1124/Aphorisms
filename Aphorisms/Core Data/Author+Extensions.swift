@@ -1,0 +1,44 @@
+//
+//  Author+Extensions.swift
+//  Aphorisms
+//
+//  Created by Andres Gonzalez Casabianca on 5/19/23.
+//
+
+import Foundation
+import CoreData
+
+extension Author{
+    
+    ///Non nil name
+    var unwrappedName:String{
+        name ?? ""
+    }
+    
+    ///Remove de diacritics
+    var unwrappedSearchName:String{
+        unwrappedName.folding(options:  [.diacriticInsensitive, .widthInsensitive, .caseInsensitive], locale: .current)
+    }
+    
+    ///Unique list of Themes
+    var themeList:[Theme]{
+        let quoteSet =  quotes as? Set<Quote> ?? []
+        return quoteSet.compactMap{$0.theme}.uniqued()
+    }
+    
+    /// Initializer from a Struct
+    convenience init(fromStruct:AuthorStruct, in context:NSManagedObjectContext) {
+        self.init(context: context)
+        self.name = fromStruct.name
+    }
+    
+    //Returns the predicate that fetches all quotes with the given Theme
+    var quotePredicate:NSPredicate{
+        NSPredicate(format: "author.name == %@", unwrappedName)
+    }
+    
+    /// returns a struct
+    var authorStruct:AuthorStruct{
+        AuthorStruct(name: self.unwrappedName)
+    }
+}

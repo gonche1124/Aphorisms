@@ -19,11 +19,7 @@ struct AphorismsApp: App {
                 .onAppear(){
                     loadDemoQuotes()
                 }
-            
         }
-        
-        
-        
     }
     
     func loadDemoQuotes(){
