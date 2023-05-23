@@ -25,10 +25,8 @@ struct StackView: View {
                         TopicList()
                     case .FilteredQuotes(let predicate):
                         QuoteList(predicate: predicate)
-                        //QuoteList(myString:predicate.description)
                     case .Favorites:
-                        QuoteList(predicate: NSPredicate(value: true))
-                        //QuoteList(myString:"Favorite View")
+                        QuoteList(predicate: NSPredicate(format: "favorite == true"))
                     default:
                         Text("Empty View of invalid case")
                     }

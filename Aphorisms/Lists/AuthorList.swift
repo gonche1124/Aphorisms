@@ -32,6 +32,7 @@ struct AuthorList: View {
         .searchable(text: $searchString, prompt: "Search for Author")
         .onChange(of: searchString, perform: updatePredicate)
         .responsiveNavigationTitle("Authors", subtitle: "Showing \(totalQuotesString)")
+
     }
     
     /// Total quotes formated with commas

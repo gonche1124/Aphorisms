@@ -12,38 +12,18 @@ struct QuoteView: View {
     //Environment Variables
     @Environment(\.managedObjectContext) private var viewContext
     
-    var quote:Quote
-    
+    @ObservedObject var quote:Quote
     @State private var isEditing:Bool = false //present Modal
+    @State private var willDelete:Bool = false
     
     var body: some View {
         VStack(spacing:10){
             topView
             Spacer()
-            Text(quote.unwrappedQuoteText)
-                .font(.title2)
-                .multilineTextAlignment(.center)
-                .italic()
-                .padding(.horizontal)
-            Text(quote.unwrappedAuthorName)
-                .foregroundColor(.secondary)
-                .font(.title3)
-                .frame(maxWidth:.infinity,alignment: Alignment.init(horizontal: .leadingTwoThirds, vertical: .center))
-            
+            quoteText
+            authorNameView
             Spacer()
-            GroupBox(content: {
-                HStack{
-                    ForEach(quote.tagArray){ tag in
-                        Text("\(tag.unwrappedName)")
-                            .padding(.horizontal)
-                            .background(Capsule().fill(.blue))
-                    }
-                    Spacer()
-                }
-            }, label: {
-                Text("Total Tags: \(quote.tagArray.count)")
-            })
-            .frame(maxWidth: .infinity, alignment: .leading)
+            tagBox
         }
         .padding()
         .toolbar{
@@ -51,14 +31,14 @@ struct QuoteView: View {
                 Button(action: {isEditing.toggle()}, label: {
                     Label("Edit Details", systemImage: "pencil")
                 })
-                Button(action: {}, label: {
-                    Label("Love Quote", systemImage: "heart")
+                Button(action: toggleFavorite, label: {
+                    Label(quote.favorite ? "Unlove" : "Love", systemImage: "heart")
                 })
-                Button(action: {}, label: {
+                Button(action: shareQuote, label: {
                     Label("Share Quote", systemImage: "square.and.arrow.up")
                 })
                 Divider()
-                Button(action: {}, label: {
+                Button(role: .destructive, action: {willDelete.toggle()}, label: {
                     Label("Delete Quote", systemImage: "trash")
                 })
                 
@@ -67,10 +47,15 @@ struct QuoteView: View {
         .sheet(isPresented: $isEditing){
             EnterQuoteView(.update(quote))
         }
+        .confirmationDialog("Are you sure you want to delete it?", isPresented: $willDelete) {
+            Button("Delete", role: .destructive, action: deleteQuote)
+        }
     }
+    
+    /// View that includes the heart and the Theme name
     var topView: some View{
         HStack{
-            Image(systemName: "heart.fill")
+            Image(systemName: (quote.favorite ? "heart.fill" : "heart"))
                 .imageScale(.large)
             Spacer()
             Text(quote.unwrappedTopicName)
@@ -79,8 +64,66 @@ struct QuoteView: View {
                 .foregroundColor(.accentColor)
         }
     }
-        
+    
+    /// View of the  Quote
+    var quoteText: some View{
+        Text(quote.unwrappedQuoteText)
+            .font(.title2)
+            .multilineTextAlignment(.center)
+            .italic()
+            .padding(.horizontal)
+    }
+    
+    /// View of the author name.
+    var authorNameView: some View {
+        Text(quote.unwrappedAuthorName)
+            .foregroundColor(.secondary)
+            .font(.title3)
+            .frame(maxWidth:.infinity,alignment: Alignment.init(horizontal: .leadingTwoThirds, vertical: .center))
+    }
+    
+    /// Tag Box
+    var tagBox: some View{
+        GroupBox(content: {
+            HStack{
+                ForEach(quote.tagArray){ tag in
+                    Text("\(tag.unwrappedName)")
+                        .padding(.horizontal)
+                        .background(Capsule().fill(.blue))
+                }
+                Spacer()
+            }
+        }, label: {
+            Text("Total Tags: \(quote.tagArray.count)")
+        })
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
 }
+
+//MARK: - Actions
+extension QuoteView{
+    
+    //toggles fav.
+    func toggleFavorite(){
+        self.quote.favorite.toggle()
+        try? viewContext.save()
+        
+    }
+    
+    //Deletes the current quote.
+    func deleteQuote(){
+        viewContext.delete(quote)
+        try? viewContext.save()
+    }
+    
+    func shareQuote(){
+        // TODO:Implement
+        print("\(#file):\(#line) : \(#function))")
+    }
+    
+}
+
+
 
 //TODO: move to Framework
 private struct SecondThirdAlignment: AlignmentID {
@@ -106,17 +149,18 @@ extension VerticalAlignment {
 
 
 
-//MARRK: - Preview
+//MARK: - Preview
 struct QuoteView_Previews: PreviewProvider {
     
-    
-    
     static var previews: some View {
-        let sampleQuote = Quote(fromStruct: mockQuotes.first!, in: previewContext)
-            return QuoteView(quote: sampleQuote)
+        let sampleQuote = Quote(fromStruct: QuoteStruct(quoteText: "Sample quote",
+                                                        author: AuthorStruct(name: "John Doe"),
+                                                        topic: ThemeStruct(name: "love"),
+                                                        tags: []),
+                                in: previewContext)
+        
+        return QuoteView(quote: sampleQuote)
                 .frame(maxWidth:450)
                 .environment(\.managedObjectContext, previewContext)
-        
-        
     }
 }

@@ -8,19 +8,6 @@
 import SwiftUI
 import CoreData
 
-//TODO: Move inot its own extension
-extension Binding {
-    init(_ source: Binding<Value?>, _ defaultValue: Value) {
-        // Ensure a non-nil value in `source`.
-        if source.wrappedValue == nil {
-            source.wrappedValue = defaultValue
-        }
-        // Unsafe unwrap because *we* know it's non-nil now.
-        self.init(source)!
-    }
-}
-
-
 struct EnterQuoteView: View {
     
     //Environment:
@@ -30,23 +17,13 @@ struct EnterQuoteView: View {
     //Controls:
     @State private var canSave:Bool = false
     @State private var quote:QuoteStruct = .empty
-    //@State private var quote:Quote
+    private var managedObjectID:NSManagedObjectID? = nil
 
     //Core Data Arrays
-    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
-    var authors: FetchedResults<Author>
-    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
-    var themes:FetchedResults<Theme>
+    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)]) var authors: FetchedResults<Author>
+    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)]) var themes:FetchedResults<Theme>
     
     var viewType:SingleQuoteViewType
-    
-    //Temporary
-//    var authorList = loremIpsumAuthorList
-//    var themeList = loremIpsumTheme
-    
-    //test:
-//    @State private var pickerSelection = "One"
-//    private var testArray = (1..<100).map{"Num \($0)"}
     
     var body: some View {
         NavigationStack{
@@ -56,21 +33,23 @@ struct EnterQuoteView: View {
                         .lineLimit(4...10)
                         .frame(maxWidth: 450)
                         .padding(.horizontal)
-                    //Toggle("Favorite", isOn: $quote.favorite)
+                    Toggle("Favorite", isOn: $quote.favorite)
                 }
                 
                 //Author:
-                Picker(selection: $quote.author, label: Text("Author")){
+                Picker(selection: $quote.author.name, label: Text("Author")){
+                    Text("Select an Author").tag(AuthorStruct.empty.name)
                     ForEach(authors){ author in
-                        Text(author.unwrappedName).tag(author)
+                        Text(author.unwrappedName).tag(author.unwrappedName)
                     }
                 }
                 .padding(.horizontal)
                 
                 //Theme:
-                Picker(selection: $quote.topic, label: Text("Theme")){
+                Picker(selection: $quote.topic.name, label: Text("Theme")){
+                    Text("Select a Theme").tag(ThemeStruct.empty.name)
                     ForEach(themes){ topic in
-                        Text(topic.unwrappedName).tag(topic)
+                        Text(topic.unwrappedName).tag(topic.unwrappedName)
                     }
                 }
                 .padding(.horizontal)
@@ -90,42 +69,6 @@ struct EnterQuoteView: View {
         }
     }
     
-    /// TESTING
-//    var authorFieldPicker:some View{
-//        #if os(iOS)
-//        Section("Author"){
-//            NavigationLink(destination: {
-//                SelectionListView()
-//
-//            }, label: {
-//                //Text("Author:")
-//                //TextField("My title", text: $pickerSelection)
-//
-//                LabeledContent(content: {
-//                    Text(pickerSelection)
-//                }, label: {
-//                    Text("Author:")
-//                })
-//            })
-//        }
-//        #else
-//        NavigationLink(destination: {
-//            SelectionListView()
-//
-//        }, label: {
-//            LabeledContent(content: {
-//                Text(pickerSelection)
-//                    //.padding(.leading)
-//                    .frame(maxWidth:.infinity, alignment: .leading)
-//
-//            }, label: {
-//                Text("Author:")
-//            })
-//
-//        })
-//        #endif
-//    }
-    
     ///Quote section title
     var quoteSectionTitle:String{
         #if os(iOS)
@@ -136,26 +79,26 @@ struct EnterQuoteView: View {
     }
     
     /// Author field that is platform specific.
-    var authorField:some View{
-        #if os(iOS)
-        Section("Author"){
-            TextField("Author", text: $quote.author.name)
-        }
-        #else
-        TextField("Author:", text: $quote.author.name)
-        #endif
-    }
+//    var authorField:some View{
+//        #if os(iOS)
+//        Section("Author"){
+//            TextField("Author", text: $quote.author.name)
+//        }
+//        #else
+//        TextField("Author:", text: $quote.author.name)
+//        #endif
+//    }
     
     /// Theme field that is platform specific
-    var themeField:some View {
-        #if os(iOS)
-        Section("Theme"){
-            TextField("Theme", text: $quote.theme.name)
-        }
-        #else
-        TextField("Theme:", text: $quote.topic.name)
-        #endif
-    }
+//    var themeField:some View {
+//        #if os(iOS)
+//        Section("Theme"){
+//            TextField("Theme", text: $quote.theme.name)
+//        }
+//        #else
+//        TextField("Theme:", text: $quote.topic.name)
+//        #endif
+//    }
     
     /// Save Button
     var saveButton:some View{
@@ -176,6 +119,7 @@ extension EnterQuoteView {
         self.viewType = type
         if case SingleQuoteViewType.update(let value) = type{
             self._quote = State(initialValue: value.quoteStruct)
+            self.managedObjectID = value.objectID
             //TODO: Include the NSMANAgedObjectID
         }
         

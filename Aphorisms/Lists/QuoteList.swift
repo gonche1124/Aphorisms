@@ -32,7 +32,14 @@ struct QuoteList: View {
         .searchable(text: $searchText, prompt: "Search for Quotes")
         .onChange(of: searchText, perform: updatePredicate)
         .responsiveNavigationTitle(title, subtitle: "Showing \(quotes.count.formatted(.number))")
+    
     }
+    
+ 
+}
+
+//Actions and inits
+extension QuoteList{
     
     /// initialier based on a predicate. and a title
     init(predicate:NSPredicate = NSPredicate(value: true), title:String? = nil){

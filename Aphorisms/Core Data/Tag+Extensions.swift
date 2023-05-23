@@ -36,7 +36,7 @@ extension Tag{
     
     //Returns the predicate that fetches all quotes with the given tag
     var quotePredicate:NSPredicate{
-        NSPredicate(format: "ANY hasTags.tagName == %@", unwrappedName)
+        NSPredicate(format: "ANY tags.name == %@", unwrappedName)
     }
     
     var tagStruct:TagStruct{

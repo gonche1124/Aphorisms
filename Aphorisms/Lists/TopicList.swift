@@ -30,6 +30,7 @@ struct TopicList: View {
         .searchable(text: $searchString, prompt: "Search for Theme")
         .onChange(of: searchString, perform: updatePredicate)
         .responsiveNavigationTitle("Themes", subtitle: "Displayig \(totalQuotesString)")
+
     }
     
     /// Total quotes formated with commas

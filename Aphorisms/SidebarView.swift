@@ -24,7 +24,7 @@ struct SidebarView: View {
                 ForEach(NavItem.libraryCases){ item in
                     NavigationLink(value: item){
                         Label(item.title, systemImage: item.image)
-                            .badge(viewContext.totalObjects(entity: item.entity))
+                            .badge(viewContext.totalObjects(entity: item.entity)) //TODO: Change to get in predicate or something else?
                         
                     }
                 }
