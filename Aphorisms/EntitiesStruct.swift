@@ -39,6 +39,7 @@ struct QuoteStruct:Hashable{
     var tags:[TagStruct]
 }
 
+/// Decodable conformance
 extension QuoteStruct: Decodable{
     
     enum CodingKeys: String, CodingKey {
@@ -55,6 +56,7 @@ extension QuoteStruct: Decodable{
         author = try values.decode(AuthorStruct.self, forKey: .author)
         topic  = try values.decode(ThemeStruct.self, forKey: .topic)
         tags = try values.decode([TagStruct].self, forKey:.tags)
+        
         favorite = false
         
     }
@@ -92,9 +94,6 @@ extension QuoteStruct{
 //Author
 struct AuthorStruct:Hashable{
     var name:String
-//    var quotePredicate:NSPredicate{
-//        return NSPredicate(format: "name CONTAINS[cd] %@", name)
-//    }
 }
 
 extension AuthorStruct:Identifiable{
@@ -106,16 +105,6 @@ extension AuthorStruct:Identifiable{
     static var empty:Self{
         AuthorStruct(name: "")
     }
-    
-    //TODO: Implement through Core Data.
-//    var totalItems:Int{
-//        return 33
-//    }
-    
-    //TODO: Implement through Core Data
-//    var listOfThemes:[ThemeStruct]{
-//        Array(Array(Set(mockQuotes.map{$0.topic}).shuffled()).prefix(totTags.randomElement() ?? 2)) //.prefix(totTags.randomElement() ?? 2)
-//    }
 }
 
 extension AuthorStruct:Codable{}
@@ -124,9 +113,6 @@ extension AuthorStruct:Codable{}
 //MARK: Theme
 struct ThemeStruct:Hashable{
     var name:String
-//    var quotePredicate:NSPredicate{
-//        return NSPredicate(format: "name CONTAINS[cd] %@", name)
-//    }
 }
 
 extension ThemeStruct:Identifiable{
@@ -138,16 +124,6 @@ extension ThemeStruct:Identifiable{
     static var empty:Self{
         ThemeStruct(name: "")
     }
-    
-    //TODO: Implement through Core Data.
-//    var totalItems:Int{
-//        return 33
-//    }
-    
-    //TODO: Implekent through Core Data.
-//    var listOfAuthors:[AuthorStruct]{
-//        Array(Array(Set(mockQuotes.map{$0.author}).shuffled()).prefix(totTags.randomElement() ?? 2)) //.prefix(totTags.randomElement() ?? 2)
-//    }
 }
 
 extension ThemeStruct:Codable{}
@@ -156,9 +132,6 @@ extension ThemeStruct:Codable{}
 //MARK: Tag
 struct TagStruct:Hashable{
     var name:String
-    var quotePredicate:NSPredicate{
-        return NSPredicate(format: "name CONTAINS[cd] %@", name)
-    }
 }
 
 extension TagStruct:Identifiable{

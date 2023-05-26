@@ -9,15 +9,16 @@ import SwiftUI
 import CoreData
 
 struct EnterQuoteView: View {
+
     
     //Environment:
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.presentationMode) var presentationMode
     
     //Controls:
-    @State private var canSave:Bool = false
     @State private var quote:QuoteStruct = .empty
     private var managedObjectID:NSManagedObjectID? = nil
+    //private var canSave:Bool = false
 
     //Core Data Arrays
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)]) var authors: FetchedResults<Author>
@@ -29,39 +30,20 @@ struct EnterQuoteView: View {
         NavigationStack{
             Form{
                 Section(quoteSectionTitle){
-                    TextField("Quote:", text: $quote.quoteText, prompt: Text("type the quote here"), axis: .vertical)
+                    TextField("Quote:", text: $quote.quoteText, prompt: Text("type the quote"), axis: .vertical)
                         .lineLimit(4...10)
                         .frame(maxWidth: 450)
                         .padding(.horizontal)
                     Toggle("Favorite", isOn: $quote.favorite)
                 }
-                
-                //Author:
-                Picker(selection: $quote.author.name, label: Text("Author")){
-                    Text("Select an Author").tag(AuthorStruct.empty.name)
-                    ForEach(authors){ author in
-                        Text(author.unwrappedName).tag(author.unwrappedName)
-                    }
-                }
-                .padding(.horizontal)
-                
-                //Theme:
-                Picker(selection: $quote.topic.name, label: Text("Theme")){
-                    Text("Select a Theme").tag(ThemeStruct.empty.name)
-                    ForEach(themes){ topic in
-                        Text(topic.unwrappedName).tag(topic.unwrappedName)
-                    }
-                }
-                .padding(.horizontal)
+                authorElementView
+                themeElementView
                 
             }
             .padding(.vertical)
             .navigationTitle(viewType.title)
             .toolbar{
-                ToolbarItem(placement: .primaryAction){
-                    Button("Save"){}
-                        .disabled(!canSave)
-                }
+                ToolbarItem(placement: .primaryAction){ saveButton }
                 ToolbarItem(placement: .cancellationAction){
                     Button("Cancel"){presentationMode.wrappedValue.dismiss()}
                 }
@@ -69,6 +51,32 @@ struct EnterQuoteView: View {
         }
     }
     
+    /// Enable or disable form
+    var disableSave:Bool {
+        quote.quoteText.count < 5 || quote.authorName.isEmpty || quote.themeName.isEmpty
+        //TODO: make 2 cases, one for new and one that is new + enables if something changed. is it worth it?
+    }
+    
+    /// Saves the current quote.
+    func saveOrUpdate(){
+        switch viewType {
+            case .new:
+                let newQuote = Quote(fromStruct: quote, in: viewContext)
+            case .update( let value):
+                try? value.update(from: quote)
+        }
+        
+        try? viewContext.save()
+        presentationMode.wrappedValue.dismiss()
+    }
+    
+    
+
+    
+}
+
+//MARK: - View Elements
+extension EnterQuoteView {
     ///Quote section title
     var quoteSectionTitle:String{
         #if os(iOS)
@@ -78,37 +86,36 @@ struct EnterQuoteView: View {
         #endif
     }
     
-    /// Author field that is platform specific.
-//    var authorField:some View{
-//        #if os(iOS)
-//        Section("Author"){
-//            TextField("Author", text: $quote.author.name)
-//        }
-//        #else
-//        TextField("Author:", text: $quote.author.name)
-//        #endif
-//    }
+    /// Theme Element
+    var themeElementView: some View{
+        Picker(selection: $quote.topic.name, label: Text("Theme")){
+            Text("Select a Theme").tag(ThemeStruct.empty.name)
+            ForEach(themes){ topic in
+                Text(topic.unwrappedName).tag(topic.unwrappedName)
+            }
+        }
+        .padding(.horizontal)
+    }
     
-    /// Theme field that is platform specific
-//    var themeField:some View {
-//        #if os(iOS)
-//        Section("Theme"){
-//            TextField("Theme", text: $quote.theme.name)
-//        }
-//        #else
-//        TextField("Theme:", text: $quote.topic.name)
-//        #endif
-//    }
+    /// Author Element
+    var authorElementView: some View{
+        Picker(selection: $quote.author.name, label: Text("Author")){
+            Text("Select an Author").tag(AuthorStruct.empty.name)
+            ForEach(authors){ author in
+                Text(author.unwrappedName).tag(author.unwrappedName)
+            }
+        }
+        .padding(.horizontal)
+    }
     
     /// Save Button
     var saveButton:some View{
-        Button(action: {}){
+        Button(action: saveOrUpdate){
             Text("Save")
                 .frame(maxWidth: .infinity)
         }
-        .disabled(!canSave)
+        .disabled(disableSave)
     }
-    
 }
 
 //Adds the quote type to display and the initializers
@@ -120,7 +127,6 @@ extension EnterQuoteView {
         if case SingleQuoteViewType.update(let value) = type{
             self._quote = State(initialValue: value.quoteStruct)
             self.managedObjectID = value.objectID
-            //TODO: Include the NSMANAgedObjectID
         }
         
     }

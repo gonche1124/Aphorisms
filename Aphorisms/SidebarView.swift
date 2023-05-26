@@ -17,6 +17,10 @@ struct SidebarView: View {
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var tags:FetchedResults<Tag>
     
+    @State private var isNewTagPresented = false
+    //@State private var testing:String = ""
+    @State private var showTagView: EntityEditor<Tag>.editorType?
+    
     var body: some View {
         
         List(selection:$currentSelection){
@@ -24,7 +28,8 @@ struct SidebarView: View {
                 ForEach(NavItem.libraryCases){ item in
                     NavigationLink(value: item){
                         Label(item.title, systemImage: item.image)
-                            .badge(viewContext.totalObjects(entity: item.entity)) //TODO: Change to get in predicate or something else?
+                            .badge(viewContext.totalObjects(entity: item.entity))
+                        //TODO: Change to get in predicate or something else?
                         
                     }
                 }
@@ -52,13 +57,34 @@ struct SidebarView: View {
         #endif
         .toolbar{
             ToolbarItem(placement: .primaryAction){
-                Button(action: {}, label: {
+                Button(action: addNewTag, label: {
                     Label("New Tag", systemImage: "tag.fill")
                 })
             }
         }
-        
+        .sheet(item: $showTagView){ detail in
+            switch detail{
+                case .new:
+                    EntityEditor()
+                case .update(let currentTag):
+                    EntityEditor(tag: currentTag)
+            }
+        }
+//        .alert("New Update", isPresented:$isNewTagPresented, actions: {
+//            TextField("Username", text: $testing)
+//            SecureField("Password", text: $testing)
+//            Button("Login", action: {}).disabled(testing.isEmpty)
+//            Button("Cancel", role: .cancel, action: {})
+//        }, message: {
+//            Text("Please enter your username and password.")
+//        })
     }
+    
+    /// Shows the New tag View
+    func addNewTag(){
+        showTagView = .new
+    }
+    
 }
 
 

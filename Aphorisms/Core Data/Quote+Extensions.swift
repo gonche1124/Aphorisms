@@ -35,12 +35,33 @@ extension Quote{
     convenience init(fromStruct:QuoteStruct, in context:NSManagedObjectContext){
         self.init(context: context)
         self.quoteText = fromStruct.quoteText
-        self.favorite = fromStruct.favorite ?? false
+        self.favorite = fromStruct.favorite //?? false
         self.author = Author(fromStruct: fromStruct.author, in: context)
         self.theme = Theme(fromStruct: fromStruct.topic, in: context)
         
         for tagStruct in fromStruct.tags{
             self.addToTags(Tag(fromStruct: tagStruct, in: context))
+        }
+    }
+    
+    /// Custom errors
+    enum QuoteError:Error{
+        case noManagedObjectCContext
+    }
+    
+    /// Updates the current quote from a given quoteStruct
+    func update(from:QuoteStruct) throws {
+        
+        guard let moc = self.managedObjectContext else {
+            throw QuoteError.noManagedObjectCContext
+        }
+        self.quoteText = from.quoteText
+        self.favorite = from.favorite
+        self.author =  Author(fromStruct: from.author,in: moc)
+        self.theme = Theme(fromStruct: from.topic, in: moc)
+        self.tags = []
+        for tagS in from.tags{
+            self.addToTags(Tag(fromStruct: tagS, in: moc))
         }
     }
     
