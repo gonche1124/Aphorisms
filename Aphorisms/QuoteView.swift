@@ -11,6 +11,7 @@ struct QuoteView: View {
     
     //Environment Variables
     @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.dismiss) private var dismiss
     
     @ObservedObject var quote:Quote
     @State private var isEditing:Bool = false //present Modal
@@ -28,21 +29,15 @@ struct QuoteView: View {
         .padding()
         .toolbar{
             Menu(content: {
-                Button(action: {isEditing.toggle()}, label: {
-                    Label("Edit Details", systemImage: "pencil")
-                })
+                Button(action: {isEditing.toggle()}, label: {Label.editLabel})
                 Button(action: toggleFavorite, label: {
-                    Label(quote.favorite ? "Unlove" : "Love", systemImage: "heart")
+                    quote.favorite ? Label.unloveLabel : Label.loveLabel
                 })
-                Button(action: shareQuote, label: {
-                    Label("Share Quote", systemImage: "square.and.arrow.up")
-                })
+                Button(action:shareQuote, label: {Label.shareLabel})
                 Divider()
-                Button(role: .destructive, action: {willDelete.toggle()}, label: {
-                    Label("Delete Quote", systemImage: "trash")
-                })
+                Button(role: .destructive, action: {willDelete.toggle()}, label: { Label.deleteLabel})
                 
-            }, label: {Label("More Actions", systemImage: "ellipsis.circle")})
+            }, label: {Label.moreActions})
         }
         .sheet(isPresented: $isEditing){
             EnterQuoteView(.update(quote))
@@ -114,6 +109,7 @@ extension QuoteView{
     func deleteQuote(){
         viewContext.delete(quote)
         try? viewContext.save()
+        dismiss()
     }
     
     func shareQuote(){

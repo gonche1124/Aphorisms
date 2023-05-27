@@ -50,6 +50,12 @@ struct AphorismsApp: App {
             Importer().mergeTheme(withName: name, context: backgroundContext)
         }
         
+        //Remove Duplicate Tags
+        let dubTagNames:[String] = Importer().duplicateEntities(for: Tag.self, keypath: \.unwrappedName, context: backgroundContext)
+        dubTagNames.forEach{ name in
+            Importer().mergeTag(withName: name, context: backgroundContext)
+        }
+        
         try? backgroundContext.save()
     }
 }

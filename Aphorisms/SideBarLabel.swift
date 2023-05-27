@@ -30,7 +30,7 @@ extension NavItem: SideBarDisplayable{
             return "person.2"
         case .Themes:
             return "pencil.tip"
-        case .Tags:
+        case .tag:
             return "tag"
         case .FilteredQuotes(_):
             return "transmission"

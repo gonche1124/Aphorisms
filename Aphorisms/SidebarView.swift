@@ -18,7 +18,6 @@ struct SidebarView: View {
     var tags:FetchedResults<Tag>
     
     @State private var isNewTagPresented = false
-    //@State private var testing:String = ""
     @State private var showTagView: EntityEditor<Tag>.editorType?
     
     var body: some View {
@@ -40,9 +39,12 @@ struct SidebarView: View {
     
             Section("Tags"){
                 ForEach(tags) { tag in
-                    NavigationLink(value: NavItem.FilteredQuotes(tag.quotePredicate)){
+                    NavigationLink(value: NavItem.tag(tag)){
                         Label(tag.unwrappedName, systemImage: "tag")
                             .badge(Int(tag.totalQuotes))
+                    }
+                    .contextMenu{
+                        Button(action: { showTagView = .update(tag)}, label: { Label.editLabel })
                     }
                 }
             }
@@ -57,9 +59,7 @@ struct SidebarView: View {
         #endif
         .toolbar{
             ToolbarItem(placement: .primaryAction){
-                Button(action: addNewTag, label: {
-                    Label("New Tag", systemImage: "tag.fill")
-                })
+                Button(action: addNewTag, label: { Label.newTag })
             }
         }
         .sheet(item: $showTagView){ detail in

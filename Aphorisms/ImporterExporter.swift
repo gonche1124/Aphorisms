@@ -71,8 +71,9 @@ struct Importer{
             guard let quotes = author.quotes else { return }
             for case let quote as Quote in quotes{
                 quote.author = winner
-                context.delete(author)
+                //context.delete(author)
             }
+            context.delete(author)
         }
         
     }
@@ -94,13 +95,36 @@ struct Importer{
             guard let quotes = topic.quotes else { return }
             for case let quote as Quote in quotes{
                 quote.theme = winner
-                context.delete(topic)
+                //context.delete(topic)
             }
+            context.delete(topic)
         }
         
     }
     
     //Merge N Tags
+    func mergeTag(withName:String, context:NSManagedObjectContext){
+        //Checks it is still a duplicate
+        let fr = NSFetchRequest<Tag>(entityName: "Tag")
+        fr.predicate = NSPredicate(format: "name == %@", withName)
+        guard var duplicateTags = try? context.fetch(fr), duplicateTags.count > 1 else {
+            return
+        }
+        
+        //Define winner and loosers
+        let winner = duplicateTags.first!
+        duplicateTags.removeFirst()
+        duplicateTags.forEach { tag in
+            guard let quotes = tag.quotes else { return }
+            for case let quote as Quote in quotes{
+                quote.addToTags(winner)
+                //quote.addToTags(tag) = winner
+                //context.delete(tag)
+            }
+            context.delete(tag)
+        }
+        
+    }
     
     
 

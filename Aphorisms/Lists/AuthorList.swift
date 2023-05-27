@@ -20,12 +20,10 @@ struct AuthorList: View {
         List{
             ForEach(authors){ author in
                 NavigationLink(value: author){
-                    LabeledContent{
-                        Text(author.totalQuotes.formatted(.number))
-                    } label:{
-                        Text(author.unwrappedName)
-                        Text(author.themeList.map{$0.unwrappedName}.formatted(.listWrapped(5)))
-                    }
+                    RelationshipCell(author: author)
+                        .contextMenu{
+                            Button(action: {}, label: {Label.editLabel})
+                        }
                 }
             }
         }
@@ -50,6 +48,21 @@ struct AuthorList: View {
         }
     }
 }
+
+struct RelationshipCell:View{
+    
+    @ObservedObject var author:Author
+    
+    var body: some View{
+        LabeledContent{
+            Text(author.totalQuotes.formatted(.number))
+        } label:{
+            Text(author.unwrappedName)
+            Text(author.themeList.map{$0.unwrappedName}.formatted(.listWrapped(5)))
+        }
+    }
+}
+
 
 //MARK: - Preview
 struct AuthorList_Previews: PreviewProvider {

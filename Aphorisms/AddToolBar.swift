@@ -8,13 +8,11 @@
 import SwiftUI
 
 struct AddToolBarButton: View {
-    
+
     @State private var showingPopover = false
     
     var body: some View {
-        Button(action: { showingPopover.toggle()} ){
-            Label("Add Quote", systemImage: "plus")
-        }
+        Button(action: { showingPopover.toggle()}){ Label.addQuote}
         .sheet(isPresented: $showingPopover){
             EnterQuoteView()
         }

@@ -23,12 +23,12 @@ struct StackView: View {
                         AuthorList()
                     case .Themes:
                         TopicList()
+                    case .tag(let tag):
+                        QuoteList(predicate: tag.quotePredicate, title: tag.unwrappedName)
                     case .FilteredQuotes(let predicate):
                         QuoteList(predicate: predicate)
                     case .Favorites:
                         QuoteList(predicate: NSPredicate(format: "favorite == true"))
-                    default:
-                        Text("Empty View of invalid case")
                     }
                 }
                 else{

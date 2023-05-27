@@ -66,30 +66,6 @@ struct SplitView: View {
         })
     }
     
-    //MARK: - Support Views
-    
-    var fullMenu: some View{
-        Menu{
-            newQuoteButton
-            newTagButton
-        } label: {
-            Label("Sort", systemImage: "plus")
-        }
-    }
-    
-    /// Button thet shows a modal for a new quote.
-    var newQuoteButton:some View{
-        Button(action: { showingPopover.toggle()} ){
-            Label("Add Quote", systemImage: "plus")
-        }
-    }
-    
-    var newTagButton: some View{
-        Button(action: { showingNewTag.toggle()} ){
-            Label("Add Tag", systemImage: "plus")
-        }
-    }
-    
     //MARK: - Functions
     func saveTag(){
         print("To implement  SaveTag")

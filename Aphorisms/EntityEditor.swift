@@ -21,21 +21,27 @@ struct EntityEditor<T:NSManagedObject>: View where T: Identifiable {
     @Environment(\.presentationMode) var presentationMode
     
     private var currentEntity:T?
-    var textFieldTitle:String = ""
+    
     @State private var stringValue:String = ""
     
+    var textFieldTitle:String = ""
+    var saveButtonTitle:String = "Save"
+    var viewTitle:String = "Update"
+    
     var body: some View {
-        VStack{
-            Text("Enter the New XXXX")
-            TextField(textFieldTitle, text: $stringValue, axis: .vertical)
-        }
-        .padding()
-        .toolbar{
-            Button("Save", action: saveOrCreate)
-                .disabled(stringValue.isEmpty)
-            Button("Cancel", role: .cancel, action: dismiss)
-        }
-        .navigationTitle("Edit/New")
+        NavigationStack{
+            VStack{
+                Text("Enter the New XXXX")
+                TextField(textFieldTitle, text: $stringValue)
+            }
+            .padding()
+            .navigationTitle(viewTitle)
+            .toolbar{
+                Button(saveButtonTitle, action: saveOrCreate)
+                    .disabled(stringValue.isEmpty)
+                Button("Cancel", role: .cancel, action: dismiss)
+            }
+       }
     }
 }
 
@@ -69,11 +75,13 @@ extension EntityEditor where T == Tag {
         self._stringValue = State(initialValue: tag.unwrappedName)
         self.currentEntity = tag
         self.textFieldTitle = "Tag name"
+        self.saveButtonTitle = "Update"
     }
     
     /// inits to create a new Tag
     init(){
         self.textFieldTitle = "Tag name"
+        self.viewTitle = "New"
     }
 }
 
@@ -102,10 +110,7 @@ extension EntityEditor{
 //MARK: - Preview
 struct EntityEditor_Previews: PreviewProvider {
     static var previews: some View {
-       
         EntityEditor<Tag>()
-        
-        
            // .frame(width: 400)
     }
 }
