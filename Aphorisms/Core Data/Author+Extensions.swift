@@ -16,9 +16,8 @@ extension Author{
         name ?? ""
     }
     
-    ///Remove de diacritics
-    var unwrappedSearchName:String{
-        unwrappedName.folding(options:  [.diacriticInsensitive, .widthInsensitive, .caseInsensitive], locale: .current)
+    var unwrappedFuzzy:String{
+        nameFuzzy ?? ""
     }
     
     ///Unique list of Themes
@@ -30,7 +29,9 @@ extension Author{
     /// Initializer from a Struct
     convenience init(fromStruct:AuthorStruct, in context:NSManagedObjectContext) {
         self.init(context: context)
-        self.name = fromStruct.name
+        self.name = fromStruct.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.nameFuzzy = (name ?? "").fuzzyString
+        
     }
     
     //Returns the predicate that fetches all quotes with the given Theme
@@ -41,5 +42,13 @@ extension Author{
     /// returns a struct
     var authorStruct:AuthorStruct{
         AuthorStruct(name: self.unwrappedName)
+    }
+}
+
+
+extension String{
+    
+    var fuzzyString:String{
+        self.folding(options:  [.diacriticInsensitive, .widthInsensitive, .caseInsensitive], locale: .current).replacingOccurrences(of: "[^A-Za-z0-9]+", with: "",options: [.regularExpression])
     }
 }

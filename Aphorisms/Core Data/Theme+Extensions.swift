@@ -16,9 +16,8 @@ extension Theme{
         name ?? ""
     }
     
-    /// Remove de diacritics
-    var unwrappedSearchName:String{
-        unwrappedName.folding(options:  [.diacriticInsensitive, .widthInsensitive, .caseInsensitive], locale: .current)
+    var unwrappedFuzzy:String{
+        nameFuzzy ?? ""
     }
     
     ///Unique list of Themes
@@ -30,7 +29,8 @@ extension Theme{
     /// Initializer from a Struct
     convenience init(fromStruct:ThemeStruct, in context:NSManagedObjectContext) {
         self.init(context: context)
-        self.name = fromStruct.name
+        self.name = fromStruct.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.nameFuzzy = (name ?? "").fuzzyString
     }
     
     //Returns the predicate that fetches all quotes with the given Theme
@@ -41,4 +41,5 @@ extension Theme{
     var themeStruct:ThemeStruct{
         ThemeStruct(name: self.unwrappedName)
     }
+    
 }

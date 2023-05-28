@@ -34,6 +34,12 @@ struct Importer{
         return loaded
     }
     
+    /// Loads data from a remote URL
+    func decodeRemoteQuotes(_ file:URL)->[QuoteStruct]{
+        print("TODO: ")
+        return []
+    }
+    
     
     /// Gets the list of duplicate entities and returns the keypath passed as parameter.
     func duplicateEntities<T>(for: T.Type, keypath:KeyPath<T, String>, context:NSManagedObjectContext)->[String] where T:NSManagedObject {
@@ -41,7 +47,7 @@ struct Importer{
         guard let entityName = T.entity().name else {
             return []
         }
-        //Check that the results of the fetch request is not empty
+        //Check that the results of the fetch request is not empty in case the user has not added a single quote.
         let request = NSFetchRequest<T>(entityName: entityName)
         guard let  results = try? context.fetch(request) else {
             return []
@@ -58,7 +64,7 @@ struct Importer{
     func mergeAuthors(withName:String, context:NSManagedObjectContext){
         //Checks it is still a duplicate
         let fr = NSFetchRequest<Author>(entityName: "Author")
-        fr.predicate = NSPredicate(format: "name == %@", withName)
+        fr.predicate = NSPredicate(format: "nameFuzzy == [cd] %@", withName)
         guard var duplicateAuthors = try? context.fetch(fr), duplicateAuthors.count > 1 else {
             return
         }
@@ -83,7 +89,7 @@ struct Importer{
     func mergeTheme(withName:String, context:NSManagedObjectContext){
         //Checks it is still a duplicate
         let fr = NSFetchRequest<Theme>(entityName: "Theme")
-        fr.predicate = NSPredicate(format: "name == %@", withName)
+        fr.predicate = NSPredicate(format: "nameFuzzy == %@", withName)
         guard var duplicateThemes = try? context.fetch(fr), duplicateThemes.count > 1 else {
             return
         }
@@ -106,7 +112,7 @@ struct Importer{
     func mergeTag(withName:String, context:NSManagedObjectContext){
         //Checks it is still a duplicate
         let fr = NSFetchRequest<Tag>(entityName: "Tag")
-        fr.predicate = NSPredicate(format: "name == %@", withName)
+        fr.predicate = NSPredicate(format: "nameFuzzy == %@", withName)
         guard var duplicateTags = try? context.fetch(fr), duplicateTags.count > 1 else {
             return
         }
@@ -126,8 +132,45 @@ struct Importer{
         
     }
     
+    //Merge N Quotes with a given Name if theyhave the same Author and Topic
+    func safeMergeQuotes(withText:String, context:NSManagedObjectContext){
+        //Checks it is still a duplicate
+        let fr = NSFetchRequest<Quote>(entityName: "Quote")
+        fr.predicate = NSPredicate(format: "quoteTextFuzzy == %@", withText)
+        guard var duplicateQuotes = try? context.fetch(fr), duplicateQuotes.count > 1 else {
+            return
+        }
+        
+        //Check that they have the same authors
+        let uniqueAuthors = duplicateQuotes.compactMap{$0.author?.nameFuzzy}.uniqued().map{$0}
+        guard uniqueAuthors.count == 1 else {
+            print("More than one authors")
+            return
+        }
+        
+        //Check that they have the same Themes
+        let unqiueThemes = duplicateQuotes.compactMap{$0.theme?.nameFuzzy}.uniqued().map{$0}
+        guard unqiueThemes.count == 1 else {
+            print(withText)
+            print("More than one theme: \(unqiueThemes)")
+            return
+        }
+        
+        //Define Winner
+        let winner = duplicateQuotes.first!
+        duplicateQuotes.removeFirst()
+        duplicateQuotes.forEach{ quote in
+            for tag in quote.tagArray {
+                winner.addToTags(tag)
+            }
+            context.delete(quote)
+        }
+        
+        
+    }
     
-
+    //NOTES: HOW TO HANDEL DUPLICATE QUOTES WITH DIFFERENT AUTHORS?
+    
     
 }
 

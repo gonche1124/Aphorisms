@@ -14,9 +14,8 @@ extension Quote{
         quoteText ?? ""
     }
     
-    ///Remove de diacritics
-    var unwrappedSearchName:String{
-        unwrappedQuoteText.folding(options:  [.diacriticInsensitive, .widthInsensitive, .caseInsensitive], locale: .current)
+    var unwrappedFuzzy:String{
+        quoteTextFuzzy ?? ""
     }
     
     var unwrappedAuthorName:String{
@@ -34,7 +33,8 @@ extension Quote{
     /// Initializer from a strut.
     convenience init(fromStruct:QuoteStruct, in context:NSManagedObjectContext){
         self.init(context: context)
-        self.quoteText = fromStruct.quoteText
+        self.quoteText = fromStruct.quoteText.trimmingCharacters(in: .whitespaces)
+        self.quoteTextFuzzy = (quoteText ?? "").fuzzyString
         self.favorite = fromStruct.favorite //?? false
         self.author = Author(fromStruct: fromStruct.author, in: context)
         self.theme = Theme(fromStruct: fromStruct.topic, in: context)

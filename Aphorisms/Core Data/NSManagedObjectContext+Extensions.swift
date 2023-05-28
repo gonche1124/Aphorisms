@@ -48,22 +48,6 @@ extension NSManagedObjectContext{
     
 }
 
-extension Author{
-    
-    static var countRequest:NSFetchRequest<NSFetchRequestResult> {
-        let fr = NSFetchRequest<NSFetchRequestResult>(entityName: "Author")
-            fr.resultType = .countResultType
-            return fr
-    }
-}
 
-//extension NSFetchRequest {
-//
-//    static func countAuthorsFetchRequest()->NSFetchRequest {
-//        let fr = NSFetchRequest(entityName: "Author")
-//        fr.resultType = .countResultType
-//        return fr
-//    }
-//
-//}
+
 

@@ -8,26 +8,6 @@
 import Foundation
 import GoncheLibrary
 
-//MARK: - MOCK Data
-//let loremIpsumList = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce facilisis ligula arcu, sollicitudin consectetur erat elementum ut. Integer consequat imperdiet efficitur. Duis libero enim, commodo in ligula nec, pharetra vulputate metus. Aenean pharetra, velit in vulputate posuere, sem leo laoreet nunc, in imperdiet ex enim non diam. Integer efficitur volutpat orci, non egestas velit laoreet ac Vestibulum imperdiet id mauris rhoncus convallis. Nam molestie ultricies sem convallis maximus. Sed ligula lorem, maximus nec finibus quis, fermentum sed tortor".components(separatedBy: " ")
-//let loremIpsumAuthorList = "Shelby Howell Jason Davis Donald Johnson Kathryn Todd Nicole Gordon Michael Johnson Stacy Griffith Gabriel Banks Kelly Munoz Glenda Castro David Bradshaw Rebecca Crawford".components(separatedBy: " ")
-//let loremIpsumTheme = "Boy Scouts+Crypto Currency+Slavery+Police+Sharks+Shipwrecks+Tennis+Americans+Swings+Tigers+Cycling+Jewelry".components(separatedBy: "+")
-//let loremIpsumTags = "Weaving+Sheep+Skating+Ostriches+Pipes+Communism+Giants+Zebras+Boxing+Police+Soccer+Lighters".components(separatedBy: "+")
-//let totTags = [3,5,1,2,4]
-//let totWords = [25, 35, 45, 55, 65, 50, 40, 30]
-//
-//let mockQuotes = (1..<300).map{ item in
-//    let au = AuthorStruct(name: Array(loremIpsumAuthorList.shuffled().prefix(2)).joined(separator:" "))
-//    let to = ThemeStruct(name: loremIpsumTheme.randomElement() ?? "Empty")
-//    let tg = loremIpsumTags.shuffled().prefix(totTags.randomElement() ?? 1).map{TagStruct(name: $0)}
-//    let qt = loremIpsumList.shuffled().prefix(totWords.randomElement() ?? 10).joined(separator: " ")
-//
-//    let quote = QuoteStruct(quoteText: qt, favorite:false,author: au, topic: to, tags: tg)
-//    return quote
-//}
-
-
-
 //NOTES: Hashable for NavigationLink to work
 //NOTES Identifiable for ForEach to work
 //MARK: -

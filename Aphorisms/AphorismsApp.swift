@@ -26,34 +26,40 @@ struct AphorismsApp: App {
         //background context
         let backgroundContext = persistenceController.container.newBackgroundContext()
         
-        //Load Dummy dataset from AZQuotes100
+        //Load dataset from AZQuotes100
         let Azquotes100 = Importer().decodeLocalQuotes("AZQuotes100")
         for quote in Azquotes100{
             _ = Quote(fromStruct: quote, in: backgroundContext)
         }
         
-        //Load dummyquotes from WSQuotes100
+        //Load quotes from WSQuotes100
         let Wsquotes100 = Importer().decodeLocalQuotes("WSQuotes100")
         for quote in Wsquotes100{
             _ = Quote(fromStruct: quote, in: backgroundContext)
         }
         
-        //Remove Duplicates
-        let dubAuthorNames :[String] = Importer().duplicateEntities(for: Author.self, keypath: \.unwrappedName, context: backgroundContext)
+        //Remove Duplicated Authors
+        let dubAuthorNames :[String] = Importer().duplicateEntities(for: Author.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
         dubAuthorNames.forEach{ name in
             Importer().mergeAuthors(withName: name, context: backgroundContext)
         }
         
-        //Remove Duplicates
-        let dubThemesNames:[String] = Importer().duplicateEntities(for: Theme.self, keypath: \.unwrappedName, context: backgroundContext)
+        //Remove Duplicated Themes
+        let dubThemesNames:[String] = Importer().duplicateEntities(for: Theme.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
         dubThemesNames.forEach{ name in
             Importer().mergeTheme(withName: name, context: backgroundContext)
         }
         
         //Remove Duplicate Tags
-        let dubTagNames:[String] = Importer().duplicateEntities(for: Tag.self, keypath: \.unwrappedName, context: backgroundContext)
+        let dubTagNames:[String] = Importer().duplicateEntities(for: Tag.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
         dubTagNames.forEach{ name in
             Importer().mergeTag(withName: name, context: backgroundContext)
+        }
+        
+        //Remove Duplicated Quotes
+        let dubQuotes:[String] = Importer().duplicateEntities(for: Quote.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
+        dubQuotes.forEach{ quoteText in
+           Importer().safeMergeQuotes(withText: quoteText, context: backgroundContext)
         }
         
         try? backgroundContext.save()

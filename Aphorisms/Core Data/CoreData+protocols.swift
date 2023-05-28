@@ -11,3 +11,25 @@ import CoreData
 protocol Unwrappable{
     var unwrappedPrincipal:String {get}
 }
+
+protocol SmartSearchabale{
+    var unwrappedSearchPrincipal:String {get}
+    var unwrappedFuzzySearchPrincipal:String {get}
+}
+
+
+
+
+//var unwrappedQuoteText:String{
+//    quoteText ?? ""
+//}
+//
+/////Remove de diacritics
+//var unwrappedSearchName:String{
+//    unwrappedQuoteText.folding(options:  [.diacriticInsensitive, .widthInsensitive, .caseInsensitive], locale: .current)
+//}
+//
+///// Remove diacritics and commas, periods and non Alphanumeric characters
+//var unwrappedFuzzySearch:String{
+//    unwrappedSearchName.replacingOccurrences(of: "[^A-Za-z0-9]+", with: "",options: [.regularExpression])
+//}
