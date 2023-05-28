@@ -29,19 +29,23 @@ struct EntityEditor<T:NSManagedObject>: View where T: Identifiable {
     var viewTitle:String = "Update"
     
     var body: some View {
-        NavigationStack{
-            VStack{
-                Text("Enter the New XXXX")
-                TextField(textFieldTitle, text: $stringValue)
+        VStack(spacing: 10) {
+            Text(viewTitle)
+                .font(.title)
+            TextField(text: $stringValue, prompt: Text(textFieldTitle)) {
+                Text("Title")
             }
-            .padding()
-            .navigationTitle(viewTitle)
-            .toolbar{
-                Button(saveButtonTitle, action: saveOrCreate)
+            HStack {
+                Button("Cancel", action: dismiss)
+                Spacer()
+                Button(saveButtonTitle, action:saveOrCreate)
                     .disabled(stringValue.isEmpty)
-                Button("Cancel", role: .cancel, action: dismiss)
             }
-       }
+        }
+        .padding(20)
+        //.frame(width: 300, height: 200)
+        .frame(width: 250, height: 150)
+        
     }
 }
 
@@ -94,7 +98,7 @@ extension EntityEditor{
     
     func saveOrCreate(){
         defer {presentationMode.wrappedValue.dismiss()}
-    
+        
         guard let currentEntity = currentEntity else {
             //Create entity
             let newTag = Tag(context: viewContext)
@@ -111,6 +115,6 @@ extension EntityEditor{
 struct EntityEditor_Previews: PreviewProvider {
     static var previews: some View {
         EntityEditor<Tag>()
-           // .frame(width: 400)
+        // .frame(width: 400)
     }
 }

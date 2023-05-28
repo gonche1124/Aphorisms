@@ -10,11 +10,14 @@ import CoreData
 
 
 struct AuthorList: View {
+    
+    @Environment(\.managedObjectContext) var managedObjectContext
         
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var authors:FetchedResults<Author>
     
     @State private var searchString = ""
+    @State private var showEditAuthor: EntityEditor<Author>.editorType?
     
     var body: some View {
         List{
@@ -22,15 +25,34 @@ struct AuthorList: View {
                 NavigationLink(value: author){
                     RelationshipCell(author: author)
                         .contextMenu{
-                            Button(action: {}, label: {Label.editLabel})
+                            Button(action: {showEditAuthor = .update(author)}, label: {Label.editLabel})
                         }
                 }
             }
         }
         .searchable(text: $searchString, prompt: "Search for Author")
         .onChange(of: searchString, perform: updatePredicate)
-        .responsiveNavigationTitle("Authors", subtitle: "Showing \(totalQuotesString)")
+        .responsiveNavigationTitle("Authors", subtitle: subtitleString)
+        .sheet(item: $showEditAuthor){ detail in
+            switch detail{
+                case .new:
+                    EntityEditor()
+                case .update(let currentAuthor):
+                    EntityEditor(author: currentAuthor)
+            }
+        }
 
+    }
+    
+    /// Shows the current items on screen.
+    var subtitleString:String{
+        let total = managedObjectContext.totalAuthors
+        let totalString = total.formatted(.number)
+        if total == authors.count {
+            return "Showing all \(totalString)"
+        }else{
+            return "Showing \(authors.count.formatted(.number)) out of \(totalString)"
+        }
     }
     
     /// Total quotes formated with commas

@@ -10,6 +10,8 @@ import CoreData
 
 struct QuoteList: View {
     
+    @Environment(\.managedObjectContext) var managedObjectContext
+    
     @FetchRequest(sortDescriptors: [SortDescriptor(\.quoteText)], animation: .default)
     var quotes:FetchedResults<Quote>
     
@@ -31,8 +33,23 @@ struct QuoteList: View {
         }
         .searchable(text: $searchText, prompt: "Search for Quotes")
         .onChange(of: searchText, perform: updatePredicate)
-        .responsiveNavigationTitle(title, subtitle: "Showing \(quotes.count.formatted(.number))")
+        .responsiveNavigationTitle(title, subtitle: subtitleString)
     
+    }
+    
+    /// Shows the current items on screen.
+    var subtitleString:String{
+        let nsfr = NSFetchRequest<NSFetchRequestResult>(entityName: "Quote")
+        nsfr.predicate = basePredicate
+        guard let total = try? managedObjectContext.count(for: nsfr) else {
+            return "error"
+        }
+        let totalString = total.formatted(.number)
+        if total == quotes.count {
+            return "Showing all \(totalString)"
+        }else{
+            return "Showing \(quotes.count.formatted(.number)) out of \(totalString)"
+        }
     }
     
  

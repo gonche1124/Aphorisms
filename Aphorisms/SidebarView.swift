@@ -46,12 +46,14 @@ struct SidebarView: View {
                     .contextMenu{
                         Button(action: { showTagView = .update(tag)}, label: { Label.editLabel })
                     }
+                    
                 }
             }
             #if os(macOS)
             .collapsible(false)
             #endif
         }
+        
         
         
         #if os(iOS)
@@ -70,21 +72,12 @@ struct SidebarView: View {
                     EntityEditor(tag: currentTag)
             }
         }
-//        .alert("New Update", isPresented:$isNewTagPresented, actions: {
-//            TextField("Username", text: $testing)
-//            SecureField("Password", text: $testing)
-//            Button("Login", action: {}).disabled(testing.isEmpty)
-//            Button("Cancel", role: .cancel, action: {})
-//        }, message: {
-//            Text("Please enter your username and password.")
-//        })
     }
     
     /// Shows the New tag View
     func addNewTag(){
         showTagView = .new
     }
-    
 }
 
 

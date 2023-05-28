@@ -9,10 +9,13 @@ import SwiftUI
 
 struct TopicList: View {
     
+    @Environment(\.managedObjectContext) var managedObjectContext
+    
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)], animation: .default)
     var topics:FetchedResults<Theme>
     
     @State private var searchString = ""
+    @State private var showEditTopic: EntityEditor<Theme>.editorType?
     
     var body: some View {
         List{
@@ -24,18 +27,33 @@ struct TopicList: View {
                         Text(theme.unwrappedName)
                         Text(theme.authorList.map{$0.unwrappedName}.formatted(.listWrapped(5)))
                     }
+                }.contextMenu{
+                    Button(action: {showEditTopic = .update(theme)}, label: {Label.editLabel})
                 }
             }
         }
         .searchable(text: $searchString, prompt: "Search for Theme")
         .onChange(of: searchString, perform: updatePredicate)
-        .responsiveNavigationTitle("Themes", subtitle: "Displayig \(totalQuotesString)")
-
+        .responsiveNavigationTitle("Themes", subtitle: subtitleString)
+        .sheet(item: $showEditTopic){ detail in
+            switch detail{
+                case .new:
+                    EntityEditor()
+                case .update(let currentTheme):
+                    EntityEditor(topic: currentTheme)
+            }
+        }
     }
     
-    /// Total quotes formated with commas
-    var totalQuotesString:String{
-        topics.count.formatted(.number)
+    /// Shows the current items on screen.
+    var subtitleString:String{
+        let total = managedObjectContext.totalThemes
+        let totalString = total.formatted(.number)
+        if total == topics.count {
+            return "Showing all \(totalString)"
+        }else{
+            return "Showing \(topics.count.formatted(.number)) out of \(totalString)"
+        }
     }
     
     /// Returns the mixed Predicate or the base depending on the search string
