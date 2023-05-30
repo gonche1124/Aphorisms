@@ -53,7 +53,8 @@ struct QuoteView: View {
             Image(systemName: (quote.favorite ? "heart.fill" : "heart"))
                 .imageScale(.large)
             Spacer()
-            Text(quote.unwrappedTopicName)
+            Text(quote.themesArray.map{$0.unwrappedName}.formatted(.listWrapped()))
+            //Text(quote.unwrappedTopicName)
                 .textCase(.uppercase)
                 .bold()
                 .foregroundColor(.accentColor)
@@ -151,7 +152,7 @@ struct QuoteView_Previews: PreviewProvider {
     static var previews: some View {
         let sampleQuote = Quote(fromStruct: QuoteStruct(quoteText: "Sample quote",
                                                         author: AuthorStruct(name: "John Doe"),
-                                                        topic: ThemeStruct(name: "love"),
+                                                        topics: [ThemeStruct(name: "love")],
                                                         tags: []),
                                 in: previewContext)
         

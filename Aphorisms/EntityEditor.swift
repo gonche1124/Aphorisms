@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import CoreData
 
 /// View that allows to create an entity or to update an entity.
 /// NOTE: No saving is done here

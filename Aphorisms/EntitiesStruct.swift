@@ -15,7 +15,7 @@ struct QuoteStruct:Hashable{
     var quoteText:String
     var favorite:Bool = false
     var author:AuthorStruct
-    var topic:ThemeStruct
+    var topics:[ThemeStruct]
     var tags:[TagStruct]
 }
 
@@ -34,9 +34,16 @@ extension QuoteStruct: Decodable{
         
         quoteText = try values.decode(String.self, forKey: .quoteText)
         author = try values.decode(AuthorStruct.self, forKey: .author)
-        topic  = try values.decode(ThemeStruct.self, forKey: .topic)
-        tags = try values.decode([TagStruct].self, forKey:.tags)
         
+        //Check to see if Theme is an array or a single value
+        do {
+            self.topics = [try values.decode(ThemeStruct.self, forKey: .topic)]
+            
+        } catch DecodingError.typeMismatch {
+            self.topics = try values.decode([ThemeStruct].self, forKey: .topic)
+        }
+    
+        tags = try values.decode([TagStruct].self, forKey:.tags)
         favorite = false
         
     }
@@ -49,7 +56,7 @@ extension QuoteStruct:Identifiable{
     
     /// Empty Theme
     static var empty:Self{
-        QuoteStruct(quoteText: "", favorite: false, author: .empty, topic: .empty, tags: [])
+        QuoteStruct(quoteText: "", favorite: false, author: .empty, topics: [.empty], tags: [])
     }
 }
 
@@ -62,9 +69,9 @@ extension QuoteStruct{
     }
     
     /// Shortcut for the theme
-    var themeName:String{
-        self.topic.name
-    }
+//    var themeName:String{
+//        self.topic.name
+//    }
 }
 
 //extension QuoteStruct:Codable{}

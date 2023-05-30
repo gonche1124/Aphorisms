@@ -53,7 +53,7 @@ struct EnterQuoteView: View {
     
     /// Enable or disable form
     var disableSave:Bool {
-        quote.quoteText.count < 5 || quote.authorName.isEmpty || quote.themeName.isEmpty
+        quote.quoteText.count < 5 || quote.authorName.isEmpty //|| quote.themeName.isEmpty
         //TODO: make 2 cases, one for new and one that is new + enables if something changed. is it worth it?
     }
     
@@ -88,13 +88,27 @@ extension EnterQuoteView {
     
     /// Theme Element
     var themeElementView: some View{
-        Picker(selection: $quote.topic.name, label: Text("Theme")){
-            Text("Select a Theme").tag(ThemeStruct.empty.name)
-            ForEach(themes){ topic in
-                Text(topic.unwrappedName).tag(topic.unwrappedName)
+//        Picker(selection: $quote.topic.name, label: Text("Theme")){
+//            Text("Select a Theme").tag(ThemeStruct.empty.name)
+//            ForEach(themes){ topic in
+//                Text(topic.unwrappedName).tag(topic.unwrappedName)
+//            }
+//        }
+//        .padding(.horizontal)
+        LabeledContent(content: {
+            
+            HStack{
+                Text("33 topics")
+                Spacer()
+                Image(systemName: "chevron.right")
             }
-        }
+            //Label("TODO:Binding", systemImage: "chevron.right")
+        }, label: {
+            Text("Themes")
+        })
         .padding(.horizontal)
+        
+        
     }
     
     /// Author Element

@@ -12,7 +12,7 @@
         <attribute name="quoteTextFuzzy" attributeType="String"/>
         <relationship name="author" maxCount="1" deletionRule="Nullify" destinationEntity="Author" inverseName="quotes" inverseEntity="Author"/>
         <relationship name="tags" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Tag" inverseName="quotes" inverseEntity="Tag"/>
-        <relationship name="theme" maxCount="1" deletionRule="Nullify" destinationEntity="Theme" inverseName="quotes" inverseEntity="Theme"/>
+        <relationship name="themes" toMany="YES" deletionRule="Nullify" destinationEntity="Theme" inverseName="quotes" inverseEntity="Theme"/>
     </entity>
     <entity name="Tag" representedClassName="Tag" syncable="YES" codeGenerationType="class">
         <attribute name="name" attributeType="String"/>
@@ -24,6 +24,6 @@
         <attribute name="name" attributeType="String"/>
         <attribute name="nameFuzzy" attributeType="String"/>
         <attribute name="totalQuotes" optional="YES" attributeType="Integer 64" derived="YES" derivationExpression="quotes.@count" usesScalarValueType="YES"/>
-        <relationship name="quotes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Quote" inverseName="theme" inverseEntity="Quote"/>
+        <relationship name="quotes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Quote" inverseName="themes" inverseEntity="Quote"/>
     </entity>
 </model>

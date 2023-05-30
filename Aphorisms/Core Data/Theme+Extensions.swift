@@ -35,7 +35,7 @@ extension Theme{
     
     //Returns the predicate that fetches all quotes with the given Theme
     var quotePredicate:NSPredicate{
-        NSPredicate(format: "theme.name == %@", unwrappedName)
+        NSPredicate(format: "ANY themes.name == %@", unwrappedName)
     }
     
     var themeStruct:ThemeStruct{

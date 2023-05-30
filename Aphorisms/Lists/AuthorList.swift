@@ -26,6 +26,7 @@ struct AuthorList: View {
                     RelationshipCell(author: author)
                         .contextMenu{
                             Button(action: {showEditAuthor = .update(author)}, label: {Label.editLabel})
+                            Button(action: {deleteSelectedAuthor(author: author)}, label: {Label.deleteLabel})
                         }
                 }
             }
@@ -68,6 +69,11 @@ struct AuthorList: View {
             let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
             authors.nsPredicate = newPredicate
         }
+    }
+    
+    /// Deletes the current author
+    func deleteSelectedAuthor(author: Author){
+        //TODO: Implement
     }
 }
 

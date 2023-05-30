@@ -23,7 +23,8 @@ extension Author{
     ///Unique list of Themes
     var themeList:[Theme]{
         let quoteSet =  quotes as? Set<Quote> ?? []
-        return quoteSet.compactMap{$0.theme}.uniqued().map{$0}
+        return quoteSet.flatMap{$0.themesArray}.uniqued().map{$0}
+        //return quoteSet.compactMap{$0.theme}.uniqued().map{$0}
     }
     
     /// Initializer from a Struct

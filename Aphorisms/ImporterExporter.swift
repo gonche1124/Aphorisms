@@ -8,7 +8,11 @@
 import Foundation
 import CoreData
 import Algorithms
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 
 
 //TODO: Implement
@@ -100,7 +104,8 @@ struct Importer{
         duplicateThemes.forEach { topic in
             guard let quotes = topic.quotes else { return }
             for case let quote as Quote in quotes{
-                quote.theme = winner
+                quote.addToThemes(winner)
+                //quote.theme = winner
                 //context.delete(topic)
             }
             context.delete(topic)
@@ -149,7 +154,9 @@ struct Importer{
         }
         
         //Check that they have the same Themes
-        let unqiueThemes = duplicateQuotes.compactMap{$0.theme?.nameFuzzy}.uniqued().map{$0}
+        //let unqiueThemes = duplicateQuotes.map{$0.themesArray}.flatMap{$0.nameFuzzy}.uniqued().map{$0}
+        let unqiueThemes = duplicateQuotes.map{$0.themesArray}.flatMap{$0}.compactMap{$0.nameFuzzy}.uniqued().map{$0}
+        //let unqiueThemes = duplicateQuotes.compactMap{$0.theme?.nameFuzzy}.uniqued().map{$0}
         guard unqiueThemes.count == 1 else {
             print(withText)
             print("More than one theme: \(unqiueThemes)")
@@ -169,7 +176,15 @@ struct Importer{
         
     }
     
-    //NOTES: HOW TO HANDEL DUPLICATE QUOTES WITH DIFFERENT AUTHORS?
+//    init(context:NSManagedObjectContext) {
+//        let model = context.persistentStoreCoordinator?.managedObjectModel
+//        let firstEntity = model?.entities.first
+//        let what = firstEntity?.toManyRelationshipKeys
+//
+//    }
+    
+    // NOTES: HOW TO HANDEL DUPLICATE QUOTES WITH DIFFERENT AUTHORS?
+    // NOTES: Should the model have a one to many relatinship to themes? or should excesive themes become Tags?
     
     
 }

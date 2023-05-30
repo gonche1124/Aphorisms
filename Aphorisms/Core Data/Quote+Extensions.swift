@@ -22,12 +22,16 @@ extension Quote{
         author?.unwrappedName ?? ""
     }
     
-    var unwrappedTopicName:String{
-        theme?.unwrappedName ?? ""
-    }
+//    var unwrappedTopicName:String{
+//        theme?.unwrappedName ?? ""
+//    }
     
     var tagArray:[Tag]{
         return Array(tags as? Set<Tag> ?? [])
+    }
+    
+    var themesArray:[Theme]{
+        return Array(themes as? Set<Theme> ?? [])
     }
     
     /// Initializer from a strut.
@@ -37,7 +41,11 @@ extension Quote{
         self.quoteTextFuzzy = (quoteText ?? "").fuzzyString
         self.favorite = fromStruct.favorite //?? false
         self.author = Author(fromStruct: fromStruct.author, in: context)
-        self.theme = Theme(fromStruct: fromStruct.topic, in: context)
+        //self.theme = Theme(fromStruct: fromStruct.topic, in: context)
+        
+        for topic in fromStruct.topics {
+            self.addToThemes(Theme(fromStruct: topic, in: context))
+        }
         
         for tagStruct in fromStruct.tags{
             self.addToTags(Tag(fromStruct: tagStruct, in: context))
@@ -58,15 +66,23 @@ extension Quote{
         self.quoteText = from.quoteText
         self.favorite = from.favorite
         self.author =  Author(fromStruct: from.author,in: moc)
-        self.theme = Theme(fromStruct: from.topic, in: moc)
+        //self.theme = Theme(fromStruct: from.topic, in: moc)
         self.tags = []
         for tagS in from.tags{
             self.addToTags(Tag(fromStruct: tagS, in: moc))
+        }
+        
+        self.themes = []
+        for topic in from.topics {
+            self.addToThemes(Theme(fromStruct: topic, in: moc))
         }
     }
     
     ///return a struct from the current Quote Entity.
     var quoteStruct:QuoteStruct{
-        QuoteStruct(quoteText: self.unwrappedQuoteText, author: AuthorStruct(name: unwrappedAuthorName), topic: ThemeStruct(name: unwrappedTopicName), tags: self.tagArray.map{$0.tagStruct})
+        let tagStructArray = self.tagArray.map{$0.tagStruct}
+        let authorStruct = AuthorStruct(name: unwrappedAuthorName)
+        let topicStructArray = self.themesArray.map{$0.themeStruct}
+        return QuoteStruct(quoteText: self.unwrappedQuoteText, author:authorStruct, topics: topicStructArray, tags: tagStructArray)
     }
 }
