@@ -8,6 +8,8 @@
 import Foundation
 import SwiftUI
 
+//TODO: Move inot Library Framework
+
 /// Convinience lables reused through out the App
 extension Label where Icon == Image, Title==Text{
     

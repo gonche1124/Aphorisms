@@ -88,6 +88,7 @@ extension EnterQuoteView {
     
     /// Theme Element
     var themeElementView: some View{
+        AdvancedPicker()
 //        Picker(selection: $quote.topic.name, label: Text("Theme")){
 //            Text("Select a Theme").tag(ThemeStruct.empty.name)
 //            ForEach(themes){ topic in
@@ -95,18 +96,9 @@ extension EnterQuoteView {
 //            }
 //        }
 //        .padding(.horizontal)
-        LabeledContent(content: {
-            
-            HStack{
-                Text("33 topics")
-                Spacer()
-                Image(systemName: "chevron.right")
-            }
-            //Label("TODO:Binding", systemImage: "chevron.right")
-        }, label: {
-            Text("Themes")
-        })
-        .padding(.horizontal)
+       // Text("To implement")
+        //AdvancedPicker(selectionSet: $quote.topics, labelTitle: "Themes")
+            .padding(.horizontal)
         
         
     }

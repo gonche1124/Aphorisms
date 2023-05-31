@@ -36,6 +36,7 @@
 		8ABEA4832A1DE74300DEEBB4 /* EntityEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4822A1DE74300DEEBB4 /* EntityEditor.swift */; };
 		8ABEA4852A21ACDF00DEEBB4 /* Labels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */; };
 		8ABEA4872A21B32200DEEBB4 /* CoreData+protocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4862A21B32200DEEBB4 /* CoreData+protocols.swift */; };
+		8ABEA4892A25884300DEEBB4 /* AdvancedPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */; };
 		8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */; };
 		8AE6171A29E90F6F004FF3BC /* EnterQuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */; };
 /* End PBXBuildFile section */
@@ -70,6 +71,7 @@
 		8ABEA4822A1DE74300DEEBB4 /* EntityEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityEditor.swift; sourceTree = "<group>"; };
 		8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Labels.swift; sourceTree = "<group>"; };
 		8ABEA4862A21B32200DEEBB4 /* CoreData+protocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoreData+protocols.swift"; sourceTree = "<group>"; };
+		8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedPicker.swift; sourceTree = "<group>"; };
 		8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarLabel.swift; sourceTree = "<group>"; };
 		8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterQuoteView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -137,6 +139,7 @@
 				8AA070FB2A10B0EE00D6A70C /* ImporterExporter.swift */,
 				8ABEA4822A1DE74300DEEBB4 /* EntityEditor.swift */,
 				8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */,
+				8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */,
 			);
 			path = Aphorisms;
 			sourceTree = "<group>";
@@ -269,6 +272,7 @@
 				8ABEA4832A1DE74300DEEBB4 /* EntityEditor.swift in Sources */,
 				8A48B48429DE863A00EF949F /* SidebarView.swift in Sources */,
 				8ABEA4802A18530300DEEBB4 /* NSManagedObjectContext+Extensions.swift in Sources */,
+				8ABEA4892A25884300DEEBB4 /* AdvancedPicker.swift in Sources */,
 				8A48B49029E39C7000EF949F /* NavigationElement.swift in Sources */,
 				8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */,
 				8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */,
