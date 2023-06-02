@@ -75,6 +75,8 @@ struct EnterQuoteView: View {
     
 }
 
+
+
 //MARK: - View Elements
 extension EnterQuoteView {
     ///Quote section title
@@ -88,7 +90,7 @@ extension EnterQuoteView {
     
     /// Theme Element
     var themeElementView: some View{
-        AdvancedPicker()
+        AdvancedPicker(selectionSet: $quote.topics, posibilitiesList: themes.map{$0.themeStruct}, labelTitle: "Themes", prompt: "select one or more themes")
 //        Picker(selection: $quote.topic.name, label: Text("Theme")){
 //            Text("Select a Theme").tag(ThemeStruct.empty.name)
 //            ForEach(themes){ topic in
