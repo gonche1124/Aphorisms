@@ -9,7 +9,6 @@ import SwiftUI
 import CoreData
 
 struct EnterQuoteView: View {
-
     
     //Environment:
     @Environment(\.managedObjectContext) private var viewContext
@@ -37,7 +36,9 @@ struct EnterQuoteView: View {
                     Toggle("Favorite", isOn: $quote.favorite)
                 }
                 authorElementView
+                
                 themeElementView
+                themeElementSelectionText
                 
             }
             .padding(.vertical)
@@ -69,10 +70,6 @@ struct EnterQuoteView: View {
         try? viewContext.save()
         presentationMode.wrappedValue.dismiss()
     }
-    
-    
-
-    
 }
 
 
@@ -91,18 +88,18 @@ extension EnterQuoteView {
     /// Theme Element
     var themeElementView: some View{
         AdvancedPicker(selectionSet: $quote.topics, posibilitiesList: themes.map{$0.themeStruct}, labelTitle: "Themes", prompt: "select one or more themes")
-//        Picker(selection: $quote.topic.name, label: Text("Theme")){
-//            Text("Select a Theme").tag(ThemeStruct.empty.name)
-//            ForEach(themes){ topic in
-//                Text(topic.unwrappedName).tag(topic.unwrappedName)
-//            }
-//        }
-//        .padding(.horizontal)
-       // Text("To implement")
-        //AdvancedPicker(selectionSet: $quote.topics, labelTitle: "Themes")
             .padding(.horizontal)
-        
-        
+    }
+    
+    var themeElementSelectionText: some View{
+        LabeledContent(content:{
+            Text(quote.topics.map{$0.name}.formatted(.listWrapped(5)))
+                .font(.caption)
+                .lineLimit(2)
+        }, label:{
+            Text("")
+        })
+        .padding(.horizontal)
     }
     
     /// Author Element
@@ -119,7 +116,7 @@ extension EnterQuoteView {
     /// Save Button
     var saveButton:some View{
         Button(action: saveOrUpdate){
-            Text("Save")
+            Text(viewType.actionTitle)
                 .frame(maxWidth: .infinity)
         }
         .disabled(disableSave)
@@ -144,6 +141,10 @@ extension EnterQuoteView {
         
         var title:String{
             self == .new ? "New Quote" : "Update Quote"
+        }
+        
+        var actionTitle:String{
+            self == .new ? "Save" : "Update"
         }
     }
 }

@@ -56,7 +56,7 @@ extension QuoteStruct:Identifiable{
     
     /// Empty Theme
     static var empty:Self{
-        QuoteStruct(quoteText: "", favorite: false, author: .empty, topics: [.empty], tags: [])
+        QuoteStruct(quoteText: "", favorite: false, author: .empty, topics: [], tags: [])
     }
 }
 
