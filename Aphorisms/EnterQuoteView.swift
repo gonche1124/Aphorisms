@@ -32,7 +32,7 @@ struct EnterQuoteView: View {
                 Section(quoteSectionTitle){
                     TextField("Quote:", text: $quote.quoteText, prompt: Text("type the quote"), axis: .vertical)
                         .lineLimit(4...10)
-                        .frame(maxWidth: 450)
+                        //.frame(maxWidth: 450)
                         .padding(.horizontal)
                     Toggle("Favorite", isOn: $quote.favorite)
                 }
@@ -48,6 +48,7 @@ struct EnterQuoteView: View {
                     .padding(.horizontal)
                 
             }
+            .frame(maxWidth:500, minHeight:220)
             .padding(.vertical)
             .navigationTitle(viewType.title)
             .toolbar{
