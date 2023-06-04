@@ -22,6 +22,7 @@ struct EnterQuoteView: View {
     //Core Data Arrays
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)]) var authors: FetchedResults<Author>
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)]) var themes:FetchedResults<Theme>
+    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)]) var tags:FetchedResults<Tag>
     
     var viewType:SingleQuoteViewType
     
@@ -35,10 +36,16 @@ struct EnterQuoteView: View {
                         .padding(.horizontal)
                     Toggle("Favorite", isOn: $quote.favorite)
                 }
-                authorElementView
+                Section{
+                    authorElementView
+                }
+                .padding(.horizontal)
                 
-                themeElementView
-                themeElementSelectionText
+                Section(content: {themeElementView}, footer: { themeElementSelectionText })
+                    .padding(.horizontal)
+                
+                Section(content: {tagElementView}, footer: { tagElementSelectionView })
+                    .padding(.horizontal)
                 
             }
             .padding(.vertical)
@@ -88,29 +95,34 @@ extension EnterQuoteView {
     /// Theme Element
     var themeElementView: some View{
         AdvancedPicker(selectionSet: $quote.topics, posibilitiesList: themes.map{$0.themeStruct}, labelTitle: "Themes", prompt: "select one or more themes")
-            .padding(.horizontal)
     }
     
     var themeElementSelectionText: some View{
-        LabeledContent(content:{
-            Text(quote.topics.map{$0.name}.formatted(.listWrapped(5)))
-                .font(.caption)
-                .lineLimit(2)
-        }, label:{
-            Text("")
-        })
-        .padding(.horizontal)
+        Text(quote.topics.map{$0.name}.formatted(.listWrapped(3)))
+            .font(Font.footnote)
+            .foregroundColor(.secondary)
     }
     
     /// Author Element
     var authorElementView: some View{
-        Picker(selection: $quote.author.name, label: Text("Author")){
-            Text("Select an Author").tag(AuthorStruct.empty.name)
-            ForEach(authors){ author in
-                Text(author.unwrappedName).tag(author.unwrappedName)
+            Picker(selection: $quote.author.name, label: Text("Author")){
+                Text("Select an Author").tag(AuthorStruct.empty.name)
+                ForEach(authors){ author in
+                    Text(author.unwrappedName).tag(author.unwrappedName)
+                }
             }
-        }
-        .padding(.horizontal)
+    }
+    
+    /// Tag Element
+    var tagElementView:some View{
+        AdvancedPicker(selectionSet:$quote.tags, posibilitiesList:tags.map{$0.tagStruct}, labelTitle: "Tags", prompt:"select one or more tags")
+    }
+    
+    /// Tag view of selection
+    var tagElementSelectionView:some View{
+        Text(quote.tags.map{$0.name}.formatted(.listWrapped(3)))
+            .font(Font.footnote)
+            .foregroundColor(.secondary)
     }
     
     /// Save Button

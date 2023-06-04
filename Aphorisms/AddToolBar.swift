@@ -15,6 +15,7 @@ struct AddToolBarButton: View {
         Button(action: { showingPopover.toggle()}){ Label.addQuote}
         .sheet(isPresented: $showingPopover){
             EnterQuoteView()
+                //.frame(height:900)
         }
     }
 }

@@ -25,6 +25,12 @@ extension ThemeStruct:AdvancedPickerRepresentable{
     }
 }
 
+extension TagStruct:AdvancedPickerRepresentable{
+    var listView: String {
+        self.name
+    }
+}
+
 //TODO: Move into framework
 //TODO: isEmpty for Selection should exclude ""
 struct AdvancedPicker<SelectionElement, AllData> : View
