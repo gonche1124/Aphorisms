@@ -46,7 +46,6 @@ struct SidebarView: View {
                     .contextMenu{
                         Button(action: { showTagView = .update(tag)}, label: { Label.editLabel })
                     }
-                    
                 }
             }
             #if os(macOS)
@@ -59,19 +58,23 @@ struct SidebarView: View {
         #if os(iOS)
         .listStyle(.insetGrouped)
         #endif
+        
         .toolbar{
             ToolbarItem(placement: .primaryAction){
                 Button(action: addNewTag, label: { Label.newTag })
             }
         }
-        .sheet(item: $showTagView){ detail in
-            switch detail{
-                case .new:
-                    EntityEditor()
-                case .update(let currentTag):
-                    EntityEditor(tag: currentTag)
-            }
-        }
+        .editTagItemSheet(present:$showTagView)
+        
+        
+//        .sheet(item: $showTagView){ detail in
+//            switch detail{
+//                case .new:
+//                    EntityEditor()
+//                case .update(let currentTag):
+//                    EntityEditor(tag: currentTag)
+//            }
+//        }
     }
     
     /// Shows the New tag View

@@ -35,14 +35,8 @@ struct TopicList: View {
         .searchable(text: $searchString, prompt: "Search for Theme")
         .onChange(of: searchString, perform: updatePredicate)
         .responsiveNavigationTitle("Themes", subtitle: subtitleString)
-        .sheet(item: $showEditTopic){ detail in
-            switch detail{
-                case .new:
-                    EntityEditor()
-                case .update(let currentTheme):
-                    EntityEditor(topic: currentTheme)
-            }
-        }
+        .editThemeItemSheet(present: $showEditTopic)
+
     }
     
     /// Shows the current items on screen.

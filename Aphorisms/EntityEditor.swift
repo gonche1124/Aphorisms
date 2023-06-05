@@ -10,7 +10,7 @@ import CoreData
 
 /// View that allows to create an entity or to update an entity.
 /// NOTE: No saving is done here
-struct EntityEditor<T:NSManagedObject>: View where T: Identifiable {
+struct EntityEditor<T:NSManagedObject & Identifiable>: View{
     
     /// used to call the view from outside so no need for multiple sheets
     public enum editorType:Hashable,Identifiable{
@@ -25,7 +25,7 @@ struct EntityEditor<T:NSManagedObject>: View where T: Identifiable {
     
     @State private var stringValue:String = ""
     
-    var textFieldTitle:String = ""
+    var textFieldTitle:String = "Noted defined in init"
     var saveButtonTitle:String = "Save"
     var viewTitle:String = "Update"
     
@@ -34,7 +34,7 @@ struct EntityEditor<T:NSManagedObject>: View where T: Identifiable {
             Text(viewTitle)
                 .font(.title)
             TextField(text: $stringValue, prompt: Text(textFieldTitle)) {
-                Text("Title")
+                Text("Title TBD")
             }
             HStack {
                 Button("Cancel", action: dismiss)
@@ -44,49 +44,7 @@ struct EntityEditor<T:NSManagedObject>: View where T: Identifiable {
             }
         }
         .padding(20)
-        //.frame(width: 300, height: 200)
         .frame(width: 250, height: 150)
-        
-    }
-}
-
-
-
-//MARK: - Init
-extension EntityEditor where T==Author{
-    
-    /// Inits from a current Author.
-    init(author:Author){
-        self._stringValue = State(initialValue: author.unwrappedName)
-        self.currentEntity = author
-        self.textFieldTitle = "Enter author"
-    }
-}
-
-extension EntityEditor where T == Theme {
-    
-    /// Inits from a current Author.
-    init(topic:Theme){
-        self._stringValue = State(initialValue: topic.unwrappedName)
-        self.currentEntity = topic
-        self.textFieldTitle = "Enter theme"
-    }
-}
-
-extension EntityEditor where T == Tag {
-    
-    /// Inits from a current Author.
-    init(tag:Tag){
-        self._stringValue = State(initialValue: tag.unwrappedName)
-        self.currentEntity = tag
-        self.textFieldTitle = "Tag name"
-        self.saveButtonTitle = "Update"
-    }
-    
-    /// inits to create a new Tag
-    init(){
-        self.textFieldTitle = "Tag name"
-        self.viewTitle = "New"
     }
 }
 
@@ -99,23 +57,123 @@ extension EntityEditor{
     
     func saveOrCreate(){
         defer {presentationMode.wrappedValue.dismiss()}
-        
         guard let currentEntity = currentEntity else {
             //Create entity
             let newTag = Tag(context: viewContext)
             newTag.name = stringValue
             return
         }
-        
         currentEntity.setValue(stringValue, forKey: "name")
-        //currentEntity.setValue(stringValue, forKeyPath: \T.name)
     }
 }
 
-//MARK: - Preview
-struct EntityEditor_Previews: PreviewProvider {
-    static var previews: some View {
-        EntityEditor<Tag>()
-        // .frame(width: 400)
+
+//MARK: - Init
+extension EntityEditor{
+    /// Initializer restricted on the Init not in the extension.
+    init(entity:Author) where T == Author{
+        self._stringValue = State(initialValue: entity.unwrappedName)
+        self.currentEntity = entity
+        self.textFieldTitle = "Enter author"
+    }
+    
+    /// Initializer restricted on the Init not in the extension.
+    init(entity:Theme) where T == Theme{
+        self._stringValue = State(initialValue: entity.unwrappedName)
+        self.currentEntity = entity
+        self.textFieldTitle = "Enter topic"
+    }
+    
+    /// Initializer restricted on the Init not in the extension.
+    init(entity:Tag) where T == Tag{
+        self._stringValue = State(initialValue: entity.unwrappedName)
+        self.currentEntity = entity
+        self.textFieldTitle = "Enter tag"
+    }
+    
+    /// inits to create a new Tag becasue no imlenentation exists for other types
+    init() where T == Tag{
+        self.textFieldTitle = "Tag name"
+        self.viewTitle = "New"
     }
 }
+
+//MARK: Struct Modifier
+struct EntityEditorModifer<T:NSManagedObject & Identifiable>:ViewModifier {
+    
+    @Binding var present:EntityEditor<T>.editorType?
+    
+    /// An optional clear handler to perform additional actions when dismissed
+    let onDismissHandler: (() -> Void)?
+    
+    public func body(content:Content)-> some View{
+        content
+            .sheet(item: $present, onDismiss: onDismissHandler) { detail in
+                switch detail{
+                case .new:
+                    EntityEditor()
+                case .update(let currentEntity):
+                    if let author = currentEntity as? Author{
+                        EntityEditor(entity: author)
+                    }
+                    else if let topic = currentEntity as? Theme{
+                        EntityEditor(entity: topic)
+                    }else if let tag = currentEntity as? Tag{
+                        EntityEditor(entity: tag)
+                    }
+                    else{
+                        Text("Unkonw")
+                    }
+                }
+            }
+//            .sheet(item: $present) { detail in
+//                switch detail{
+//                case .new:
+//                    EntityEditor()
+//                case .update(let currentEntity):
+//                    if let author = currentEntity as? Author{
+//                        EntityEditor(author: author)
+//                    }
+//                    else if let topic = currentEntity as? Theme{
+//                        EntityEditor(topic: topic)
+//                    }else if let tag = currentEntity as? Tag{
+//                        EntityEditor(tag: tag)
+//                    }
+//                    else{
+//                        Text("Unkonw")
+//                    }
+//                }
+//            }
+    }
+}
+
+//MARK: _ View for static functionality
+extension View{
+    /// Author Editor
+    func editAuthorItemSheet(present:Binding<EntityEditor<Author>.editorType?>
+                       , onDismiss: (() -> Void)? = nil) -> some View{
+        modifier(EntityEditorModifer<Author>(present: present, onDismissHandler: onDismiss))
+    }
+    
+    /// Theme Editor
+    func editThemeItemSheet(present:Binding<EntityEditor<Theme>.editorType?>
+                       , onDismiss: (() -> Void)? = nil) -> some View{
+        modifier(EntityEditorModifer<Theme>(present: present, onDismissHandler: onDismiss))
+    }
+    
+    /// Tag Editor
+    func editTagItemSheet(present:Binding<EntityEditor<Tag>.editorType?>
+                       , onDismiss: (() -> Void)? = nil) -> some View{
+        modifier(EntityEditorModifer<Tag>(present: present, onDismissHandler: onDismiss))
+    }
+}
+
+
+
+////MARK: - Preview
+//struct EntityEditor_Previews: PreviewProvider {
+//    static var previews: some View {
+//        EntityEditor<Tag>()
+//        // .frame(width: 400)
+//    }
+//}

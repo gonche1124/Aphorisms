@@ -34,14 +34,7 @@ struct AuthorList: View {
         .searchable(text: $searchString, prompt: "Search for Author")
         .onChange(of: searchString, perform: updatePredicate)
         .responsiveNavigationTitle("Authors", subtitle: subtitleString)
-        .sheet(item: $showEditAuthor){ detail in
-            switch detail{
-                case .new:
-                    EntityEditor()
-                case .update(let currentAuthor):
-                    EntityEditor(author: currentAuthor)
-            }
-        }
+        .editAuthorItemSheet(present: $showEditAuthor)
 
     }
     

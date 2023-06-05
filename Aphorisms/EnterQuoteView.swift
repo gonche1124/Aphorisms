@@ -17,7 +17,6 @@ struct EnterQuoteView: View {
     //Controls:
     @State private var quote:QuoteStruct = .empty
     private var managedObjectID:NSManagedObjectID? = nil
-    //private var canSave:Bool = false
 
     //Core Data Arrays
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)]) var authors: FetchedResults<Author>
@@ -36,10 +35,8 @@ struct EnterQuoteView: View {
                         .padding(.horizontal)
                     Toggle("Favorite", isOn: $quote.favorite)
                 }
-                Section{
-                    authorElementView
-                }
-                .padding(.horizontal)
+                Section {authorElementView }
+                    .padding(.horizontal)
                 
                 Section(content: {themeElementView}, footer: { themeElementSelectionText })
                     .padding(.horizontal)
@@ -146,7 +143,6 @@ extension EnterQuoteView {
             self._quote = State(initialValue: value.quoteStruct)
             self.managedObjectID = value.objectID
         }
-        
     }
     
     enum SingleQuoteViewType{
