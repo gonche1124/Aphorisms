@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8A06194C2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A06194B2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift */; };
 		8A28D1FA2A0CAE4F0068DA20 /* SelectionListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A28D1F92A0CAE4F0068DA20 /* SelectionListView.swift */; };
 		8A48B47529DE845600EF949F /* AphorismsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B47429DE845600EF949F /* AphorismsApp.swift */; };
 		8A48B47729DE845600EF949F /* SplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B47629DE845600EF949F /* SplitView.swift */; };
@@ -42,6 +43,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		8A06194B2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmationDeleteModifier.swift; sourceTree = "<group>"; };
 		8A28D1F92A0CAE4F0068DA20 /* SelectionListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionListView.swift; sourceTree = "<group>"; };
 		8A48B47129DE845600EF949F /* Aphorisms.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aphorisms.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8A48B47429DE845600EF949F /* AphorismsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AphorismsApp.swift; sourceTree = "<group>"; };
@@ -140,6 +142,7 @@
 				8ABEA4822A1DE74300DEEBB4 /* EntityEditor.swift */,
 				8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */,
 				8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */,
+				8A06194B2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift */,
 			);
 			path = Aphorisms;
 			sourceTree = "<group>";
@@ -266,6 +269,7 @@
 				8A5FC9692A0E03FB006F5E24 /* Model.xcdatamodeld in Sources */,
 				8ABEA47A2A184F1500DEEBB4 /* Author+Extensions.swift in Sources */,
 				8AE6171A29E90F6F004FF3BC /* EnterQuoteView.swift in Sources */,
+				8A06194C2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift in Sources */,
 				8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */,
 				8ABEA4852A21ACDF00DEEBB4 /* Labels.swift in Sources */,
 				8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */,

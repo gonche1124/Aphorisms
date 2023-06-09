@@ -18,6 +18,8 @@ struct AuthorList: View {
     
     @State private var searchString = ""
     @State private var showEditAuthor: EntityEditor<Author>.editorType?
+    @State private var confirmDelete:Bool = false
+    @State private var deleteAuthor:NSManagedObject? = nil
     
     var body: some View {
         List{
@@ -35,6 +37,7 @@ struct AuthorList: View {
         .onChange(of: searchString, perform: updatePredicate)
         .responsiveNavigationTitle("Authors", subtitle: subtitleString)
         .editAuthorItemSheet(present: $showEditAuthor)
+        .confirmDeleteAction(isPresenting: $confirmDelete, data: $deleteAuthor)
 
     }
     
@@ -66,7 +69,8 @@ struct AuthorList: View {
     
     /// Deletes the current author
     func deleteSelectedAuthor(author: Author){
-        //TODO: Implement
+        confirmDelete = true
+        deleteAuthor = author
     }
 }
 

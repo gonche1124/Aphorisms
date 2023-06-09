@@ -56,14 +56,14 @@ struct SplitView: View {
 //                .frame(width:300)
 //                #endif
         }
-        .alert("New Tag", isPresented: $showingNewTag, actions: {
-            TextField("Tag name:", text: $tagName)
-            Button("Save", action: saveTag)
-            Button("Cancel", role: .cancel, action: {})
-            
-        }, message: {
-            Text("Please enter the name of the new Tag")
-        })
+//        .alert("New Tag", isPresented: $showingNewTag, actions: {
+//            TextField("Tag name:", text: $tagName)
+//            Button("Save", action: saveTag)
+//            Button("Cancel", role: .cancel, action: {})
+//            
+//        }, message: {
+//            Text("Please enter the name of the new Tag")
+//        })
     }
     
     //MARK: - Functions

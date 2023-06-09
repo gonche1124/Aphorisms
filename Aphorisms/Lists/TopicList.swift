@@ -16,6 +16,8 @@ struct TopicList: View {
     
     @State private var searchString = ""
     @State private var showEditTopic: EntityEditor<Theme>.editorType?
+    @State private var confirmDelete:Bool = false
+    @State private var deleteTheme:NSManagedObject? = nil
     
     var body: some View {
         List{
@@ -29,6 +31,7 @@ struct TopicList: View {
                     }
                 }.contextMenu{
                     Button(action: {showEditTopic = .update(theme)}, label: {Label.editLabel})
+                    Button(action: {deleteSelectedTheme(topic: theme)}, label: {Label.deleteLabel})
                 }
             }
         }
@@ -36,6 +39,7 @@ struct TopicList: View {
         .onChange(of: searchString, perform: updatePredicate)
         .responsiveNavigationTitle("Themes", subtitle: subtitleString)
         .editThemeItemSheet(present: $showEditTopic)
+        .confirmDeleteAction(isPresenting: $confirmDelete, data: $deleteTheme)
 
     }
     
@@ -58,6 +62,12 @@ struct TopicList: View {
             let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
             topics.nsPredicate = newPredicate
         }
+    }
+    
+    /// Sets the triggers
+    func deleteSelectedTheme(topic:Theme){
+        self.confirmDelete = true
+        self.deleteTheme = topic
     }
     
 }

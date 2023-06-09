@@ -17,6 +17,9 @@ struct QuoteView: View {
     @State private var isEditing:Bool = false //present Modal
     @State private var willDelete:Bool = false
     
+    @State private var confirmDeletion:Bool = false
+    @State private var deleteQuote:NSManagedObject?
+    
     var body: some View {
         VStack(spacing:10){
             topView
@@ -35,16 +38,17 @@ struct QuoteView: View {
                 })
                 Button(action:shareQuote, label: {Label.shareLabel})
                 Divider()
-                Button(role: .destructive, action: {willDelete.toggle()}, label: { Label.deleteLabel})
+                Button(role: .destructive, action: deleteCurrentQuote, label: { Label.deleteLabel})
                 
             }, label: {Label.moreActions})
         }
+        .confirmDeleteAction(isPresenting: $confirmDeletion, data: $deleteQuote, onDismiss: { dismiss() })
         .sheet(isPresented: $isEditing){
             EnterQuoteView(.update(quote))
         }
-        .confirmationDialog("Are you sure you want to delete it?", isPresented: $willDelete) {
-            Button("Delete", role: .destructive, action: deleteQuote)
-        }
+//        .confirmationDialog("Are you sure you want to delete it?", isPresented: $willDelete) {
+//            Button("Delete", role: .destructive, action: deleteQuote)
+//        }
     }
     
     /// View that includes the heart and the Theme name
@@ -54,7 +58,6 @@ struct QuoteView: View {
                 .imageScale(.large)
             Spacer()
             Text(quote.themesArray.map{$0.unwrappedName}.formatted(.listWrapped()))
-            //Text(quote.unwrappedTopicName)
                 .textCase(.uppercase)
                 .bold()
                 .foregroundColor(.accentColor)
@@ -107,9 +110,11 @@ extension QuoteView{
     }
     
     //Deletes the current quote.
-    func deleteQuote(){
-        viewContext.delete(quote)
-        try? viewContext.save()
+    func deleteCurrentQuote(){
+        confirmDeletion = true
+        deleteQuote = self.quote
+//        viewContext.delete(quote)
+//        try? viewContext.save()
         dismiss()
     }
     

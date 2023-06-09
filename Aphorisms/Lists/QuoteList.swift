@@ -16,6 +16,9 @@ struct QuoteList: View {
     var quotes:FetchedResults<Quote>
     
     @State private var searchText = ""
+    @State private var showEditQuote : EnterQuoteView.SingleQuoteViewType? = nil
+    @State private var confirmDelete:Bool = false
+    @State private var deleteQuote:NSManagedObject? = nil
     
     var title:String = "Quotes" //Default value for title
     private var basePredicate :NSPredicate = NSPredicate(value: true)
@@ -28,12 +31,21 @@ struct QuoteList: View {
                         .padding(.horizontal)
                         .padding(.bottom)
                         .frame(maxWidth: .infinity)
+                        .contextMenu{
+                            Button(action: {showEditQuote = .update(item)}, label: {Label.editLabel})
+                            Button(action: {deleteSelectedQuote(quote: item)}, label: {Label.deleteLabel})
+                        }
                 }
             }
         }
         .searchable(text: $searchText, prompt: "Search for Quotes")
         .onChange(of: searchText, perform: updatePredicate)
         .responsiveNavigationTitle(title, subtitle: subtitleString)
+        .confirmDeleteAction(isPresenting: $confirmDelete, data: $deleteQuote)
+        .sheet(item: $showEditQuote){ item in
+            EnterQuoteView(item)
+        }
+        
     
     }
     
@@ -50,6 +62,12 @@ struct QuoteList: View {
         }else{
             return "Showing \(quotes.count.formatted(.number)) out of \(totalString)"
         }
+    }
+    
+    /// Deletes the current quote.
+    func deleteSelectedQuote(quote:Quote){
+        confirmDelete  = true
+        deleteQuote = quote
     }
     
  

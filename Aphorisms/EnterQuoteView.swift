@@ -23,7 +23,9 @@ struct EnterQuoteView: View {
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)]) var themes:FetchedResults<Theme>
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)]) var tags:FetchedResults<Tag>
     
-    var viewType:SingleQuoteViewType
+    //Contants
+    let viewTitle:String
+    let buttonTitle:String
     
     var body: some View {
         NavigationStack{
@@ -31,26 +33,45 @@ struct EnterQuoteView: View {
                 Section(quoteSectionTitle){
                     TextField("Quote:", text: $quote.quoteText, prompt: Text("type the quote"), axis: .vertical)
                         .lineLimit(4...10)
-                        //.frame(maxWidth: 450)
-                        .padding(.horizontal)
                     Toggle("Favorite", isOn: $quote.favorite)
                 }
-                Section {authorElementView }
-                    .padding(.horizontal)
+                //Author
+                Section {
+                    Picker(selection: $quote.author.name, label: Text("Author")){
+                        Text("Select an Author").tag(AuthorStruct.empty.name)
+                        ForEach(authors){ author in
+                            Text(author.unwrappedName).tag(author.unwrappedName)
+                        }
+                    }
+                }
                 
-                Section(content: {themeElementView}, footer: { themeElementSelectionText })
-                    .padding(.horizontal)
+                //Theme
+                Section(content: {
+                    AdvancedPicker(selectionSet: $quote.topics, posibilitiesList: themes.map{$0.themeStruct}, labelTitle: "Themes", prompt: "select one or more themes")
+                }, footer: {
+                    Text(quote.topics.map{$0.name}.formatted(.listWrapped(3)))
+                        .font(Font.footnote)
+                        .foregroundColor(.secondary)
+                })
                 
-                Section(content: {tagElementView}, footer: { tagElementSelectionView })
-                    .padding(.horizontal)
+                //tags
+                Section(content: {
+                    AdvancedPicker(selectionSet:$quote.tags, posibilitiesList:tags.map{$0.tagStruct}, labelTitle: "Tags", prompt:"select one or more tags")
+                }, footer: {
+                    Text(quote.tags.map{$0.name}.formatted(.listWrapped(3)))
+                        .font(Font.footnote)
+                        .foregroundColor(.secondary)
+                })
                 
             }
+            .padding(.horizontal)
             .frame(maxWidth:500, minHeight:220)
             .padding(.vertical)
-            .navigationTitle(viewType.title)
+            .navigationTitle(viewTitle)
             .toolbar{
                 ToolbarItem(placement: .primaryAction){ saveButton }
                 ToolbarItem(placement: .cancellationAction){
+                    //Button(action: {presentationMode.wrappedValue.dismiss()}, label: {Button.})
                     Button("Cancel"){presentationMode.wrappedValue.dismiss()}
                 }
             }
@@ -65,22 +86,23 @@ struct EnterQuoteView: View {
     
     /// Saves the current quote.
     func saveOrUpdate(){
-        switch viewType {
-            case .new:
-                let newQuote = Quote(fromStruct: quote, in: viewContext)
-            case .update( let value):
-                try? value.update(from: quote)
+        //Execute on exit
+        defer{
+            try? viewContext.save()
+            presentationMode.wrappedValue.dismiss()
         }
         
-        try? viewContext.save()
-        presentationMode.wrappedValue.dismiss()
+        //Checks if we are editing an item, otherwise creates a new quote
+        guard let itemID = managedObjectID else {
+            //Creates a new one
+            let _ = Quote(fromStruct: quote, in: viewContext)
+            return
+        }
+        //Checks to see if itemID is a Quote.
+        guard let item = viewContext.object(with: itemID) as? Quote else { return }
+        try? item.update(from: quote)
     }
-}
-
-
-
-//MARK: - View Elements
-extension EnterQuoteView {
+    
     ///Quote section title
     var quoteSectionTitle:String{
         #if os(iOS)
@@ -90,43 +112,11 @@ extension EnterQuoteView {
         #endif
     }
     
-    /// Theme Element
-    var themeElementView: some View{
-        AdvancedPicker(selectionSet: $quote.topics, posibilitiesList: themes.map{$0.themeStruct}, labelTitle: "Themes", prompt: "select one or more themes")
-    }
-    
-    var themeElementSelectionText: some View{
-        Text(quote.topics.map{$0.name}.formatted(.listWrapped(3)))
-            .font(Font.footnote)
-            .foregroundColor(.secondary)
-    }
-    
-    /// Author Element
-    var authorElementView: some View{
-            Picker(selection: $quote.author.name, label: Text("Author")){
-                Text("Select an Author").tag(AuthorStruct.empty.name)
-                ForEach(authors){ author in
-                    Text(author.unwrappedName).tag(author.unwrappedName)
-                }
-            }
-    }
-    
-    /// Tag Element
-    var tagElementView:some View{
-        AdvancedPicker(selectionSet:$quote.tags, posibilitiesList:tags.map{$0.tagStruct}, labelTitle: "Tags", prompt:"select one or more tags")
-    }
-    
-    /// Tag view of selection
-    var tagElementSelectionView:some View{
-        Text(quote.tags.map{$0.name}.formatted(.listWrapped(3)))
-            .font(Font.footnote)
-            .foregroundColor(.secondary)
-    }
     
     /// Save Button
     var saveButton:some View{
         Button(action: saveOrUpdate){
-            Text(viewType.actionTitle)
+            Text(buttonTitle)
                 .frame(maxWidth: .infinity)
         }
         .disabled(disableSave)
@@ -134,31 +124,27 @@ extension EnterQuoteView {
 }
 
 //Adds the quote type to display and the initializers
+//MARK: - Initializers
 extension EnterQuoteView {
     
     /// Default initializer
     init(_ type:SingleQuoteViewType = .new) {
-        self.viewType = type
+        self.viewTitle = type == .new ? "New Quote" : "Update Quote"
+        self.buttonTitle = type == .new ? "Save" : "Update"
         if case SingleQuoteViewType.update(let value) = type{
             self._quote = State(initialValue: value.quoteStruct)
             self.managedObjectID = value.objectID
         }
     }
     
-    enum SingleQuoteViewType{
+    //Enum that determines the type of view to present. Conformance so it can be used in sheets.
+    enum SingleQuoteViewType:Equatable, Hashable, Identifiable{
+        var id: Self{ return self}
+        
         case new, update(_ quote:Quote)
-        
-        var title:String{
-            self == .new ? "New Quote" : "Update Quote"
-        }
-        
-        var actionTitle:String{
-            self == .new ? "Save" : "Update"
-        }
     }
 }
 
-extension EnterQuoteView.SingleQuoteViewType:Equatable{}
 
 
 //MARK: - Preview

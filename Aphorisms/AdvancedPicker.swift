@@ -48,7 +48,7 @@ where AllData:RandomAccessCollection,
     var posibilitiesList:AllData
     @State private var showSelectionList:Bool = false //determines if it will show the popover view with the items
     
-    var selectedOnTop:Bool = false
+    //var selectedOnTop:Bool = false
     
     //Properties
     var labelTitle:String = ""
@@ -124,12 +124,4 @@ where AllData:RandomAccessCollection,
     }
 }
 
-//struct AdvancedPicker_Previews: PreviewProvider {
-//    static var previews: some View {
-//        let selection = .constant((1..<10).map{"\($0)"})
-//        let allV = .constant((1..<100).map{"\($0)"})
-//
-//        return AdvancedPicker<[String], Item>(
-//    }
-//}
 
