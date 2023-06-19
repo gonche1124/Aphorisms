@@ -38,19 +38,19 @@ struct AphorismsApp: App {
             _ = Quote(fromStruct: quote, in: backgroundContext)
         }
         
-        //Remove Duplicated Authors
+        //Remove Duplicated Authors, merginig its quotes.
         let dubAuthorNames :[String] = Importer().duplicateEntities(for: Author.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
         dubAuthorNames.forEach{ name in
             Importer().mergeAuthors(withName: name, context: backgroundContext)
         }
         
-        //Remove Duplicated Themes
+        //Remove Duplicated Themes, mergining its quotes
         let dubThemesNames:[String] = Importer().duplicateEntities(for: Theme.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
         dubThemesNames.forEach{ name in
             Importer().mergeTheme(withName: name, context: backgroundContext)
         }
         
-        //Remove Duplicate Tags
+        //Remove Duplicate Tags, merging its quotes
         let dubTagNames:[String] = Importer().duplicateEntities(for: Tag.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
         dubTagNames.forEach{ name in
             Importer().mergeTag(withName: name, context: backgroundContext)

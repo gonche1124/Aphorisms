@@ -38,6 +38,7 @@
 		8ABEA4852A21ACDF00DEEBB4 /* Labels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */; };
 		8ABEA4872A21B32200DEEBB4 /* CoreData+protocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4862A21B32200DEEBB4 /* CoreData+protocols.swift */; };
 		8ABEA4892A25884300DEEBB4 /* AdvancedPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */; };
+		8AC72FA62A40212F00893962 /* MultiEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC72FA52A40212F00893962 /* MultiEdit.swift */; };
 		8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */; };
 		8AE6171A29E90F6F004FF3BC /* EnterQuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */; };
 /* End PBXBuildFile section */
@@ -74,6 +75,7 @@
 		8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Labels.swift; sourceTree = "<group>"; };
 		8ABEA4862A21B32200DEEBB4 /* CoreData+protocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoreData+protocols.swift"; sourceTree = "<group>"; };
 		8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedPicker.swift; sourceTree = "<group>"; };
+		8AC72FA52A40212F00893962 /* MultiEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiEdit.swift; sourceTree = "<group>"; };
 		8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarLabel.swift; sourceTree = "<group>"; };
 		8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterQuoteView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -143,6 +145,7 @@
 				8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */,
 				8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */,
 				8A06194B2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift */,
+				8AC72FA52A40212F00893962 /* MultiEdit.swift */,
 			);
 			path = Aphorisms;
 			sourceTree = "<group>";
@@ -261,6 +264,7 @@
 				8ABEA4872A21B32200DEEBB4 /* CoreData+protocols.swift in Sources */,
 				8A48B47729DE845600EF949F /* SplitView.swift in Sources */,
 				8A48B47529DE845600EF949F /* AphorismsApp.swift in Sources */,
+				8AC72FA62A40212F00893962 /* MultiEdit.swift in Sources */,
 				8ABEA4782A184E1200DEEBB4 /* Quote+Extensions.swift in Sources */,
 				8A9254272A0742C9006B2BE2 /* QuoteView.swift in Sources */,
 				8ABEA47E2A184FB200DEEBB4 /* Tag+Extensions.swift in Sources */,

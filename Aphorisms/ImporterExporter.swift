@@ -153,15 +153,6 @@ struct Importer{
             return
         }
         
-        //Check that they have the same Themes
-        //let unqiueThemes = duplicateQuotes.map{$0.themesArray}.flatMap{$0.nameFuzzy}.uniqued().map{$0}
-        let unqiueThemes = duplicateQuotes.map{$0.themesArray}.flatMap{$0}.compactMap{$0.nameFuzzy}.uniqued().map{$0}
-        //let unqiueThemes = duplicateQuotes.compactMap{$0.theme?.nameFuzzy}.uniqued().map{$0}
-        guard unqiueThemes.count == 1 else {
-            print(withText)
-            print("More than one theme: \(unqiueThemes)")
-            return
-        }
         
         //Define Winner
         let winner = duplicateQuotes.first!
@@ -170,6 +161,11 @@ struct Importer{
             for tag in quote.tagArray {
                 winner.addToTags(tag)
             }
+            
+            for topic in quote.themesArray{
+                winner.addToThemes(topic)
+            }
+            
             context.delete(quote)
         }
         
