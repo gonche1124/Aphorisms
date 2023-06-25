@@ -10,7 +10,9 @@ import CoreData
 
 struct QuoteList: View {
     
+    /// Environment Variables
     @Environment(\.managedObjectContext) var managedObjectContext
+    @Environment(\.editMode) private var editMode
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.quoteText)], animation: .default)
     var quotes:FetchedResults<Quote>
@@ -34,6 +36,7 @@ struct QuoteList: View {
                         .contextMenu{
                             Button(action: {showEditQuote = .update(item)}, label: {Label.editLabel})
                             Button(action: {deleteSelectedQuote(quote: item)}, label: {Label.deleteLabel})
+                            Button(action: {item.favorite.toggle()}, label: {Label.favoritesLabel})
                         }
                 }
             }
@@ -102,6 +105,8 @@ extension QuoteList{
 
 //MARK: - Cell View
 struct QuoteCell:View{
+    
+    /// NSManaged Object Entity to be displayed.
     var quote:Quote
     
     var body: some View{
