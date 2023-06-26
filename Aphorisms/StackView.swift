@@ -37,11 +37,9 @@ struct StackView: View {
             }
             .navigationDestination(for: Theme.self){ topic in
                 QuoteList(predicate: topic.quotePredicate, title: topic.unwrappedName)
-                //QuoteList(myString: test.quotePredicate.description)
             }
             .navigationDestination(for: Author.self){ author in
                 QuoteList(predicate: author.quotePredicate, title:author.unwrappedName)
-                //QuoteList(myString: test.quotePredicate.description)
             }
             .navigationDestination(for: Quote.self){ quote in
                 QuoteView(quote: quote)
@@ -51,6 +49,7 @@ struct StackView: View {
             ToolbarItem(placement: .primaryAction){
                 AddToolBarButton()
             }
+            
         }
     }
 }

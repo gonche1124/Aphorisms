@@ -61,6 +61,10 @@ extension Label where Icon == Image, Title==Text{
         Label("Add Quote", systemImage: "plus")
     }
     
+    static var settings:Label{
+        Label("Settings", systemImage: "gear")
+    }
+    
 }
 
 //TODO; Test this on the multiple items

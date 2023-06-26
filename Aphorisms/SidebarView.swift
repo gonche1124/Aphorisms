@@ -14,6 +14,8 @@ struct SidebarView: View {
     @Binding var currentSelection:NavItem?
     @Environment(\.managedObjectContext) private var viewContext
     
+    @Environment(\.openWindow) var openWindow //Update to SettingsLink (MacOS 14 BETA)
+    
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var tags:FetchedResults<Tag>
     
@@ -54,27 +56,24 @@ struct SidebarView: View {
         }
         
         
-        
         #if os(iOS)
         .listStyle(.insetGrouped)
         #endif
         
         .toolbar{
             ToolbarItem(placement: .primaryAction){
+                Button(action: {
+                    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+                    //openWindow(id: "")
+                }, label:{Label.settings})
+            }
+            
+            ToolbarItem(placement: .primaryAction){
                 Button(action: addNewTag, label: { Label.newTag })
             }
         }
         .editTagItemSheet(present:$showTagView)
         
-        
-//        .sheet(item: $showTagView){ detail in
-//            switch detail{
-//                case .new:
-//                    EntityEditor()
-//                case .update(let currentTag):
-//                    EntityEditor(tag: currentTag)
-//            }
-//        }
     }
     
     /// Shows the New tag View

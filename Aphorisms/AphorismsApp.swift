@@ -20,6 +20,11 @@ struct AphorismsApp: App {
                     loadDemoQuotes()
                 }
         }
+        
+        Settings{
+            SettingsView()
+                .frame(width: 450, height: 250)
+        }
     }
     
     func loadDemoQuotes(){

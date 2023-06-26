@@ -102,20 +102,39 @@ extension QuoteList{
 }
 
 
-
 //MARK: - Cell View
 struct QuoteCell:View{
+    
+    @AppStorage("showMetadata") var showMetadata: Bool = true
     
     /// NSManaged Object Entity to be displayed.
     var quote:Quote
     
     var body: some View{
         Grid(alignment: .leading, verticalSpacing: 5){
+            if showMetadata{
+                GridRow{
+                    HStack{
+                        Circle()
+                            .fill(quote.favorite ? Color.red : Color.clear)
+                            .frame(width: 10)
+                        Spacer()
+                        Text("\(quote.tags?.count ?? 0) tags")
+                            .font(.caption2)
+                            .padding(.horizontal)
+                            .background(.gray)
+                            .clipShape(Capsule())
+                            .opacity((quote.tags?.count ?? 0 == 0) ? 0 : 1)
+                    }
+                }
+            }
+           
             GridRow{
                 Text(quote.unwrappedQuoteText)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
             }
+            .padding(.horizontal, showMetadata ? nil : 0)
             
             GridRow{
                 Text(quote.unwrappedAuthorName)
@@ -123,22 +142,42 @@ struct QuoteCell:View{
                     .foregroundColor(.secondary)
                     .gridCellAnchor(UnitPoint(x: 0.65, y: 0))
             }
+            .padding(.horizontal, showMetadata ? nil : 0)
         }
     }
 }
 
-//MARK: - Preview
-struct QuoteList_Previews: PreviewProvider {
+struct QuoteCell_Previews:PreviewProvider{
+    
     static var previews: some View {
-        NavigationStack{
-            QuoteList()
-        }
-        .environment(\.managedObjectContext, previewContext)
         
-        NavigationStack{
-            QuoteList()
+        var fr = Quote.fetchRequest()
+        var quotes = try? PersistenceController.preview.container.viewContext.fetch(fr)
+        
+        return List{
+            QuoteCell(quote: quotes!.randomElement()! )
+            QuoteCell(quote: quotes!.randomElement()!)
+            QuoteCell(quote: quotes!.randomElement()!)
         }
-        .previewOn(.iPhone)
-        .environment(\.managedObjectContext, previewContext)
     }
 }
+
+
+//MARK: - Preview
+//struct QuoteList_Previews: PreviewProvider {
+//
+//    static var previews: some View {
+//        NavigationStack{
+//            QuoteList()
+//        }
+//        .environment(\.managedObjectContext, previewContext)
+//
+//        NavigationStack{
+//            QuoteList()
+//        }
+//        .previewOn(.iPhone)
+//        .environment(\.managedObjectContext, previewContext)
+//
+//
+//    }
+//}
