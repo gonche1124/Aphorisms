@@ -94,7 +94,7 @@ extension EntityEditor{
     /// inits to create a new Tag becasue no imlenentation exists for other types
     init() where T == Tag{
         self.textFieldTitle = "Tag name"
-        self.viewTitle = "New"
+        self.viewTitle = "New Tag"
     }
 }
 
@@ -167,13 +167,3 @@ extension View{
         modifier(EntityEditorModifer<Tag>(present: present, onDismissHandler: onDismiss))
     }
 }
-
-
-
-////MARK: - Preview
-//struct EntityEditor_Previews: PreviewProvider {
-//    static var previews: some View {
-//        EntityEditor<Tag>()
-//        // .frame(width: 400)
-//    }
-//}

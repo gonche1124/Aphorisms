@@ -28,6 +28,7 @@ struct QuoteView: View {
             quoteText
             authorNameView
             Spacer()
+            
             tagBox
         }
         .padding()
@@ -47,9 +48,6 @@ struct QuoteView: View {
         .sheet(isPresented: $isEditing){
             EnterQuoteView(.update(quote))
         }
-//        .confirmationDialog("Are you sure you want to delete it?", isPresented: $willDelete) {
-//            Button("Delete", role: .destructive, action: deleteQuote)
-//        }
     }
     
     /// View that includes the heart and the Theme name

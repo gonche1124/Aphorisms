@@ -21,7 +21,7 @@ struct SelectionListView: View {
         List(searchResults, id: \.self, selection: $selection) { name in
             Text(name)
         }
-        .searchable(text: $searchString, prompt: Text("Enter search term"))
+        .searchable(text: $searchString, placement: .sidebar, prompt: Text("Enter search term"))
         .navigationTitle(title)
         
     }

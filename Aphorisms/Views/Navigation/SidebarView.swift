@@ -22,6 +22,7 @@ struct SidebarView: View {
     @State private var isNewTagPresented = false
     @State private var showTagView: EntityEditor<Tag>.editorType?
     
+   
     var body: some View {
         
         List(selection:$currentSelection){
@@ -62,10 +63,14 @@ struct SidebarView: View {
         
         .toolbar{
             ToolbarItem(placement: .primaryAction){
-                Button(action: {
-                    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
-                    //openWindow(id: "")
-                }, label:{Label.settings})
+                SettingsLink(label: {Label.settings})
+//                Button(action: {
+//                    #if os(macOS)
+//                    SettingsLink(label: {Label("hola", systemImage: "")})
+//                    //NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+//                    #endif
+//                   
+//                }, label:{Label.settings})
             }
             
             ToolbarItem(placement: .primaryAction){

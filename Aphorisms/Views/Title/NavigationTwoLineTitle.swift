@@ -24,10 +24,10 @@ struct AdjustbleNavigationTwoLineTitle:ViewModifier{
             .toolbar {
                 ToolbarItem(placement: .principal) { //navigationBarLeading, STATTUS
                     VStack(alignment: .center) {
-                        Text("Themes")
+                        Text(title)
                             .font(.headline)
                             
-                        Text("Showing 345345 themes")
+                        Text(subtitle)
                             .font(.subheadline)
                             .foregroundColor(.secondary)
                     }

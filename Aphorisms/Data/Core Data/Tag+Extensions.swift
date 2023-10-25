@@ -15,7 +15,7 @@ extension Tag{
     var unwrappedName:String{
         name ?? ""
     }
-    
+    /// Returns sanitized name.
     var unwrappedFuzzy:String{
         nameFuzzy ?? ""
     }
