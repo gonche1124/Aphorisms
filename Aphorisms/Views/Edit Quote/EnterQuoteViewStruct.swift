@@ -8,7 +8,7 @@
 import SwiftUI
 import CoreData
 
-struct EnterQuoteView: View {
+struct EnterQuoteViewStruct: View {
     
     //Environment:
     @Environment(\.managedObjectContext) private var viewContext
@@ -53,6 +53,8 @@ struct EnterQuoteView: View {
                         .font(Font.footnote)
                         .foregroundColor(.secondary)
                 })
+                
+             
                 
                 //tags
                 Section(content: {
@@ -125,7 +127,7 @@ struct EnterQuoteView: View {
 
 //Adds the quote type to display and the initializers
 //MARK: - Initializers
-extension EnterQuoteView {
+extension EnterQuoteViewStruct {
     
     /// Default initializer
     init(_ type:SingleQuoteViewType = .new) {
@@ -152,11 +154,11 @@ struct SingleQuoteView_Previews: PreviewProvider {
     
     static var previews: some View {
         
-            EnterQuoteView()
+            EnterQuoteViewStruct()
                 .frame(width:300)
                 .previewOn(.Mac)
             
-            EnterQuoteView()
+            EnterQuoteViewStruct()
                 .previewOn(.iPhone)
             
     }
