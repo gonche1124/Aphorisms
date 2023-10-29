@@ -46,7 +46,12 @@ struct QuoteView: View {
         }
         .confirmDeleteAction(isPresenting: $confirmDeletion, data: $deleteQuote, onDismiss: { dismiss() })
         .sheet(isPresented: $isEditing){
-            EnterQuoteView(.update(quote))
+            //EnterQuoteViewStruct(.update(quote))
+            //TODO: add # for macOS specific
+            NavigationStack{
+                ModifyQuote(quote: quote)
+            }
+            
         }
     }
     

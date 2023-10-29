@@ -14,12 +14,33 @@ extension Quote{
         quoteText ?? ""
     }
     
+    /// testing with a custom getter setter
+    var editableQuoteText:String {
+        get{
+            unwrappedQuoteText
+        }
+        set {
+            quoteText = newValue
+        }
+    }
+    
     var unwrappedFuzzy:String{
         quoteTextFuzzy ?? ""
     }
     
     var unwrappedAuthorName:String{
         author?.unwrappedName ?? ""
+    }
+    
+    //Cannot convert value of type 'Binding<NSSet?>' to expected argument type 'Binding<Set<Theme>>'
+    
+    var themesSet:Set<Theme>{
+        get{
+            themes as? Set<Theme> ?? Set<Theme>()
+        }
+        set{
+            self.themes = newValue as NSSet
+        }
     }
     
 //    var unwrappedTopicName:String{

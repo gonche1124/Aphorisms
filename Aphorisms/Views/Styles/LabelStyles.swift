@@ -6,3 +6,20 @@
 //
 
 import Foundation
+import SwiftUI
+
+struct SelectionLabel:LabelStyle{
+    
+    func makeBody(configuration: Configuration) -> some View {
+        HStack{
+            Spacer()
+            configuration.title
+                .foregroundStyle(Color.secondary)
+            configuration.icon
+                .imageScale(.medium)
+                
+                //.foregroundStyle(Color.accentColor)
+        }
+    }
+    
+}

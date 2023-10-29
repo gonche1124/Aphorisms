@@ -49,7 +49,7 @@ struct SplitView: View {
 //        }
         .sheet(isPresented: $showingPopover){
             
-                EnterQuoteView()
+                EnterQuoteViewStruct()
             
 //                #if os(macOS)
 //                .padding()

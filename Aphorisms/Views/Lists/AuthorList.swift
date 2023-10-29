@@ -25,6 +25,7 @@ struct AuthorList: View {
         List{
             ForEach(authors){ author in
                 NavigationLink(value: author){
+                    
                     RelationshipCell(author: author)
                         .contextMenu{
                             Button(action: {showEditAuthor = .update(author)}, label: {Label.editLabel})

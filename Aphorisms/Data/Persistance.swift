@@ -9,7 +9,23 @@ import CoreData
 
 struct PersistenceController {
     static let shared = PersistenceController()
-
+    
+    ///Quote Array for testing
+    static let previewQuotes:[Quote] = {
+        
+        let moc = PersistenceController.preview.container.viewContext
+        let frq = Quote.fetchRequest()
+        
+        do {
+            let objects = try moc.fetch(frq)
+            return objects
+        }catch {
+            return []
+        }
+        
+    }()
+    
+    
     /// Preview for Simulation
     static var preview: PersistenceController = {
         let result = PersistenceController(inMemory: true)

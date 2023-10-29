@@ -8,8 +8,28 @@
 import SwiftUI
 
 struct SettingsAppearance: View {
+    
+    @AppStorage("showTags") var showTags: Bool = true
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Form{
+            Text("Appeareance")
+            Text("Show max ### items for themes for a quote")
+            LabeledContent{
+                Toggle(isOn: $showTags, label: {
+                    Text("Show_Tags")
+                })
+//                .toggleStyle(.switch)
+//                .labelsHidden()
+               
+            } label: {
+                Text("Setting_showBookMark")
+                Text("Setting_showBookMark_Description")
+            }
+        }
+        .padding()
+      
+            .navigationTitle("Appeareance")
     }
 }
 

@@ -63,14 +63,11 @@ struct SidebarView: View {
         
         .toolbar{
             ToolbarItem(placement: .primaryAction){
+                #if os(macOS)
                 SettingsLink(label: {Label.settings})
-//                Button(action: {
-//                    #if os(macOS)
-//                    SettingsLink(label: {Label("hola", systemImage: "")})
-//                    //NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
-//                    #endif
-//                   
-//                }, label:{Label.settings})
+                #else
+                Button(action:{print("TODO")}, label:{Label.settings})
+                #endif
             }
             
             ToolbarItem(placement: .primaryAction){

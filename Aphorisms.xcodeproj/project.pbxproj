@@ -29,6 +29,13 @@
 		8AA6A2F829F8F04A00CF20A0 /* AddToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */; };
 		8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAC4F2E29FDFC82000D172A /* Utilities.swift */; };
 		8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */; };
+		8ABE7D462AE4B9E10048F2DD /* SettingsSideBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABE7D452AE4B9E10048F2DD /* SettingsSideBar.swift */; };
+		8ABE7D4C2AE5E48F0048F2DD /* SettingsContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABE7D4B2AE5E48F0048F2DD /* SettingsContainer.swift */; };
+		8ABE7D4E2AE5EBAC0048F2DD /* SettingsAbout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABE7D4D2AE5EBAC0048F2DD /* SettingsAbout.swift */; };
+		8ABE7D502AE5EBE20048F2DD /* SettingsAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABE7D4F2AE5EBE20048F2DD /* SettingsAppearance.swift */; };
+		8ABE7D522AE5EE850048F2DD /* SettingsUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABE7D512AE5EE850048F2DD /* SettingsUtilities.swift */; };
+		8ABE7D5E2AE8967B0048F2DD /* SelectionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABE7D5D2AE8967B0048F2DD /* SelectionRow.swift */; };
+		8ABE7D602AE9B1EE0048F2DD /* ThemeSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABE7D5F2AE9B1EE0048F2DD /* ThemeSelection.swift */; };
 		8ABEA4782A184E1200DEEBB4 /* Quote+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4772A184E1200DEEBB4 /* Quote+Extensions.swift */; };
 		8ABEA47A2A184F1500DEEBB4 /* Author+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4792A184F1500DEEBB4 /* Author+Extensions.swift */; };
 		8ABEA47C2A184F6900DEEBB4 /* Theme+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA47B2A184F6900DEEBB4 /* Theme+Extensions.swift */; };
@@ -39,9 +46,12 @@
 		8ABEA4872A21B32200DEEBB4 /* CoreData+protocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4862A21B32200DEEBB4 /* CoreData+protocols.swift */; };
 		8ABEA4892A25884300DEEBB4 /* AdvancedPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */; };
 		8AC72FA62A40212F00893962 /* MultiEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC72FA52A40212F00893962 /* MultiEdit.swift */; };
-		8AC72FA82A48217000893962 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC72FA72A48217000893962 /* SettingsView.swift */; };
+		8AC93A642AEB4E02007DE87F /* ThemePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A632AEB4E02007DE87F /* ThemePicker.swift */; };
+		8AC93A672AEC8FEE007DE87F /* ModifyQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A662AEC8FEE007DE87F /* ModifyQuote.swift */; };
+		8AC93A6A2AECBBFF007DE87F /* LabelStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A692AECBBFF007DE87F /* LabelStyles.swift */; };
+		8AD8C51D2AEDECC8003F7804 /* SearchableComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C51C2AEDECC8003F7804 /* SearchableComponent.swift */; };
 		8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */; };
-		8AE6171A29E90F6F004FF3BC /* EnterQuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */; };
+		8AE6171A29E90F6F004FF3BC /* EnterQuoteViewStruct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* EnterQuoteViewStruct.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -67,6 +77,13 @@
 		8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddToolBar.swift; sourceTree = "<group>"; };
 		8AAC4F2E29FDFC82000D172A /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
 		8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitiesStruct.swift; sourceTree = "<group>"; };
+		8ABE7D452AE4B9E10048F2DD /* SettingsSideBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSideBar.swift; sourceTree = "<group>"; };
+		8ABE7D4B2AE5E48F0048F2DD /* SettingsContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsContainer.swift; sourceTree = "<group>"; };
+		8ABE7D4D2AE5EBAC0048F2DD /* SettingsAbout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAbout.swift; sourceTree = "<group>"; };
+		8ABE7D4F2AE5EBE20048F2DD /* SettingsAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAppearance.swift; sourceTree = "<group>"; };
+		8ABE7D512AE5EE850048F2DD /* SettingsUtilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsUtilities.swift; sourceTree = "<group>"; };
+		8ABE7D5D2AE8967B0048F2DD /* SelectionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionRow.swift; sourceTree = "<group>"; };
+		8ABE7D5F2AE9B1EE0048F2DD /* ThemeSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeSelection.swift; sourceTree = "<group>"; };
 		8ABEA4772A184E1200DEEBB4 /* Quote+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Quote+Extensions.swift"; sourceTree = "<group>"; };
 		8ABEA4792A184F1500DEEBB4 /* Author+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Author+Extensions.swift"; sourceTree = "<group>"; };
 		8ABEA47B2A184F6900DEEBB4 /* Theme+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme+Extensions.swift"; sourceTree = "<group>"; };
@@ -77,9 +94,12 @@
 		8ABEA4862A21B32200DEEBB4 /* CoreData+protocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoreData+protocols.swift"; sourceTree = "<group>"; };
 		8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedPicker.swift; sourceTree = "<group>"; };
 		8AC72FA52A40212F00893962 /* MultiEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiEdit.swift; sourceTree = "<group>"; };
-		8AC72FA72A48217000893962 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		8AC93A632AEB4E02007DE87F /* ThemePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemePicker.swift; sourceTree = "<group>"; };
+		8AC93A662AEC8FEE007DE87F /* ModifyQuote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifyQuote.swift; sourceTree = "<group>"; };
+		8AC93A692AECBBFF007DE87F /* LabelStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelStyles.swift; sourceTree = "<group>"; };
+		8AD8C51C2AEDECC8003F7804 /* SearchableComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchableComponent.swift; sourceTree = "<group>"; };
 		8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarLabel.swift; sourceTree = "<group>"; };
-		8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterQuoteView.swift; sourceTree = "<group>"; };
+		8AE6171929E90F6F004FF3BC /* EnterQuoteViewStruct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterQuoteViewStruct.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -122,33 +142,14 @@
 		8A48B47329DE845600EF949F /* Aphorisms */ = {
 			isa = PBXGroup;
 			children = (
-				8ABEA4812A18643E00DEEBB4 /* Lists */,
-				8ABEA4762A184DF100DEEBB4 /* Core Data */,
+				8ABE7D532AE6FF9C0048F2DD /* Data */,
 				8A48B47429DE845600EF949F /* AphorismsApp.swift */,
-				8A48B47629DE845600EF949F /* SplitView.swift */,
 				8A48B47829DE845900EF949F /* Assets.xcassets */,
 				8A48B47A29DE845900EF949F /* Aphorisms.entitlements */,
 				8A48B47B29DE845900EF949F /* Preview Content */,
-				8A48B48329DE863A00EF949F /* SidebarView.swift */,
-				8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */,
-				8A48B48529DE88EB00EF949F /* StackView.swift */,
-				8A48B48F29E39C7000EF949F /* NavigationElement.swift */,
-				8AE6171929E90F6F004FF3BC /* EnterQuoteView.swift */,
-				8A9254262A0742C9006B2BE2 /* QuoteView.swift */,
-				8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */,
 				8AAC4F2E29FDFC82000D172A /* Utilities.swift */,
-				8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */,
-				8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */,
-				8A28D1F92A0CAE4F0068DA20 /* SelectionListView.swift */,
 				8A5FC9672A0E03FB006F5E24 /* Model.xcdatamodeld */,
-				8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */,
-				8AA070FB2A10B0EE00D6A70C /* ImporterExporter.swift */,
-				8ABEA4822A1DE74300DEEBB4 /* EntityEditor.swift */,
-				8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */,
-				8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */,
-				8A06194B2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift */,
-				8AC72FA52A40212F00893962 /* MultiEdit.swift */,
-				8AC72FA72A48217000893962 /* SettingsView.swift */,
+				8ABE7D482AE4BA300048F2DD /* Views */,
 			);
 			path = Aphorisms;
 			sourceTree = "<group>";
@@ -161,9 +162,134 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
+		8ABE7D472AE4BA110048F2DD /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				8ABE7D452AE4B9E10048F2DD /* SettingsSideBar.swift */,
+				8ABE7D4B2AE5E48F0048F2DD /* SettingsContainer.swift */,
+				8ABE7D4D2AE5EBAC0048F2DD /* SettingsAbout.swift */,
+				8ABE7D4F2AE5EBE20048F2DD /* SettingsAppearance.swift */,
+				8ABE7D512AE5EE850048F2DD /* SettingsUtilities.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		8ABE7D482AE4BA300048F2DD /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8AC93A682AECBBE4007DE87F /* Styles */,
+				8ABE7D5C2AE87F3E0048F2DD /* Edit Quote */,
+				8ABE7D5B2AE87B4F0048F2DD /* Shared */,
+				8ABE7D5A2AE87AE80048F2DD /* Title */,
+				8ABE7D592AE7785A0048F2DD /* Dialogs */,
+				8ABE7D582AE7750B0048F2DD /* Quote View */,
+				8ABE7D572AE7738E0048F2DD /* Toolbar */,
+				8ABE7D562AE76D210048F2DD /* Multiselect */,
+				8ABE7D552AE736F50048F2DD /* Editor */,
+				8ABE7D542AE731AF0048F2DD /* Navigation */,
+				8ABEA4812A18643E00DEEBB4 /* Lists */,
+				8ABE7D472AE4BA110048F2DD /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8ABE7D532AE6FF9C0048F2DD /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */,
+				8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */,
+				8AC72FA52A40212F00893962 /* MultiEdit.swift */,
+				8A48B48F29E39C7000EF949F /* NavigationElement.swift */,
+				8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */,
+				8ABEA4762A184DF100DEEBB4 /* Core Data */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		8ABE7D542AE731AF0048F2DD /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				8A48B48329DE863A00EF949F /* SidebarView.swift */,
+				8A48B47629DE845600EF949F /* SplitView.swift */,
+				8A48B48529DE88EB00EF949F /* StackView.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		8ABE7D552AE736F50048F2DD /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				8ABEA4822A1DE74300DEEBB4 /* EntityEditor.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+		8ABE7D562AE76D210048F2DD /* Multiselect */ = {
+			isa = PBXGroup;
+			children = (
+				8AC93A652AEB4F68007DE87F /* Multiselect Lists */,
+				8AC93A622AEB4DE1007DE87F /* Pickers */,
+				8A28D1F92A0CAE4F0068DA20 /* SelectionListView.swift */,
+				8ABEA4882A25884200DEEBB4 /* AdvancedPicker.swift */,
+				8ABE7D5D2AE8967B0048F2DD /* SelectionRow.swift */,
+			);
+			path = Multiselect;
+			sourceTree = "<group>";
+		};
+		8ABE7D572AE7738E0048F2DD /* Toolbar */ = {
+			isa = PBXGroup;
+			children = (
+				8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */,
+			);
+			path = Toolbar;
+			sourceTree = "<group>";
+		};
+		8ABE7D582AE7750B0048F2DD /* Quote View */ = {
+			isa = PBXGroup;
+			children = (
+				8A9254262A0742C9006B2BE2 /* QuoteView.swift */,
+			);
+			path = "Quote View";
+			sourceTree = "<group>";
+		};
+		8ABE7D592AE7785A0048F2DD /* Dialogs */ = {
+			isa = PBXGroup;
+			children = (
+				8A06194B2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift */,
+			);
+			path = Dialogs;
+			sourceTree = "<group>";
+		};
+		8ABE7D5A2AE87AE80048F2DD /* Title */ = {
+			isa = PBXGroup;
+			children = (
+				8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */,
+			);
+			path = Title;
+			sourceTree = "<group>";
+		};
+		8ABE7D5B2AE87B4F0048F2DD /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */,
+				8AD8C51C2AEDECC8003F7804 /* SearchableComponent.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		8ABE7D5C2AE87F3E0048F2DD /* Edit Quote */ = {
+			isa = PBXGroup;
+			children = (
+				8AE6171929E90F6F004FF3BC /* EnterQuoteViewStruct.swift */,
+				8AC93A662AEC8FEE007DE87F /* ModifyQuote.swift */,
+			);
+			path = "Edit Quote";
+			sourceTree = "<group>";
+		};
 		8ABEA4762A184DF100DEEBB4 /* Core Data */ = {
 			isa = PBXGroup;
 			children = (
+				8AA070FB2A10B0EE00D6A70C /* ImporterExporter.swift */,
 				8ABEA4772A184E1200DEEBB4 /* Quote+Extensions.swift */,
 				8ABEA4792A184F1500DEEBB4 /* Author+Extensions.swift */,
 				8ABEA47B2A184F6900DEEBB4 /* Theme+Extensions.swift */,
@@ -182,6 +308,30 @@
 				8A48B48B29DE99ED00EF949F /* TopicList.swift */,
 			);
 			path = Lists;
+			sourceTree = "<group>";
+		};
+		8AC93A622AEB4DE1007DE87F /* Pickers */ = {
+			isa = PBXGroup;
+			children = (
+				8AC93A632AEB4E02007DE87F /* ThemePicker.swift */,
+			);
+			path = Pickers;
+			sourceTree = "<group>";
+		};
+		8AC93A652AEB4F68007DE87F /* Multiselect Lists */ = {
+			isa = PBXGroup;
+			children = (
+				8ABE7D5F2AE9B1EE0048F2DD /* ThemeSelection.swift */,
+			);
+			path = "Multiselect Lists";
+			sourceTree = "<group>";
+		};
+		8AC93A682AECBBE4007DE87F /* Styles */ = {
+			isa = PBXGroup;
+			children = (
+				8AC93A692AECBBFF007DE87F /* LabelStyles.swift */,
+			);
+			path = Styles;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -263,10 +413,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				8A48B48829DE8D6D00EF949F /* QuoteList.swift in Sources */,
+				8AC93A642AEB4E02007DE87F /* ThemePicker.swift in Sources */,
 				8AA070FC2A10B0EE00D6A70C /* ImporterExporter.swift in Sources */,
 				8ABEA4872A21B32200DEEBB4 /* CoreData+protocols.swift in Sources */,
 				8A48B47729DE845600EF949F /* SplitView.swift in Sources */,
 				8A48B47529DE845600EF949F /* AphorismsApp.swift in Sources */,
+				8ABE7D602AE9B1EE0048F2DD /* ThemeSelection.swift in Sources */,
 				8AC72FA62A40212F00893962 /* MultiEdit.swift in Sources */,
 				8ABEA4782A184E1200DEEBB4 /* Quote+Extensions.swift in Sources */,
 				8A9254272A0742C9006B2BE2 /* QuoteView.swift in Sources */,
@@ -274,13 +426,18 @@
 				8A28D1FA2A0CAE4F0068DA20 /* SelectionListView.swift in Sources */,
 				8ABEA47C2A184F6900DEEBB4 /* Theme+Extensions.swift in Sources */,
 				8A5FC9692A0E03FB006F5E24 /* Model.xcdatamodeld in Sources */,
+				8ABE7D4E2AE5EBAC0048F2DD /* SettingsAbout.swift in Sources */,
+				8ABE7D4C2AE5E48F0048F2DD /* SettingsContainer.swift in Sources */,
 				8ABEA47A2A184F1500DEEBB4 /* Author+Extensions.swift in Sources */,
-				8AE6171A29E90F6F004FF3BC /* EnterQuoteView.swift in Sources */,
+				8ABE7D522AE5EE850048F2DD /* SettingsUtilities.swift in Sources */,
+				8AE6171A29E90F6F004FF3BC /* EnterQuoteViewStruct.swift in Sources */,
+				8AD8C51D2AEDECC8003F7804 /* SearchableComponent.swift in Sources */,
 				8A06194C2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift in Sources */,
 				8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */,
 				8ABEA4852A21ACDF00DEEBB4 /* Labels.swift in Sources */,
 				8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */,
 				8ABEA4832A1DE74300DEEBB4 /* EntityEditor.swift in Sources */,
+				8ABE7D502AE5EBE20048F2DD /* SettingsAppearance.swift in Sources */,
 				8A48B48429DE863A00EF949F /* SidebarView.swift in Sources */,
 				8ABEA4802A18530300DEEBB4 /* NSManagedObjectContext+Extensions.swift in Sources */,
 				8ABEA4892A25884300DEEBB4 /* AdvancedPicker.swift in Sources */,
@@ -288,10 +445,13 @@
 				8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */,
 				8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */,
 				8AA6A2F829F8F04A00CF20A0 /* AddToolBar.swift in Sources */,
+				8AC93A6A2AECBBFF007DE87F /* LabelStyles.swift in Sources */,
+				8AC93A672AEC8FEE007DE87F /* ModifyQuote.swift in Sources */,
 				8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */,
+				8ABE7D5E2AE8967B0048F2DD /* SelectionRow.swift in Sources */,
+				8ABE7D462AE4B9E10048F2DD /* SettingsSideBar.swift in Sources */,
 				8A5FC98B2A0E12BA006F5E24 /* Persistance.swift in Sources */,
 				8A48B48A29DE992900EF949F /* AuthorList.swift in Sources */,
-				8AC72FA82A48217000893962 /* SettingsView.swift in Sources */,
 				8A48B48629DE88EB00EF949F /* StackView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -349,6 +509,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -401,6 +563,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -432,10 +596,10 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 13.2;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Gonche.Aphorisms;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -471,10 +635,10 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 13.2;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Gonche.Aphorisms;
 				PRODUCT_NAME = "$(TARGET_NAME)";

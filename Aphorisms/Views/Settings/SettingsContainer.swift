@@ -8,8 +8,33 @@
 import SwiftUI
 
 struct SettingsContainer: View {
+    
+    @State private var visibility: NavigationSplitViewVisibility = .doubleColumn
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationSplitView(columnVisibility: $visibility){
+            SettingsSideBar()
+                .navigationDestination(for: AppSettingsType.self){ settingItem in
+                    Group{
+                        switch settingItem {
+                        case .appeareance:
+                            SettingsAppearance()
+                        case .home:
+                            SettingsAbout()
+                        case .utilities:
+                            SettingsUtilities()
+                        }
+                    }
+                    #if os(macOS)
+                    .toolbar(.hidden, for: .windowToolbar)
+                    #endif
+                }
+        } detail: {
+            Text("Home")
+            #if os(macOS)
+                .toolbar(.hidden, for: .windowToolbar)
+            #endif
+        }
     }
 }
 

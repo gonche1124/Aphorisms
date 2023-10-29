@@ -18,7 +18,7 @@ struct QuoteList: View {
     var quotes:FetchedResults<Quote>
     
     @State private var searchText = ""
-    @State private var showEditQuote : EnterQuoteView.SingleQuoteViewType? = nil
+    @State private var showEditQuote : EnterQuoteViewStruct.SingleQuoteViewType? = nil
     @State private var confirmDelete:Bool = false
     @State private var deleteQuote:NSManagedObject? = nil
     
@@ -46,7 +46,7 @@ struct QuoteList: View {
         .responsiveNavigationTitle(title, subtitle: subtitleString)
         .confirmDeleteAction(isPresenting: $confirmDelete, data: $deleteQuote)
         .sheet(item: $showEditQuote){ item in
-            EnterQuoteView(item)
+            EnterQuoteViewStruct(item)
         }
         
     
