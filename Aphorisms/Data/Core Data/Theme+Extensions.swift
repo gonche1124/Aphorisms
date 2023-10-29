@@ -43,3 +43,9 @@ extension Theme{
     }
     
 }
+
+extension Theme:Unwrappable{
+    var unwrappedPrincipal: String {
+        unwrappedName
+    }
+}

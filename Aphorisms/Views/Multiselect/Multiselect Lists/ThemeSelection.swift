@@ -91,7 +91,7 @@ struct SelectionListConfig{
 }
 
 struct QuakesView:View {
-    //static var sortDescriptors = [SortDescriptor(\.name)]
+    
     private var fetchRequest:FetchRequest<Theme>
     private var quakes: FetchedResults<Theme>{
         fetchRequest.wrappedValue
@@ -105,38 +105,18 @@ struct QuakesView:View {
     
     var body: some View {
         List(quakes){ quake in
-            testView(selectedItems: $selectedItems, topic: quake, onToggle: {
+            SelectionRow(quake.unwrappedName, state: selectedItems.contains(quake)) {
                 if selectedItems.contains(quake) {
                     selectedItems.remove(quake)
                 }else{
                     selectedItems.insert(quake)
                 }
-            })
+            }
         }
     }
 }
 
 
-//testing 2: Simplify
-private struct testView:View {
-  
-    @Binding var selectedItems:Set<Theme>
-    @ObservedObject var topic: Theme
-    //@Observ var isSelected: Bool
-    var onToggle: () -> Void
-    
-    var body: some View{
-        Button(action: {
-            onToggle()
-        }, label: {
-            Label(
-                title: { Text(topic.unwrappedName) },
-                icon: { Image(systemName: selectedItems.contains(topic) ? "checkmark.circle.fill" : "circle") }
-            )
-        })
-        .buttonStyle(.borderless)
-    }
-}
 
 #Preview {
     NavigationStack{
