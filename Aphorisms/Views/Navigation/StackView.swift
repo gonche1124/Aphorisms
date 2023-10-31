@@ -55,10 +55,11 @@ struct StackView: View {
 }
 
 //MARK: - Preview
-struct StackView_Previews: PreviewProvider {
-    static var previews: some View {
-        StackView(selectedSideItem: .constant(.AllQuotes))
-            .environment(\.managedObjectContext, previewContext)
-    }
+#Preview {
+    @State var path:NavItem? = .AllQuotes
+    let moc = PersistenceController.preview.container.viewContext
     
+    return StackView(selectedSideItem: $path)
+                .environment(\.managedObjectContext, moc)
 }
+

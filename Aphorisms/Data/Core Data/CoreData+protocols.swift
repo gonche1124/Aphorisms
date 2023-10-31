@@ -20,6 +20,8 @@ protocol SmartSearchabale{
 
 
 
+
+
 //var unwrappedQuoteText:String{
 //    quoteText ?? ""
 //}

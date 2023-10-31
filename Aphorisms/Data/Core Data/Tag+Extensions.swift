@@ -43,3 +43,9 @@ extension Tag{
         TagStruct(name: unwrappedName)
     }
 }
+
+extension Tag:Unwrappable{
+    var unwrappedPrincipal: String {
+        unwrappedName
+    }
+}

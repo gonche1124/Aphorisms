@@ -7,34 +7,70 @@
 
 import SwiftUI
 import CoreData
+//1Z9758RW7824567128
+
+
 
 struct ModifyQuote: View {
     
+    //Environment variables
+    @Environment(\.presentationMode) var presentationMode
+    @Environment(\.managedObjectContext) private var viewContext
+    
     @ObservedObject var quote:Quote
     
+    let viewType:EditType = .edit
     
     var body: some View {
-        Text("")
-        Form{
-            Section("Quoteee"){
-                TextField("Quote", text: $quote.editableQuoteText, prompt: Text("type the quote"), axis: .vertical)
-                    .lineLimit(4...10)
-           
-                Toggle("Favorite", isOn: $quote.favorite)
-            }
-            
-            //Theme
-            Section(content: {
-                ThemePicker(quote: quote)
-            }, footer: {
-                Text(themesFooter)
-                    .font(.footnote)
-                    .foregroundStyle(Color.secondary)
+        NavigationStack{
+            Form{
+                Section("Quoteee"){
+                    TextField("Quote", text: $quote.editableQuoteText, prompt: Text("type the quote"), axis: .vertical)
+                        .lineLimit(6, reservesSpace: true)
+               
+                    Toggle("Favorite", isOn: $quote.favorite)
+                }
                 
-            })
+                //Author
+                Section{
+                    AuthorPicker(quote: quote)
+                }
+                
+                //Theme
+                Section(content: {
+                    ThemePicker(quote: quote)
+                }, footer: {
+                    Text(themesFooter)
+                        .selectionSubtitle()
+                })
+                
+                //Tags
+                Section(content: {
+                    TagPicker(quote: quote)
+                }, footer: {
+                    Text(tagsFooter)
+                        .selectionSubtitle()
+                })
 
+            }
+            .padding()
+            .frame(width:400, height:300)
+            .navigationTitle(viewType.windowTitle)
+            .toolbar{
+                ToolbarItem(placement: .primaryAction){
+                    Button(viewType.buttonTitle){
+                        
+                    }
+                }
+                ToolbarItem(placement: .cancellationAction){
+                    //Button(action: {presentationMode.wrappedValue.dismiss()}, label: {Button.})
+                    Button("Cancel"){presentationMode.wrappedValue.dismiss()}
+                }
+            }
+            .onDisappear{
+                print("bbbeing dismisss")
+            }
         }
-        .padding()
     }
     
     /// Themes Footer
@@ -43,7 +79,35 @@ struct ModifyQuote: View {
         if topics.isEmpty || topics.count == 0 {
             return ""
         }
-        return topics.formatted(.listWrapped(3))
+        return topics.formatted(.listWrapped2(3))
+    }
+    
+    /// Tags Footer
+    var tagsFooter:String{
+        let tags = quote.tagArray.map{$0.unwrappedName}
+        if tags.isEmpty || tags.count == 0 {
+            return ""
+        }
+        return tags.formatted(.listWrapped2(3))
+    }
+    
+    /// Dismiss action
+    func onDismiss(){
+        print("think through")
+        if self.viewType == .new {
+            
+        }else {
+            
+        }
+    }
+    
+    /// onSave or onCreate action
+    func onSaveOrCreate(){
+        do{
+            try? viewContext.save()
+        }catch{
+            print("Could not save the changes")
+        }
     }
 }
 
@@ -51,6 +115,5 @@ struct ModifyQuote: View {
 #Preview {
     let fQuote = PersistenceController.previewQuotes.first!
     return ModifyQuote(quote: fQuote)
-        .frame(width: 400, height: 300)
         .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
 }

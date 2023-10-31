@@ -91,12 +91,10 @@ struct RelationshipCell:View{
 
 
 //MARK: - Preview
-struct AuthorList_Previews: PreviewProvider {
-    static var previews: some View {
-        NavigationStack{
-            AuthorList()
-        }
-        .environment(\.managedObjectContext, previewContext)
-        
-    }
+#Preview{
+    let moc = PersistenceController.preview.container.viewContext
+    return NavigationStack{
+                AuthorList()
+            }
+            .environment(\.managedObjectContext, moc)
 }

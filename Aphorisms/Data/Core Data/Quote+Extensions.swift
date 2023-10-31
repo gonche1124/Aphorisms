@@ -10,6 +10,11 @@ import CoreData
 
 extension Quote{
     
+    /// is true if the object has unsaved changes and they are not null.
+    var saveable:Bool{
+        isUpdated && author != nil  && themes != nil
+    }
+    
     var unwrappedQuoteText:String{
         quoteText ?? ""
     }
@@ -49,6 +54,10 @@ extension Quote{
     
     var tagArray:[Tag]{
         return Array(tags as? Set<Tag> ?? [])
+    }
+    
+    var sortedArray:[Tag]{
+        return tagArray.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal}
     }
     
     var themesArray:[Theme]{

@@ -46,6 +46,12 @@ extension Author{
     }
 }
 
+extension Author:Unwrappable{
+    var unwrappedPrincipal: String {
+        unwrappedName
+    }
+}
+
 //TODO: Move to framework
 extension String{
     

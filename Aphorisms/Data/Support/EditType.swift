@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// enum to define the mofify view action style
 enum EditType{
     case new, edit
     

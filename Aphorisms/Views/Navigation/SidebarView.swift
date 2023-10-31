@@ -85,11 +85,11 @@ struct SidebarView: View {
 }
 
 
-struct SidebarView_Previews: PreviewProvider {
-    static var previews: some View {
-        NavigationStack{
-            SidebarView(currentSelection: .constant(.AllQuotes))
-        }
-        .environment(\.managedObjectContext, previewContext)
-    }
+#Preview {
+    
+    let moc = PersistenceController.preview.container.viewContext
+    return NavigationStack{
+                SidebarView(currentSelection: .constant(.AllQuotes))
+            }
+            .environment(\.managedObjectContext, moc)
 }

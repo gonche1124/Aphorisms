@@ -6,13 +6,43 @@
 //
 
 import SwiftUI
+import CoreData
+
+//TODO: size that fits on vertical/compact layout get a maximum of x ros and then get scroll view
+
+//horizontal view show horizontal scroll view
+// Add Prefix when displaying of hashtag
 
 struct TagBox: View {
+    
+    
+    @ObservedObject var quote:Quote
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        if !quote.tagArray.isEmpty {
+            GroupBox(content: {
+                HStack{
+                    ForEach(quote.sortedArray){ tag in
+                        Text("\(tag.unwrappedName)")
+                            .padding(.horizontal)
+                            .background(Capsule().fill(.blue))
+                    }
+                    Spacer()
+                }
+            }, label: {
+                Text("Total Tags: \(quote.tagArray.count)")
+                    .foregroundStyle(Color.secondary)
+            })
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }
 
 #Preview {
-    TagBox()
+    let quote = PersistenceController.previewQuotes[3]
+    return VStack{
+                TagBox(quote: quote)
+                    .padding()
+            }
+            .frame(width: 250, height: 300)
 }

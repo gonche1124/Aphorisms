@@ -30,12 +30,6 @@ struct AddToolBarButton: View {
 struct AddToolBarButton_Previews: PreviewProvider {
     static var previews: some View {
         AddToolBarButton()
-            .previewOn(.Mac)
-        
-        AddToolBarButton()
-            .previewOn(.iPhone)
-        
-        AddToolBarButton()
-            .previewOn(.tv)
+    
     }
 }

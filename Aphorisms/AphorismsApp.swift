@@ -20,6 +20,7 @@ struct AphorismsApp: App {
                     loadDemoQuotes()
                 }
         }
+        
        
         #if os(macOS)
         Settings{

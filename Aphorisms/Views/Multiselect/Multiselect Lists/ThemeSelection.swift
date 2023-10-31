@@ -10,112 +10,35 @@ import CoreData
 
 struct ThemeSelection: View {
     
-    /// All possible values for a Thewme
-    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
-    private var themes:FetchedResults<Theme>
-    
-    
     /// Binds from the parent view
     @Binding var selectedItems:Set<Theme>
     
-    /// Binding for search field.
-    @State private var searchText:String = ""
-    @State private var config = SelectionListConfig()
-    
-    var body: some View {
-        QuakesView(predicate: config.predicate, selectedIems: $selectedItems)
-            .searchable(text: $config.searchText, placement: .sidebar, prompt: "search theme")
-//            List{
-//                HStack{
-//                    VStack(alignment: .leading){
-//                        Text("Themes \(themes.count)")
-//                        Text("\(selectedItems.count) selected")
-//                            .font(.subheadline)
-//                    }
-//                    Spacer()
-//                    Button(action: {}, label: {Label.addNew})
-//                        .buttonStyle(.borderless)
-//                }
-//             
-//             
-//                ForEach(themes, id:\.self){ topic in
-//                    testView(selectedItems: $selectedItems, topic: topic, onToggle: {
-//                       
-//                        if selectedItems.contains(topic) {
-//                            selectedItems.remove(topic)
-//                        }else{
-//                            selectedItems.insert(topic)
-//                        }
-//                        // Delay of 7.5 seconds
-//                        // after search is cancelled, the correct results are shown
-//                       //searchText = ""
-//                    })
-//                }
-//            }
-            //.listStyle(.sidebar)
-            //.searchable(text: $config.searchText, placement: .sidebar, prompt: "search theme")
-//            .onChange(of: searchText){
-//                updatePredicate()
-//            }
-            .navigationTitle("Select Themess")
-            
-       // }
-    }
-    
-    /// Returns tru or false depending if the theme is in the selectino set
-    func isInSelection(_ topic:Theme)->Bool{
-        return selectedItems.contains(topic)
-    }
-    
-    /// Toggles the membership of the selected item
-    func toggleMembership(_ topic:Theme){
-        selectedItems.contains(topic) ? selectedItems.remove(topic) : selectedItems.remove(topic)
-    }
-    
-    /// Updates the fetch request based on the text in the seatch field
-    func updatePredicate(){
-        themes.nsPredicate = searchText.isEmpty ? nil : NSPredicate(format: "name BEGINSWITH[cd] %@", searchText)
-        print("predicate: \(themes.nsPredicate?.description)")
-    }
-}
-
-// testing
-struct SelectionListConfig{
-    var searchText = "" {
-        didSet {
-            predicate = searchText.isEmpty ? nil : NSPredicate(format: "name BEGINSWITH[cd] %@", searchText)
-        }
-    }
-    
-    var predicate:NSPredicate?
-}
-
-struct QuakesView:View {
-    
-    private var fetchRequest:FetchRequest<Theme>
-    private var quakes: FetchedResults<Theme>{
-        fetchRequest.wrappedValue
-    }
-    @Binding var selectedItems:Set<Theme>
-    
-    init(predicate:NSPredicate?, selectedIems:Binding<Set<Theme>>){
-        fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:predicate)
-        self._selectedItems = selectedIems
+    /// config to prevent searchfiel from hiding results
+    @State private var config = SelectionListConfig{
+        NSPredicate(format: "name BEGINSWITH[cd] %@", $0)
     }
     
     var body: some View {
-        List(quakes){ quake in
-            SelectionRow(quake.unwrappedName, state: selectedItems.contains(quake)) {
-                if selectedItems.contains(quake) {
-                    selectedItems.remove(quake)
-                }else{
-                    selectedItems.insert(quake)
-                }
+
+        SelectableList(config.predicate, selection: $selectedItems) {
+            HStack{
+                Text("\(selectedItems.count) themes selected")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.secondary)
+                Spacer()
+                Button(action: {
+                    print("to implement")
+                }, label: {
+                    Label.addNew
+                })
             }
+            .padding(.horizontal)
         }
+        .listStyle(.sidebar)
+        .searchable(text: $config.searchText, placement: .sidebar, prompt: "search theme")
+        .navigationTitle("Select Themess")
     }
 }
-
 
 
 #Preview {
@@ -123,32 +46,5 @@ struct QuakesView:View {
         ThemeSelection(selectedItems: .constant(Set()))
             .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
     }
-        
-   
-   
 }
 
-//EXAMPLE
-//struct ContentView: View {
-//    @FetchRequest(sortDescriptors: [SortDescriptor(\Quake.time, order: .reverse)])
-//    private var quakes: FetchedResults<Quake>
-//
-//    @State private var searchText = ""
-//    var query: Binding<String> {
-//        Binding {
-//            searchText
-//        } set: { newValue in
-//            searchText = newValue
-//            quakes.nsPredicate = newValue.isEmpty
-//                           ? nil
-//                           : NSPredicate(format: "place CONTAINS %@", newValue)
-//        }
-//    }
-//
-//    var body: some View {
-//        List(quakes) { quake in
-//            QuakeRow(quake: quake)
-//        }
-//        .searchable(text: query)
-//    }
-//}

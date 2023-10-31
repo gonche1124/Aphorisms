@@ -46,24 +46,22 @@ struct EnterQuoteViewStruct: View {
                 }
                 
                 //Theme
-                Section(content: {
-                    AdvancedPicker(selectionSet: $quote.topics, posibilitiesList: themes.map{$0.themeStruct}, labelTitle: "Themes", prompt: "select one or more themes")
-                }, footer: {
-                    Text(quote.topics.map{$0.name}.formatted(.listWrapped(3)))
-                        .font(Font.footnote)
-                        .foregroundColor(.secondary)
-                })
-                
-             
+//                Section(content: {
+//                    AdvancedPicker(selectionSet: $quote.topics, posibilitiesList: themes.map{$0.themeStruct}, labelTitle: "Themes", prompt: "select one or more themes")
+//                }, footer: {
+//                    Text(quote.topics.map{$0.name}.formatted(.listWrapped(3)))
+//                        .font(Font.footnote)
+//                        .foregroundColor(.secondary)
+//                })
                 
                 //tags
-                Section(content: {
-                    AdvancedPicker(selectionSet:$quote.tags, posibilitiesList:tags.map{$0.tagStruct}, labelTitle: "Tags", prompt:"select one or more tags")
-                }, footer: {
-                    Text(quote.tags.map{$0.name}.formatted(.listWrapped(3)))
-                        .font(Font.footnote)
-                        .foregroundColor(.secondary)
-                })
+//                Section(content: {
+//                    AdvancedPicker(selectionSet:$quote.tags, posibilitiesList:tags.map{$0.tagStruct}, labelTitle: "Tags", prompt:"select one or more tags")
+//                }, footer: {
+//                    Text(quote.tags.map{$0.name}.formatted(.listWrapped(3)))
+//                        .font(Font.footnote)
+//                        .foregroundColor(.secondary)
+//                })
                 
             }
             .padding(.horizontal)
@@ -150,16 +148,16 @@ extension EnterQuoteViewStruct {
 
 
 //MARK: - Preview
-struct SingleQuoteView_Previews: PreviewProvider {
-    
-    static var previews: some View {
-        
-            EnterQuoteViewStruct()
-                .frame(width:300)
-                .previewOn(.Mac)
-            
-            EnterQuoteViewStruct()
-                .previewOn(.iPhone)
-            
-    }
-}
+//struct SingleQuoteView_Previews: PreviewProvider {
+//    
+//    static var previews: some View {
+//        
+//            EnterQuoteViewStruct()
+//                .frame(width:300)
+//                .previewOn(.Mac)
+//            
+//            EnterQuoteViewStruct()
+//                .previewOn(.iPhone)
+//            
+//    }
+//}

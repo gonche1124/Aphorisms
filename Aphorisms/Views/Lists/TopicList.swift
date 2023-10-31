@@ -78,12 +78,15 @@ struct TopicList: View {
 
 
 //MARK: - Preview
-struct TopicList_Previews: PreviewProvider {
-    static var previews: some View {
-        NavigationStack{
-            TopicList()
-        }
-        .environment(\.managedObjectContext, previewContext)
-        
+#Preview {
+    
+    let moc = PersistenceController.preview.container.viewContext
+    
+    return NavigationStack{
+        TopicList()
+            .environment(\.managedObjectContext, moc)
     }
+    
 }
+
+

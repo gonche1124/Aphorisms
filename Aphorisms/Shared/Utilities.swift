@@ -14,45 +14,45 @@ import CoreData
 //MARK: Preview helper for different devices
 
 //TODO: MOVE TO Framework
-enum BasePreviewType:String, CaseIterable{
-    case iPhone, iPadMini, Mac, iPadAir, tv, watch
-    
-    var device:PreviewDevice{
-         
-        switch self {
-        case .iPhone:
-            return PreviewDevice(rawValue:"iPhone 14")
-        case .iPadMini:
-            return PreviewDevice(rawValue:"iPad mini (6th generation)")
-        case .iPadAir:
-            return PreviewDevice(rawValue:"iPad Air (5th generation)")
-        case .Mac:
-             return PreviewDevice(rawValue:"Mac")
-        case .tv:
-            return PreviewDevice(rawValue:"Apple TV 4K (3rd generation)")
-        case .watch:
-            return PreviewDevice(rawValue:"Apple Watch Series 8 (41mm)")
-        }
-    }
-    
-    var title:String{
-        self.rawValue
-    }
-    
-    var base:[BasePreviewType]{
-        return [.Mac, .iPhone, .iPadMini]
-    }
-}
-
-extension View{
-
-    func previewOn(_ previewType:BasePreviewType) -> some View{
-        self
-            .previewDevice(previewType.device)
-            .previewDisplayName(previewType.title)
-    }
-    
-}
+//enum BasePreviewType:String, CaseIterable{
+//    case iPhone, iPadMini, Mac, iPadAir, tv, watch
+//    
+//    var device:PreviewDevice{
+//         
+//        switch self {
+//        case .iPhone:
+//            return PreviewDevice(rawValue:"iPhone 14")
+//        case .iPadMini:
+//            return PreviewDevice(rawValue:"iPad mini (6th generation)")
+//        case .iPadAir:
+//            return PreviewDevice(rawValue:"iPad Air (5th generation)")
+//        case .Mac:
+//             return PreviewDevice(rawValue:"Mac")
+//        case .tv:
+//            return PreviewDevice(rawValue:"Apple TV 4K (3rd generation)")
+//        case .watch:
+//            return PreviewDevice(rawValue:"Apple Watch Series 8 (41mm)")
+//        }
+//    }
+//    
+//    var title:String{
+//        self.rawValue
+//    }
+//    
+//    var base:[BasePreviewType]{
+//        return [.Mac, .iPhone, .iPadMini]
+//    }
+//}
+//
+//extension View{
+//
+//    func previewOn(_ previewType:BasePreviewType) -> some View{
+//        self
+//            .previewDevice(previewType.device)
+//            .previewDisplayName(previewType.title)
+//    }
+//    
+//}
 
 //MARK: - 
 //Extension to convert String class to Identifiable.
@@ -64,9 +64,3 @@ extension String:Identifiable{
     }
 }
 
-//MARK: Preview
-extension PreviewProvider{
-    static var previewContext:NSManagedObjectContext {
-        PersistenceController.preview.container.viewContext
-    }
-}

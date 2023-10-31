@@ -6,13 +6,29 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct QuoteAuthorLabel: View {
+    @ObservedObject var quote:Quote
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Text(quote.unwrappedQuoteText)
+            .font(.title2)
+            .multilineTextAlignment(.center)
+            .italic()
+            .padding(.horizontal)
+        Text(quote.unwrappedAuthorName)
+            .foregroundColor(.secondary)
+            .font(.title3)
+            .frame(maxWidth:.infinity,alignment: Alignment.init(horizontal: .leadingTwoThirds, vertical: .center))
     }
 }
 
 #Preview {
-    QuoteAuthorLabel()
+    let quote = PersistenceController.previewQuotes[2]
+    return 
+        VStack {
+            QuoteAuthorLabel(quote: quote)
+        }
+        .padding()
 }

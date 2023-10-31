@@ -25,11 +25,9 @@ struct QuoteView: View {
         VStack(spacing:10){
             topView
             Spacer()
-            quoteText
-            authorNameView
+            QuoteAuthorLabel(quote: quote)
             Spacer()
-            
-            tagBox
+            TagBox(quote: quote)
         }
         .padding()
         .toolbar{
@@ -48,10 +46,7 @@ struct QuoteView: View {
         .sheet(isPresented: $isEditing){
             //EnterQuoteViewStruct(.update(quote))
             //TODO: add # for macOS specific
-            NavigationStack{
-                ModifyQuote(quote: quote)
-            }
-            
+            ModifyQuote(quote: quote)
         }
     }
     
@@ -61,45 +56,11 @@ struct QuoteView: View {
             Image(systemName: (quote.favorite ? "heart.fill" : "heart"))
                 .imageScale(.large)
             Spacer()
-            Text(quote.themesArray.map{$0.unwrappedName}.formatted(.listWrapped()))
+            Text(quote.themesArray.map{$0.unwrappedName}.formatted(.listWrapped2(3)))
                 .textCase(.uppercase)
                 .bold()
                 .foregroundColor(.accentColor)
         }
-    }
-    
-    /// View of the  Quote
-    var quoteText: some View{
-        Text(quote.unwrappedQuoteText)
-            .font(.title2)
-            .multilineTextAlignment(.center)
-            .italic()
-            .padding(.horizontal)
-    }
-    
-    /// View of the author name.
-    var authorNameView: some View {
-        Text(quote.unwrappedAuthorName)
-            .foregroundColor(.secondary)
-            .font(.title3)
-            .frame(maxWidth:.infinity,alignment: Alignment.init(horizontal: .leadingTwoThirds, vertical: .center))
-    }
-    
-    /// Tag Box
-    var tagBox: some View{
-        GroupBox(content: {
-            HStack{
-                ForEach(quote.tagArray){ tag in
-                    Text("\(tag.unwrappedName)")
-                        .padding(.horizontal)
-                        .background(Capsule().fill(.blue))
-                }
-                Spacer()
-            }
-        }, label: {
-            Text("Total Tags: \(quote.tagArray.count)")
-        })
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -130,43 +91,15 @@ extension QuoteView{
 }
 
 
-
-//TODO: move to Framework
-private struct SecondThirdAlignment: AlignmentID {
-    static func defaultValue(in context: ViewDimensions) -> CGFloat {
-        (context.height / 3)*2
-    }
-}
-
-private struct LeadingTwoThirdsAlignment:AlignmentID{
-    static func defaultValue(in context: ViewDimensions) -> CGFloat {
-        (context.width / 3) * 2
-    }
-}
-
-extension HorizontalAlignment{
-    static let leadingTwoThirds = HorizontalAlignment(LeadingTwoThirdsAlignment.self)
-}
-
-extension VerticalAlignment {
-    static let secondThird = VerticalAlignment(SecondThirdAlignment.self)
-}
-
-
-
-
 //MARK: - Preview
-struct QuoteView_Previews: PreviewProvider {
+#Preview {
     
-    static var previews: some View {
-        let sampleQuote = Quote(fromStruct: QuoteStruct(quoteText: "Sample quote",
-                                                        author: AuthorStruct(name: "John Doe"),
-                                                        topics: [ThemeStruct(name: "love")],
-                                                        tags: []),
-                                in: previewContext)
-        
-        return QuoteView(quote: sampleQuote)
-                .frame(maxWidth:450)
-                .environment(\.managedObjectContext, previewContext)
-    }
+    let quote = PersistenceController.previewQuotes[6]
+    let moc = PersistenceController.preview.container.viewContext
+    
+    return QuoteView(quote: quote)
+            .frame(maxWidth:450)
+            .environment(\.managedObjectContext, moc)
 }
+
+

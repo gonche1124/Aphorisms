@@ -66,14 +66,12 @@ struct SplitView: View {
 
 
 // MARK: - Preview
-struct SplitView_Previews: PreviewProvider {
-    static var previews: some View {
-     
-        SplitView(selection: .AllQuotes)
-            .environment(\.managedObjectContext, previewContext)
-      
-       
-    }
+#Preview {
+    
+    let moc = PersistenceController.preview.container.viewContext
+    return
+            SplitView(selection: .AllQuotes)
+                .environment(\.managedObjectContext, moc)
 }
 
 
