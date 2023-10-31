@@ -23,6 +23,8 @@ struct SettingsContainer: View {
                             SettingsAbout()
                         case .utilities:
                             SettingsUtilities()
+                        case .rules:
+                            SettingsRules()
                         }
                     }
                     #if os(macOS)

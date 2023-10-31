@@ -11,6 +11,7 @@ enum AppSettingsType:String{
     case home
     case appeareance
     case utilities
+    case rules
 }
 
 extension AppSettingsType{
@@ -22,6 +23,8 @@ extension AppSettingsType{
             return "Settings_appeareance"
         case .utilities:
             return "Settings_utilities"
+        case .rules:
+            return "settings_rules"
         }
     }
 }

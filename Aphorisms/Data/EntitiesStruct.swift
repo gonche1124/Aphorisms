@@ -49,6 +49,28 @@ extension QuoteStruct: Decodable{
     }
 }
 
+//struct test {
+//    var name:String
+//    var favorite:Bool = false
+//    var author:AuthorStruct
+//    var topics:[ThemeStruct]
+//    var tags:[TagStruct]
+//}
+//
+//extension test: Codable{}
+
+extension QuoteStruct:Encodable{
+    
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(author, forKey: .author)
+        try container.encode(topics, forKey: .topic)
+        try container.encode(tags, forKey: .tags)
+        try container.encode(quoteText, forKey: .quoteText)
+        //try container.encode(favorite, forKey: CodingKeys(rawValue: "favorite").)
+    }
+}
+
 extension QuoteStruct:Identifiable{
     var id:Self{
         return self

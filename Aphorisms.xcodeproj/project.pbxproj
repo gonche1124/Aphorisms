@@ -47,6 +47,7 @@
 		8AC93A642AEB4E02007DE87F /* ThemePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A632AEB4E02007DE87F /* ThemePicker.swift */; };
 		8AC93A672AEC8FEE007DE87F /* ModifyQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A662AEC8FEE007DE87F /* ModifyQuote.swift */; };
 		8AC93A6A2AECBBFF007DE87F /* LabelStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A692AECBBFF007DE87F /* LabelStyles.swift */; };
+		8AD1D18E2AF1BC6F00A7A28C /* SettingsRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D18D2AF1BC6F00A7A28C /* SettingsRules.swift */; };
 		8AD8C51F2AEEDFEE003F7804 /* MultiselectConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C51E2AEEDFEE003F7804 /* MultiselectConfig.swift */; };
 		8AD8C5222AEEE81F003F7804 /* SelectableList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C5212AEEE81F003F7804 /* SelectableList.swift */; };
 		8AD8C5242AEF3B0B003F7804 /* AuthorSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C5232AEF3B0A003F7804 /* AuthorSelection.swift */; };
@@ -104,6 +105,7 @@
 		8AC93A632AEB4E02007DE87F /* ThemePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemePicker.swift; sourceTree = "<group>"; };
 		8AC93A662AEC8FEE007DE87F /* ModifyQuote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifyQuote.swift; sourceTree = "<group>"; };
 		8AC93A692AECBBFF007DE87F /* LabelStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelStyles.swift; sourceTree = "<group>"; };
+		8AD1D18D2AF1BC6F00A7A28C /* SettingsRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsRules.swift; sourceTree = "<group>"; };
 		8AD8C51E2AEEDFEE003F7804 /* MultiselectConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiselectConfig.swift; sourceTree = "<group>"; };
 		8AD8C5212AEEE81F003F7804 /* SelectableList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectableList.swift; sourceTree = "<group>"; };
 		8AD8C5232AEF3B0A003F7804 /* AuthorSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorSelection.swift; sourceTree = "<group>"; };
@@ -188,6 +190,7 @@
 				8ABE7D4D2AE5EBAC0048F2DD /* SettingsAbout.swift */,
 				8ABE7D4F2AE5EBE20048F2DD /* SettingsAppearance.swift */,
 				8ABE7D512AE5EE850048F2DD /* SettingsUtilities.swift */,
+				8AD1D18D2AF1BC6F00A7A28C /* SettingsRules.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -509,6 +512,7 @@
 				8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */,
 				8ABE7D5E2AE8967B0048F2DD /* SelectionRow.swift in Sources */,
 				8AD8C5322AF06ACD003F7804 /* ListWrapper.swift in Sources */,
+				8AD1D18E2AF1BC6F00A7A28C /* SettingsRules.swift in Sources */,
 				8ABE7D462AE4B9E10048F2DD /* SettingsSideBar.swift in Sources */,
 				8A5FC98B2A0E12BA006F5E24 /* Persistance.swift in Sources */,
 				8A48B48A29DE992900EF949F /* AuthorList.swift in Sources */,
@@ -720,7 +724,7 @@
 				8A48B47F29DE845900EF949F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 		8A48B48029DE845900EF949F /* Build configuration list for PBXNativeTarget "Aphorisms" */ = {
 			isa = XCConfigurationList;
@@ -729,7 +733,7 @@
 				8A48B48229DE845900EF949F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 

@@ -172,6 +172,31 @@ struct Importer{
         
     }
     
+    //MARK: - Export
+    func exportAllQuotes()->Data?{
+        let bgContext = PersistenceController.shared.container.newBackgroundContext()
+        let frqAll = Quote.fetchRequest()
+        do{
+            let allQuotes = try bgContext.fetch(frqAll)
+            print("fetched \(allQuotes.count) quotes")
+            var structsQuotes = allQuotes.map{$0.quoteStruct}
+            structsQuotes = structsQuotes.sorted{$0.authorName > $1.authorName}
+            print("converted \(structsQuotes.count) quotes")
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = .prettyPrinted
+            do {
+                let quoteData = try encoder.encode(structsQuotes)
+                print("encoded data")
+                return quoteData
+            }catch{
+                print("Cant encode")
+            }
+        }catch{
+            print("Error fetching objects")
+        } 
+        return nil
+    }
+    
 //    init(context:NSManagedObjectContext) {
 //        let model = context.persistentStoreCoordinator?.managedObjectModel
 //        let firstEntity = model?.entities.first
