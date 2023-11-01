@@ -46,7 +46,7 @@ struct Importer{
     
     
     /// Gets the list of duplicate entities and returns the keypath passed as parameter.
-    func duplicateEntities<T>(for: T.Type, keypath:KeyPath<T, String>, context:NSManagedObjectContext)->[String] where T:NSManagedObject {
+    func duplicates<T>(for: T.Type, keypath:KeyPath<T, String>, context:NSManagedObjectContext)->[String] where T:NSManagedObject {
         //Check that the entity name is not empty
         guard let entityName = T.entity().name else {
             return []
@@ -78,14 +78,13 @@ struct Importer{
         duplicateAuthors.removeFirst()
         
         duplicateAuthors.forEach { author in
-            guard let quotes = author.quotes else { return }
-            for case let quote as Quote in quotes{
-                quote.author = winner
-                //context.delete(author)
+            guard let elements = author.quotes else { return }
+            guard let quotes = elements as? Set<Quote> else {return}
+            for item in quotes {
+                item.author = winner
             }
             context.delete(author)
         }
-        
     }
     
     
@@ -102,15 +101,13 @@ struct Importer{
         let winner = duplicateThemes.first!
         duplicateThemes.removeFirst()
         duplicateThemes.forEach { topic in
-            guard let quotes = topic.quotes else { return }
-            for case let quote as Quote in quotes{
+            guard let elements = topic.quotes else { return }
+            guard let quotes = elements as? Set<Quote> else {return}
+            for quote in quotes{
                 quote.addToThemes(winner)
-                //quote.theme = winner
-                //context.delete(topic)
             }
             context.delete(topic)
         }
-        
     }
     
     //Merge N Tags
@@ -126,11 +123,10 @@ struct Importer{
         let winner = duplicateTags.first!
         duplicateTags.removeFirst()
         duplicateTags.forEach { tag in
-            guard let quotes = tag.quotes else { return }
-            for case let quote as Quote in quotes{
+            guard let elements = tag.quotes else { return }
+            guard let quotes = elements as? Set<Quote> else {return}
+            for quote in quotes{
                 quote.addToTags(winner)
-                //quote.addToTags(tag) = winner
-                //context.delete(tag)
             }
             context.delete(tag)
         }
@@ -149,7 +145,8 @@ struct Importer{
         //Check that they have the same authors
         let uniqueAuthors = duplicateQuotes.compactMap{$0.author?.nameFuzzy}.uniqued().map{$0}
         guard uniqueAuthors.count == 1 else {
-            print("More than one authors")
+            print("More than one authors for: \(withText)")
+            print("==")
             return
         }
         
@@ -171,6 +168,9 @@ struct Importer{
         
         
     }
+    
+    //MARK: - Rules
+    
     
     //MARK: - Export
     func exportAllQuotes()->Data?{
