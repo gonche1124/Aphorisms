@@ -47,29 +47,35 @@ struct AphorismsApp: App {
         }
         
         //Remove Duplicated Authors, merginig its quotes.
-        let dubAuthorNames :[String] = Importer().duplicateEntities(for: Author.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
+        let dubAuthorNames :[String] = Importer().duplicates(for: Author.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
         dubAuthorNames.forEach{ name in
             Importer().mergeAuthors(withName: name, context: backgroundContext)
         }
         
         //Remove Duplicated Themes, mergining its quotes
-        let dubThemesNames:[String] = Importer().duplicateEntities(for: Theme.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
+        let dubThemesNames:[String] = Importer().duplicates(for: Theme.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
         dubThemesNames.forEach{ name in
             Importer().mergeTheme(withName: name, context: backgroundContext)
         }
         
         //Remove Duplicate Tags, merging its quotes
-        let dubTagNames:[String] = Importer().duplicateEntities(for: Tag.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
+        let dubTagNames:[String] = Importer().duplicates(for: Tag.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
         dubTagNames.forEach{ name in
             Importer().mergeTag(withName: name, context: backgroundContext)
         }
         
         //Remove Duplicated Quotes
-        let dubQuotes:[String] = Importer().duplicateEntities(for: Quote.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
+        let dubQuotes:[String] = Importer().duplicates(for: Quote.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
         dubQuotes.forEach{ quoteText in
            Importer().safeMergeQuotes(withText: quoteText, context: backgroundContext)
         }
         
-        try? backgroundContext.save()
+        do{
+            try backgroundContext.save()
+            print("Saved DEMO")
+        }catch let error as NSError{
+            print("did not save DEMO:\(error), \(error.userInfo)")
+           
+        }
     }
 }

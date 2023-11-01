@@ -84,7 +84,7 @@ struct RelationshipCell:View{
             Text(author.totalQuotes.formatted(.number))
         } label:{
             Text(author.unwrappedName)
-            Text(author.themeList.map{$0.unwrappedName}.formatted(.listWrapped(5)))
+            Text(author.themeList.map{$0.unwrappedName}.formatted(.listWrapped2(5)))
         }
     }
 }

@@ -41,6 +41,9 @@ struct SettingsSideBar: View {
             NavigationLink(value: AppSettingsType.utilities){
                 Label(AppSettingsType.utilities.localizedString, systemImage: "list.and.film")
             }
+            NavigationLink(value: AppSettingsType.rules){
+                Label(AppSettingsType.rules.localizedString, systemImage: "list.and.film")
+            }
         }
         .navigationTitle("SettingsSideBar")
 //#if !os(macOS)

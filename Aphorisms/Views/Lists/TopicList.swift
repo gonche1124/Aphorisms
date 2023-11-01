@@ -28,7 +28,7 @@ struct TopicList: View {
                         Text(theme.totalQuotes.formatted(.number))
                     } label: {
                         Text(theme.unwrappedName)
-                        Text(theme.authorList.map{$0.unwrappedName}.formatted(.listWrapped(5)))
+                        Text(theme.authorList.map{$0.unwrappedName}.formatted(.listWrapped2(5)))
                     }
                 }.contextMenu{
                     Button(action: {showEditTopic = .update(theme)}, label: {Label.editLabel})

@@ -35,6 +35,10 @@ extension QuoteStruct: Decodable{
         quoteText = try values.decode(String.self, forKey: .quoteText)
         author = try values.decode(AuthorStruct.self, forKey: .author)
         
+        //if it is empty assign "EMPTY"
+        //TODO: REVIEW
+        author.name = author.name.isEmpty ? "empty error" : author.name
+        
         //Check to see if Theme is an array or a single value
         do {
             self.topics = [try values.decode(ThemeStruct.self, forKey: .topic)]

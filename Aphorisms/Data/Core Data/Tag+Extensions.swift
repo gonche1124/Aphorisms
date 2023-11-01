@@ -13,7 +13,10 @@ extension Tag{
     
     ///Non nil name
     var unwrappedName:String{
-        name ?? ""
+        if let name {
+            return "#" + name
+        }
+        return ""
     }
     /// Returns sanitized name.
     var unwrappedFuzzy:String{

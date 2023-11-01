@@ -6,3 +6,14 @@
 //
 
 import Foundation
+import CoreData
+
+struct Rules{
+    
+    let bgMOC = PersistenceController.shared.container.newBackgroundContext()
+    
+    
+    
+    
+    
+}

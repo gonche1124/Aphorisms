@@ -45,7 +45,7 @@ struct PersistenceController {
         
         //let a :[Author] = Importer().duplicateEntities(context: viewContext)
         //TODO: Move to background Task
-        let dubAuthorNames :[String] = Importer().duplicateEntities(for: Author.self, keypath: \.unwrappedName, context: viewContext)
+        let dubAuthorNames :[String] = Importer().duplicates(for: Author.self, keypath: \.unwrappedName, context: viewContext)
         dubAuthorNames.forEach{ name in
             Importer().mergeAuthors(withName: name, context: viewContext)
         }
