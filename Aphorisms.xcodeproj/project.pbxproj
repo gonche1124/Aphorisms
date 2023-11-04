@@ -49,6 +49,7 @@
 		8AC93A6A2AECBBFF007DE87F /* LabelStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A692AECBBFF007DE87F /* LabelStyles.swift */; };
 		8AD1D18E2AF1BC6F00A7A28C /* SettingsRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D18D2AF1BC6F00A7A28C /* SettingsRules.swift */; };
 		8AD1D1912AF237C300A7A28C /* ModelRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D1902AF237C300A7A28C /* ModelRules.swift */; };
+		8AD1D1932AF457F200A7A28C /* Loggers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D1922AF457F200A7A28C /* Loggers.swift */; };
 		8AD8C51F2AEEDFEE003F7804 /* MultiselectConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C51E2AEEDFEE003F7804 /* MultiselectConfig.swift */; };
 		8AD8C5222AEEE81F003F7804 /* SelectableList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C5212AEEE81F003F7804 /* SelectableList.swift */; };
 		8AD8C5242AEF3B0B003F7804 /* AuthorSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C5232AEF3B0A003F7804 /* AuthorSelection.swift */; };
@@ -63,6 +64,7 @@
 		8AD8C5382AF0D5E8003F7804 /* Alignments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C5372AF0D5E8003F7804 /* Alignments.swift */; };
 		8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */; };
 		8AE6171A29E90F6F004FF3BC /* EnterQuoteViewStruct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* EnterQuoteViewStruct.swift */; };
+		8AF94FF42AF4BDA400B8E82A /* QuoteActionToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF32AF4BDA400B8E82A /* QuoteActionToolbar.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -108,6 +110,7 @@
 		8AC93A692AECBBFF007DE87F /* LabelStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelStyles.swift; sourceTree = "<group>"; };
 		8AD1D18D2AF1BC6F00A7A28C /* SettingsRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsRules.swift; sourceTree = "<group>"; };
 		8AD1D1902AF237C300A7A28C /* ModelRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelRules.swift; sourceTree = "<group>"; };
+		8AD1D1922AF457F200A7A28C /* Loggers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Loggers.swift; sourceTree = "<group>"; };
 		8AD8C51E2AEEDFEE003F7804 /* MultiselectConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiselectConfig.swift; sourceTree = "<group>"; };
 		8AD8C5212AEEE81F003F7804 /* SelectableList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectableList.swift; sourceTree = "<group>"; };
 		8AD8C5232AEF3B0A003F7804 /* AuthorSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorSelection.swift; sourceTree = "<group>"; };
@@ -122,6 +125,7 @@
 		8AD8C5372AF0D5E8003F7804 /* Alignments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alignments.swift; sourceTree = "<group>"; };
 		8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarLabel.swift; sourceTree = "<group>"; };
 		8AE6171929E90F6F004FF3BC /* EnterQuoteViewStruct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterQuoteViewStruct.swift; sourceTree = "<group>"; };
+		8AF94FF32AF4BDA400B8E82A /* QuoteActionToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteActionToolbar.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -263,6 +267,7 @@
 			isa = PBXGroup;
 			children = (
 				8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */,
+				8AF94FF32AF4BDA400B8E82A /* QuoteActionToolbar.swift */,
 			);
 			path = Toolbar;
 			sourceTree = "<group>";
@@ -395,6 +400,7 @@
 			children = (
 				8AAC4F2E29FDFC82000D172A /* Utilities.swift */,
 				8AD8C5312AF06ACD003F7804 /* ListWrapper.swift */,
+				8AD1D1922AF457F200A7A28C /* Loggers.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -493,6 +499,7 @@
 				8A9254272A0742C9006B2BE2 /* QuoteView.swift in Sources */,
 				8AD8C52C2AEF9176003F7804 /* TextModifiers.swift in Sources */,
 				8ABEA47E2A184FB200DEEBB4 /* Tag+Extensions.swift in Sources */,
+				8AF94FF42AF4BDA400B8E82A /* QuoteActionToolbar.swift in Sources */,
 				8ABEA47C2A184F6900DEEBB4 /* Theme+Extensions.swift in Sources */,
 				8AD8C5262AEF4EFC003F7804 /* AuthorPicker.swift in Sources */,
 				8A5FC9692A0E03FB006F5E24 /* Model.xcdatamodeld in Sources */,
@@ -523,6 +530,7 @@
 				8AD1D1912AF237C300A7A28C /* ModelRules.swift in Sources */,
 				8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */,
 				8ABE7D5E2AE8967B0048F2DD /* SelectionRow.swift in Sources */,
+				8AD1D1932AF457F200A7A28C /* Loggers.swift in Sources */,
 				8AD8C5322AF06ACD003F7804 /* ListWrapper.swift in Sources */,
 				8AD1D18E2AF1BC6F00A7A28C /* SettingsRules.swift in Sources */,
 				8ABE7D462AE4B9E10048F2DD /* SettingsSideBar.swift in Sources */,
@@ -654,6 +662,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Aphorisms/Aphorisms.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Aphorisms/Preview Content\"";

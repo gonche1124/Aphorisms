@@ -8,6 +8,27 @@
 import SwiftUI
 import CoreData
 
+//VStack(alignment: .leading){
+//    HStack{
+//        Image(systemName: NavItem.AllQuotes.image)
+//            .resizable()
+//            .scaledToFit()
+//            .bold()
+//            .frame(width: 20, height: 20)
+//            .padding(7)
+//            .background(.red, in: Circle())
+//        Spacer()
+//        Text("\(34)")
+//            .fontWeight(.heavy)
+//            .font(.system(size: 24))
+//            
+//    }
+//    Text(NavItem.AllQuotes.title)
+//        .bold()
+//}
+//.padding()
+//.background(Color.teal, in: RoundedRectangle(cornerRadius: 8))
+
 
 struct SidebarView: View {
     
@@ -70,11 +91,11 @@ struct SidebarView: View {
                 #endif
             }
             
-            ToolbarItem(placement: .primaryAction){
-                Button(action: addNewTag, label: { Label.newTag })
-            }
+//            ToolbarItem(placement: .primaryAction){
+//                Button(action: addNewTag, label: { Label.newTag })
+//            }
         }
-        .editTagItemSheet(present:$showTagView)
+        //.editTagItemSheet(present:$showTagView)
         
     }
     
@@ -90,6 +111,7 @@ struct SidebarView: View {
     let moc = PersistenceController.preview.container.viewContext
     return NavigationStack{
                 SidebarView(currentSelection: .constant(.AllQuotes))
+            .listStyle(.sidebar)
             }
             .environment(\.managedObjectContext, moc)
 }

@@ -30,6 +30,7 @@ struct TagSelection: View {
                 }, label: {
                     Label.addNew
                 })
+                .buttonStyle(BorderlessButtonStyle())
             }
             .padding(.horizontal)
         }

@@ -25,7 +25,8 @@ struct TagBox: View {
                     ForEach(quote.sortedArray){ tag in
                         Text("\(tag.unwrappedName)")
                             .padding(.horizontal)
-                            .background(Capsule().fill(.blue))
+                            .background(Color.secondary, in: .capsule)
+                            //.background(Capsule().fill(.blue))
                     }
                     Spacer()
                 }
@@ -39,10 +40,10 @@ struct TagBox: View {
 }
 
 #Preview {
-    let quote = PersistenceController.previewQuotes[3]
+    let quote = PersistenceController.previewQuotes[4]
     return VStack{
                 TagBox(quote: quote)
                     .padding()
             }
-            .frame(width: 250, height: 300)
+            .frame(width: 350, height: 300)
 }

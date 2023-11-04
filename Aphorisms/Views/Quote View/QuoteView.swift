@@ -31,17 +31,12 @@ struct QuoteView: View {
         }
         .padding()
         .toolbar{
-            Menu(content: {
-                Button(action: {isEditing.toggle()}, label: {Label.editLabel})
-                Button(action: toggleFavorite, label: {
-                    quote.favorite ? Label.unloveLabel : Label.loveLabel
-                })
-                Button(action:shareQuote, label: {Label.shareLabel})
-                Divider()
-                Button(role: .destructive, action: deleteCurrentQuote, label: { Label.deleteLabel})
-                
-            }, label: {Label.moreActions})
+            QuoteActionToolbar(editing: { isEditing.toggle() },
+                               favorite:  toggleFavorite ,
+                               sharing: URL(string: quote.quoteStruct.quoteText)!,
+                               deleting: deleteCurrentQuote)
         }
+        
         .confirmDeleteAction(isPresenting: $confirmDeletion, data: $deleteQuote, onDismiss: { dismiss() })
         .sheet(isPresented: $isEditing){
             //EnterQuoteViewStruct(.update(quote))
@@ -85,6 +80,10 @@ extension QuoteView{
     
     func shareQuote(){
         // TODO:Implement
+        let linkSample = URL(string:"test share")!
+        ShareLink(item: linkSample){
+            Text("sssdhfds")
+        }
         print("\(#file):\(#line) : \(#function))")
     }
     

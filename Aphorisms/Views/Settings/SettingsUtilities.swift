@@ -6,10 +6,14 @@
 //
 
 import SwiftUI
+import OSLog
 
 struct SettingsUtilities: View {
     
     @State private var isExporting:Bool = false
+    
+    @State var filename = "Filename"
+    @State var showFileChooser = false
     
     var body: some View {
         VStack{
@@ -26,6 +30,44 @@ struct SettingsUtilities: View {
                 
                 Button("Import 1000"){
                     importQuotes1000()
+                }
+                
+                Button("Import custom"){
+                    showFileChooser.toggle()
+                }
+                .fileImporter(isPresented: $showFileChooser, allowedContentTypes: [.json]) { result in
+                    //import gfile
+                    
+                    // no file
+                    guard let selectedFile: URL = try? result.get() else {
+                        return
+                    }
+                        
+                    print("selected file path is: \(selectedFile.relativePath)")
+                    let io = Importer()
+                    let bgMOC = PersistenceController.shared.container.newBackgroundContext()
+                    
+                        Task{
+                            if selectedFile.startAccessingSecurityScopedResource() {
+                                
+                                defer { selectedFile.stopAccessingSecurityScopedResource() }
+                                do{
+                                    let quoteArray = try await io.decodeRemoteQuotes(selectedFile)
+                                    selectedFile.stopAccessingSecurityScopedResource()
+                                    for quote in quoteArray{
+                                        _ = Quote(fromStruct: quote, in:bgMOC)
+                                    }
+                                    //TODO:
+                                    //Add merge authors
+                                    try bgMOC.save()
+                                }catch{
+                                    print("error:\(error.localizedDescription)")
+                                }
+                                
+                            }else {
+                                Logger.importLogger.debug("No Acces to file: \(selectedFile.relativePath)")
+                            }
+                        }
                 }
             }
             Spacer()
@@ -63,10 +105,6 @@ struct SettingsUtilities: View {
         print("Total:\(Azquotes1000.count)")
         for quote in Azquotes1000{
             let newQ = Quote(fromStruct: quote, in: bgMOC)
-            if newQ.author == nil {
-                print("\(newQ.author)==\(newQ.quoteText)")//todo: convert to logger
-                let a = 1
-            }
         }
         
         //Load quotes from WSQuotes100
@@ -109,6 +147,7 @@ struct SettingsUtilities: View {
         }
         do{
             try bgMOC.save()
+            print("Saved 1K")
         }catch let error as NSError{
             print("did not save:\(error), \(error.userInfo)")
             print("????")

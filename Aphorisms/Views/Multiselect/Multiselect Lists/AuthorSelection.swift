@@ -41,6 +41,7 @@ struct AuthorSelection: View {
                 }, label: {
                     Label.addNew
                 })
+                .buttonStyle(BorderlessButtonStyle())
             }
             .padding(.horizontal)
         }

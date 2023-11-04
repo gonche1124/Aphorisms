@@ -13,30 +13,15 @@ struct SplitView: View {
     
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
     
-    @State private var showingPopover = false
-    @State private var showingNewTag = false
-    @State private var tagName:String = ""
+    //@State private var showingPopover = false
+  
     
     var body: some View {
         
         NavigationSplitView(columnVisibility: $columnVisibility){
             SidebarView(currentSelection: $selection)
-//                #if os(iOS)
-//                    .toolbar{
-//                        ToolbarItem{ fullMenu }
-//                    }
-//                #endif
-                
         } detail: {
             StackView(selectedSideItem: $selection)
-//            #if os(iOS)
-//                .toolbar{
-//                    ToolbarItem(placement: .navigationBarTrailing){
-//                        newQuoteButton
-//                    }
-//                }
-//            #endif
-                
         }
         .onChange(of: columnVisibility){ new in
             print(new)
@@ -44,24 +29,11 @@ struct SplitView: View {
         .onChange(of: selection){ new in
             print(selection)
         }
-//        .toolbar{
-//            ToolbarItem{ fullMenu }
+//        .sheet(isPresented: $showingPopover){
+//                EnterQuoteViewStruct()
 //        }
-        .sheet(isPresented: $showingPopover){
-            
-                EnterQuoteViewStruct()
-            
-//                #if os(macOS)
-//                .padding()
-//                .frame(width:300)
-//                #endif
-        }
     }
-    
-    //MARK: - Functions
-    func saveTag(){
-        print("To implement  SaveTag")
-    }
+
 }
 
 

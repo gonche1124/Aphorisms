@@ -19,7 +19,7 @@ struct ModifyQuote: View {
     
     @ObservedObject var quote:Quote
     
-    let viewType:EditType = .edit
+    var viewType:EditType = .edit
     
     var body: some View {
         NavigationStack{
@@ -32,26 +32,19 @@ struct ModifyQuote: View {
                 }
                 
                 //Author
-                Section{
-                    AuthorPicker(quote: quote)
-                }
+                Section{ AuthorPicker(quote: quote) }
                 
                 //Theme
-                Section(content: {
-                    ThemePicker(quote: quote)
-                }, footer: {
+                Section(content: { ThemePicker(quote: quote)}, footer: {
                     Text(themesFooter)
                         .selectionSubtitle()
                 })
                 
                 //Tags
-                Section(content: {
-                    TagPicker(quote: quote)
-                }, footer: {
+                Section(content: { TagPicker(quote: quote)}, footer: {
                     Text(tagsFooter)
                         .selectionSubtitle()
                 })
-
             }
             .padding()
             .frame(width:400, height:300)
@@ -59,8 +52,9 @@ struct ModifyQuote: View {
             .toolbar{
                 ToolbarItem(placement: .primaryAction){
                     Button(viewType.buttonTitle){
-                        
+                        print("save")
                     }
+                    .disabled(!quote.saveable)
                 }
                 ToolbarItem(placement: .cancellationAction){
                     //Button(action: {presentationMode.wrappedValue.dismiss()}, label: {Button.})
@@ -108,6 +102,13 @@ struct ModifyQuote: View {
         }catch{
             print("Could not save the changes")
         }
+    }
+}
+
+extension ModifyQuote{
+    init(_ quote:Quote, intent: EditType = .edit){
+        self.quote = quote
+        self.viewType = intent
     }
 }
 

@@ -31,6 +31,7 @@ struct ThemeSelection: View {
                 }, label: {
                     Label.addNew
                 })
+                .buttonStyle(BorderlessButtonStyle())
             }
             .padding(.horizontal)
         }

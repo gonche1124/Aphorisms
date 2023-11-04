@@ -10,14 +10,16 @@ import SwiftUI
 struct AddToolBarButton: View {
     
     //Environment(TESTING):
-    //@Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.managedObjectContext) private var viewContext
 
     @State private var showingPopover = false
     
     var body: some View {
         Button(action: { showingPopover.toggle()}){ Label.addQuote}
         .sheet(isPresented: $showingPopover){
-            EnterQuoteViewStruct()
+            let newQuote = Quote(context:viewContext)
+            ModifyQuote(newQuote, intent: .new)
+            //EnterQuoteViewStruct()
                 //.frame(height:900)
         }
     }

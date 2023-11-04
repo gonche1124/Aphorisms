@@ -18,7 +18,7 @@ struct QuoteList: View {
     var quotes:FetchedResults<Quote>
     
     @State private var searchText = ""
-    @State private var showEditQuote : EnterQuoteViewStruct.SingleQuoteViewType? = nil
+    @State private var showEditQuote : Quote? = nil
     @State private var confirmDelete:Bool = false
     @State private var deleteQuote:NSManagedObject? = nil
     
@@ -34,7 +34,7 @@ struct QuoteList: View {
                         .padding(.bottom)
                         .frame(maxWidth: .infinity)
                         .contextMenu{
-                            Button(action: {showEditQuote = .update(item)}, label: {Label.editLabel})
+                            Button(action: {showEditQuote = item}, label: {Label.editLabel})
                             Button(action: {deleteSelectedQuote(quote: item)}, label: {Label.deleteLabel})
                             Button(action: {item.favorite.toggle()}, label: {Label.favoritesLabel})
                         }
@@ -46,7 +46,8 @@ struct QuoteList: View {
         .responsiveNavigationTitle(title, subtitle: subtitleString)
         .confirmDeleteAction(isPresenting: $confirmDelete, data: $deleteQuote)
         .sheet(item: $showEditQuote){ item in
-            EnterQuoteViewStruct(item)
+            ModifyQuote(item)
+            //EnterQuoteViewStruct(item)
         }
         
     

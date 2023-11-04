@@ -6,7 +6,8 @@
 //
 
 import Foundation
-import GoncheLibrary
+//import GoncheLibrary
+import CoreTransferable
 
 //NOTES: Hashable for NavigationLink to work
 //NOTES Identifiable for ForEach to work
@@ -53,15 +54,11 @@ extension QuoteStruct: Decodable{
     }
 }
 
-//struct test {
-//    var name:String
-//    var favorite:Bool = false
-//    var author:AuthorStruct
-//    var topics:[ThemeStruct]
-//    var tags:[TagStruct]
-//}
-//
-//extension test: Codable{}
+extension QuoteStruct:Transferable{
+    static var transferRepresentation: some TransferRepresentation {
+        CodableRepresentation(contentType: .text)
+        }
+}
 
 extension QuoteStruct:Encodable{
     

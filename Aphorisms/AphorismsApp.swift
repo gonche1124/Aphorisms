@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+
+
 @main
 struct AphorismsApp: App {
     
@@ -16,6 +18,8 @@ struct AphorismsApp: App {
         WindowGroup {
             SplitView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                //create crud class to show here confirmation dialogs and errors
+                //class also has importer and exporter
                 .onAppear(){
                     loadDemoQuotes()
                 }
@@ -25,7 +29,6 @@ struct AphorismsApp: App {
         #if os(macOS)
         Settings{
             SettingsContainer()
-                //.frame(width: 450, height: 250)
         }
         #endif
     }
@@ -36,9 +39,11 @@ struct AphorismsApp: App {
         
         //Load dataset from AZQuotes100
         let Azquotes100 = Importer().decodeLocalQuotes("AZQuotes100")
+        print("will ceate core data")
         for quote in Azquotes100{
             _ = Quote(fromStruct: quote, in: backgroundContext)
         }
+        print("Did ceate core data")
         
         //Load quotes from WSQuotes100
         let Wsquotes100 = Importer().decodeLocalQuotes("WSQuotes100")

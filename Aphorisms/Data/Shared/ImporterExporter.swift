@@ -13,7 +13,7 @@ import AppKit
 #else
 import UIKit
 #endif
-
+import OSLog
 
 //TODO: Implement
 
@@ -29,19 +29,37 @@ struct Importer{
         }
         
         //Setups the decoder
+        Logger.importLogger.debug("will decode: \(file)")
         let decoder = JSONDecoder()
         guard let loaded = try? decoder.decode([QuoteStruct].self, from: asset.data) else {
             fatalError("Failed to decode \(file) from bundle.")
         }
-        
-        print("Imported \(file) with \(loaded.count) quotes")
+        Logger.importLogger.debug("did decode: \(file)")
+        Logger.importLogger.debug("Imported \(file) with \(loaded.count) quotes")
         return loaded
     }
     
     /// Loads data from a remote URL
-    func decodeRemoteQuotes(_ file:URL)->[QuoteStruct]{
-        print("TODO: ")
-        return []
+    func decodeRemoteQuotes(_ fileURL:URL) async throws ->[QuoteStruct]{
+        
+        //Setups the decoder
+        Logger.importLogger.debug("will decode: \(fileURL.absoluteString)")
+        
+        //Creates the data session
+        //let (data, response) = try await URLSession.shared.data(from: fileURL)
+        //Logger.importLogger.debug("\(response.description)")
+        
+        let data2 = try Data(contentsOf: fileURL)
+        
+        //Setups the decoder
+        let decoder = JSONDecoder()
+        guard let loaded = try? decoder.decode([QuoteStruct].self, from: data2) else {
+            fatalError("Failed to decode from url: \(fileURL.absoluteString).")
+        }
+        Logger.importLogger.debug("did decode: \(fileURL.absoluteString)")
+        Logger.importLogger.debug("Imported \(fileURL.lastPathComponent) with \(loaded.count) quotes")
+        return loaded
+    
     }
     
     
