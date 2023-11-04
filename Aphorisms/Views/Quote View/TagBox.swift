@@ -15,21 +15,23 @@ import CoreData
 
 struct TagBox: View {
     
-    
     @ObservedObject var quote:Quote
     
     var body: some View {
         if !quote.tagArray.isEmpty {
             GroupBox(content: {
-                HStack{
-                    ForEach(quote.sortedArray){ tag in
-                        Text("\(tag.unwrappedName)")
-                            .padding(.horizontal)
-                            .background(Color.secondary, in: .capsule)
-                            //.background(Capsule().fill(.blue))
+                ScrollView(.horizontal){
+                    HStack{
+                        ForEach(quote.sortedArray){ tag in
+                            Text("\(tag.unwrappedName)")
+                                .foregroundStyle(.white)
+                                .padding(.horizontal)
+                                .background(Color.teal, in: RoundedRectangle(cornerRadius: 4))
+                        }
+                        Spacer()
                     }
-                    Spacer()
                 }
+               
             }, label: {
                 Text("Total Tags: \(quote.tagArray.count)")
                     .foregroundStyle(Color.secondary)

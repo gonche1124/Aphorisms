@@ -13,6 +13,7 @@ struct QuoteView: View {
     //Environment Variables
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) var colorScheme
     
     @ObservedObject var quote:Quote
     @State private var isEditing:Bool = false //present Modal
@@ -30,6 +31,7 @@ struct QuoteView: View {
             TagBox(quote: quote)
         }
         .padding()
+        .background(colorScheme == .dark ? Color.black : Color.white)
         .toolbar{
             QuoteActionToolbar(editing: { isEditing.toggle() },
                                favorite:  toggleFavorite ,
@@ -78,14 +80,14 @@ extension QuoteView{
         dismiss()
     }
     
-    func shareQuote(){
-        // TODO:Implement
-        let linkSample = URL(string:"test share")!
-        ShareLink(item: linkSample){
-            Text("sssdhfds")
-        }
-        print("\(#file):\(#line) : \(#function))")
-    }
+//    func shareQuote(){
+//        // TODO:Implement
+//        let linkSample = URL(string:"test share")!
+//        ShareLink(item: linkSample){
+//            Text("sssdhfds")
+//        }
+//        print("\(#file):\(#line) : \(#function))")
+//    }
     
 }
 
