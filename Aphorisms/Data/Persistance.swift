@@ -6,6 +6,11 @@
 //
 
 import CoreData
+#if os(macOS)
+import AppKit
+#else
+import UIKit
+#endif
 
 struct PersistenceController {
     static let shared = PersistenceController()
@@ -30,27 +35,13 @@ struct PersistenceController {
     static var preview: PersistenceController = {
         let result = PersistenceController(inMemory: true)
         let viewContext = result.container.viewContext
-        
-        //Load Dummy dataset from AZQuotes100
-        let Azquotes100 = Importer().decodeLocalQuotes("AZQuotes100Preview")
-        for quote in Azquotes100{
-            _ = Quote(fromStruct: quote, in: viewContext)
-        }
-        
-        //Load dummyquotes from WSQuotes100
-        let Wsquotes100 = Importer().decodeLocalQuotes("WSQuotes100Preview")
-        for quote in Wsquotes100{
-            _ = Quote(fromStruct: quote, in: viewContext)
-        }
-        
-        //let a :[Author] = Importer().duplicateEntities(context: viewContext)
-        //TODO: Move to background Task
-        let dubAuthorNames :[String] = Importer().duplicates(for: Author.self, keypath: \.unwrappedName, context: viewContext)
-        dubAuthorNames.forEach{ name in
-            Importer().mergeAuthors(withName: name, context: viewContext)
-        }
-        
+        let io = Importer()
         do {
+            
+            try io.importLocalJSON("AZQuotes100Preview", using: viewContext)
+            try io.importLocalJSON("WSQuotes100Preview", using: viewContext)
+            io.mergeDuplicates(in: viewContext)
+
             try viewContext.save()
         } catch {
             // Replace this implementation with code to handle the error appropriately.

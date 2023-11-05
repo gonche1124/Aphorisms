@@ -6,6 +6,11 @@
 //
 
 import SwiftUI
+import CoreData
+
+
+
+
 
 struct SplitView: View {
     
@@ -14,7 +19,7 @@ struct SplitView: View {
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
     
     //@State private var showingPopover = false
-  
+    @EnvironmentObject var updatter: EntitiesUpdatter
     
     var body: some View {
         
@@ -23,15 +28,19 @@ struct SplitView: View {
         } detail: {
             StackView(selectedSideItem: $selection)
         }
-        .onChange(of: columnVisibility){ new in
-            print(new)
-        }
-        .onChange(of: selection){ new in
-            print(selection)
-        }
-//        .sheet(isPresented: $showingPopover){
-//                EnterQuoteViewStruct()
-//        }
+        
+        //Edit entoties
+        .sheet(item: $updatter.updateTag, onDismiss: {print("bye")}, content: { tag in
+            EntityEditor(entity:tag)
+        })
+        .sheet(item: $updatter.updateAuthor, onDismiss: {print("bye")}, content: { author in
+            EntityEditor(entity:author)
+        })
+        .sheet(item: $updatter.updateTheme, onDismiss: {print("bye")}, content: { topic in
+            EntityEditor(entity:topic)
+        })
+        
+
     }
 
 }

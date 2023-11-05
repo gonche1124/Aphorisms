@@ -13,11 +13,14 @@ extension Tag{
     
     ///Non nil name
     var unwrappedName:String{
-        if let name {
-            return "#" + name
-        }
-        return ""
+        self.name ?? ""
     }
+    
+    /// nonnil with hashtag
+    var unwrappedNameHashtag:String{
+        return "#" + unwrappedName
+    }
+    
     /// Returns sanitized name.
     var unwrappedFuzzy:String{
         nameFuzzy ?? ""

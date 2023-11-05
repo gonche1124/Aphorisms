@@ -19,52 +19,83 @@ import OSLog
 
 struct Importer{
     
-    var url:String = ""
-    
-    /// Load a dta asset from the catalog withg a given string
-    func decodeLocalQuotes(_ file:String)->[QuoteStruct]{
+    // type of merge actino to execute
+    public enum mergeType:CaseIterable{
+        case authors, tags, themes, quotes
+    }
         
-        guard let asset = NSDataAsset(name: file) else {
-            fatalError("Missing data asset: \(file)")
+    func importLocalJSON(_ named:String, using context:NSManagedObjectContext) throws{
+        
+        guard let asset = NSDataAsset(name: named) else {
+            fatalError("Missing data asset: \(named)")
         }
         
-        //Setups the decoder
-        Logger.importLogger.debug("will decode: \(file)")
-        let decoder = JSONDecoder()
-        guard let loaded = try? decoder.decode([QuoteStruct].self, from: asset.data) else {
-            fatalError("Failed to decode \(file) from bundle.")
+        let quoteArray = try decodeQuotesFrom(data: asset.data)
+        for quote in quoteArray{
+            _ = Quote(fromStruct: quote, in: context)
         }
-        Logger.importLogger.debug("did decode: \(file)")
-        Logger.importLogger.debug("Imported \(file) with \(loaded.count) quotes")
-        return loaded
     }
     
-    /// Loads data from a remote URL
-    func decodeRemoteQuotes(_ fileURL:URL) async throws ->[QuoteStruct]{
+    /// Loads data from a remote URL and return an array of proxy structs.
+    func decodeQuotesFrom(_ fileURL:URL) async throws ->[QuoteStruct]{
         
         //Setups the decoder
         Logger.importLogger.debug("will decode: \(fileURL.absoluteString)")
         
-        //Creates the data session
-        //let (data, response) = try await URLSession.shared.data(from: fileURL)
-        //Logger.importLogger.debug("\(response.description)")
-        
         let data2 = try Data(contentsOf: fileURL)
         
         //Setups the decoder
-        let decoder = JSONDecoder()
-        guard let loaded = try? decoder.decode([QuoteStruct].self, from: data2) else {
-            fatalError("Failed to decode from url: \(fileURL.absoluteString).")
-        }
-        Logger.importLogger.debug("did decode: \(fileURL.absoluteString)")
-        Logger.importLogger.debug("Imported \(fileURL.lastPathComponent) with \(loaded.count) quotes")
+        let loaded = try decodeQuotesFrom(data: data2)
         return loaded
+    }
     
+    private func decodeQuotesFrom(data:Data)  throws ->[QuoteStruct]{
+        //Setups the decoder
+        let decoder = JSONDecoder()
+        guard let loaded = try? decoder.decode([QuoteStruct].self, from: data) else {
+            fatalError("Failed to decode data")
+        }
+        return loaded
     }
     
     
-    /// Gets the list of duplicate entities and returns the keypath passed as parameter.
-    func duplicates<T>(for: T.Type, keypath:KeyPath<T, String>, context:NSManagedObjectContext)->[String] where T:NSManagedObject {
+    //MARK: - Duplicates
+    
+    func mergeDuplicates(_ forTypes: [mergeType] = mergeType.allCases, in context: NSManagedObjectContext){
+        
+        //Author
+        if forTypes.contains(.authors){
+            duplicates(for: Author.self, keypath: \.unwrappedFuzzy, in: context)
+                .forEach{ mergeAuthors(withName: $0, context: context)}
+        }
+        
+        //Remove Duplicated Themes, mergining its quotes
+        if forTypes.contains(.themes){
+            duplicates(for: Theme.self, keypath: \.unwrappedFuzzy, in: context)
+                .forEach{ mergeTheme(withName: $0, context: context)}
+        }
+       
+        //Remove Duplicate Tags, merging its quotes
+        if forTypes.contains(.tags){
+            duplicates(for: Tag.self, keypath: \.unwrappedFuzzy, in: context)
+                .forEach{mergeTag(withName: $0, context: context)}
+        }
+        
+        //Remove Duplicated Quotes
+        if forTypes.contains(.quotes){
+            duplicates(for: Quote.self, keypath: \.unwrappedFuzzy, in: context)
+                .forEach{safeMergeQuotes(withText: $0, context: context)}
+        }
+    }
+    
+    /// <#Description#>
+    /// - Parameters:
+    ///   - for: <#for description#>
+    ///   - keypath: <#keypath description#>
+    ///   - context: managed object context used to perform the search of the dulicate entities
+    /// - Returns: Array of strings that represent the unique keys from the keypath passed that are duplicated
+    func duplicates<T>(for: T.Type, keypath:KeyPath<T, String>, in context:NSManagedObjectContext)->[String] where T:NSManagedObject {
+        Logger.importLogger.debug("Will find duplicates for \(T.Type.self) using:\(keypath.debugDescription)")
         //Check that the entity name is not empty
         guard let entityName = T.entity().name else {
             return []
@@ -78,26 +109,41 @@ struct Importer{
         // Filters the list for duplicates
         let grouppedArray = Dictionary(results.map{($0[keyPath: keypath], 1)}, uniquingKeysWith: +)
         let duplicateValues = grouppedArray.filter{$1 > 1}.keys
+        
+        Logger.importLogger.debug("Did find \(duplicateValues.count) duplicates for \(T.Type.self) using:\(keypath.debugDescription)")
         return Array(duplicateValues)
         
+    }
+    
+    
+    /// <#Description#>
+    /// - Parameters:
+    ///   - searchString: <#searchString description#>
+    ///   - key: <#key description#>
+    ///   - context: managed object context used to perform the search of the dulicate entities
+    ///   - for: <#for description#>
+    /// - Returns: Array of entites that satisfy the key, value prediate. if the array only has one item it will return nil
+    func nonDuplicateEntities<T>(_ for: T.Type, with searchString:String, key:String = "nameFuzzy", in context:NSManagedObjectContext)->[T] where T:NSManagedObject{
+        let fr = NSFetchRequest<T>(entityName:T.entity().name!)
+        fr.predicate = NSPredicate(format: "%K == [cd] %@", key, searchString)
+        guard let duplicateEntities = try? context.fetch(fr), duplicateEntities.count > 1 else {
+            return []
+        }
+        return duplicateEntities
     }
     
     //Merge N Authors
     func mergeAuthors(withName:String, context:NSManagedObjectContext){
         //Checks it is still a duplicate
-        let fr = NSFetchRequest<Author>(entityName: "Author")
-        fr.predicate = NSPredicate(format: "nameFuzzy == [cd] %@", withName)
-        guard var duplicateAuthors = try? context.fetch(fr), duplicateAuthors.count > 1 else {
-            return
-        }
+        var duplicateAuthors = nonDuplicateEntities(Author.self, with: withName, in: context)
+        guard !duplicateAuthors.isEmpty else { return }
         
         //Define winner and loosers
         let winner = duplicateAuthors.first!
         duplicateAuthors.removeFirst()
         
         duplicateAuthors.forEach { author in
-            guard let elements = author.quotes else { return }
-            guard let quotes = elements as? Set<Quote> else {return}
+            guard let elements = author.quotes, let quotes = elements as? Set<Quote> else {return}
             for item in quotes {
                 item.author = winner
             }
@@ -109,18 +155,15 @@ struct Importer{
     //Merge N Themes
     func mergeTheme(withName:String, context:NSManagedObjectContext){
         //Checks it is still a duplicate
-        let fr = NSFetchRequest<Theme>(entityName: "Theme")
-        fr.predicate = NSPredicate(format: "nameFuzzy == %@", withName)
-        guard var duplicateThemes = try? context.fetch(fr), duplicateThemes.count > 1 else {
-            return
-        }
+        var duplicateThemes = nonDuplicateEntities(Theme.self, with: withName, in: context)
+        guard !duplicateThemes.isEmpty else { return }
         
         //Define winner and loosers
         let winner = duplicateThemes.first!
         duplicateThemes.removeFirst()
+        
         duplicateThemes.forEach { topic in
-            guard let elements = topic.quotes else { return }
-            guard let quotes = elements as? Set<Quote> else {return}
+            guard let elements = topic.quotes, let quotes = elements as? Set<Quote> else { return }
             for quote in quotes{
                 quote.addToThemes(winner)
             }
@@ -131,24 +174,19 @@ struct Importer{
     //Merge N Tags
     func mergeTag(withName:String, context:NSManagedObjectContext){
         //Checks it is still a duplicate
-        let fr = NSFetchRequest<Tag>(entityName: "Tag")
-        fr.predicate = NSPredicate(format: "nameFuzzy == %@", withName)
-        guard var duplicateTags = try? context.fetch(fr), duplicateTags.count > 1 else {
-            return
-        }
+        var duplicateTags = nonDuplicateEntities(Tag.self, with: withName, in: context)
+        guard !duplicateTags.isEmpty else { return }
         
         //Define winner and loosers
         let winner = duplicateTags.first!
         duplicateTags.removeFirst()
         duplicateTags.forEach { tag in
-            guard let elements = tag.quotes else { return }
-            guard let quotes = elements as? Set<Quote> else {return}
+            guard let elements = tag.quotes, let quotes = elements as? Set<Quote> else { return }
             for quote in quotes{
                 quote.addToTags(winner)
             }
             context.delete(tag)
         }
-        
     }
     
     //Merge N Quotes with a given Name if theyhave the same Author and Topic
@@ -183,8 +221,6 @@ struct Importer{
             
             context.delete(quote)
         }
-        
-        
     }
     
     //MARK: - Rules

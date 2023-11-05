@@ -163,22 +163,3 @@ struct QuoteCell_Previews:PreviewProvider{
     }
 }
 
-
-//MARK: - Preview
-//struct QuoteList_Previews: PreviewProvider {
-//
-//    static var previews: some View {
-//        NavigationStack{
-//            QuoteList()
-//        }
-//        .environment(\.managedObjectContext, previewContext)
-//
-//        NavigationStack{
-//            QuoteList()
-//        }
-//        .previewOn(.iPhone)
-//        .environment(\.managedObjectContext, previewContext)
-//
-//
-//    }
-//}

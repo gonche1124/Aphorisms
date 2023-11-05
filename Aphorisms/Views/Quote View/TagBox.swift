@@ -23,7 +23,7 @@ struct TagBox: View {
                 ScrollView(.horizontal){
                     HStack{
                         ForEach(quote.sortedArray){ tag in
-                            Text("\(tag.unwrappedName)")
+                            Text("\(tag.unwrappedNameHashtag)")
                                 .foregroundStyle(.white)
                                 .padding(.horizontal)
                                 .background(Color.teal, in: RoundedRectangle(cornerRadius: 4))

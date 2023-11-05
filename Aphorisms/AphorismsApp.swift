@@ -12,6 +12,8 @@ import SwiftUI
 @main
 struct AphorismsApp: App {
     
+    @StateObject var updatter:EntitiesUpdatter = EntitiesUpdatter()
+    
     let persistenceController = PersistenceController.shared
     
     var body: some Scene {
@@ -24,8 +26,8 @@ struct AphorismsApp: App {
                     loadDemoQuotes()
                 }
         }
+        .environmentObject(updatter)
         
-       
         #if os(macOS)
         Settings{
             SettingsContainer()
@@ -36,51 +38,20 @@ struct AphorismsApp: App {
     func loadDemoQuotes(){
         //background context
         let backgroundContext = persistenceController.container.newBackgroundContext()
-        
-        //Load dataset from AZQuotes100
-        let Azquotes100 = Importer().decodeLocalQuotes("AZQuotes100")
-        print("will ceate core data")
-        for quote in Azquotes100{
-            _ = Quote(fromStruct: quote, in: backgroundContext)
-        }
-        print("Did ceate core data")
-        
-        //Load quotes from WSQuotes100
-        let Wsquotes100 = Importer().decodeLocalQuotes("WSQuotes100")
-        for quote in Wsquotes100{
-            _ = Quote(fromStruct: quote, in: backgroundContext)
-        }
-        
-        //Remove Duplicated Authors, merginig its quotes.
-        let dubAuthorNames :[String] = Importer().duplicates(for: Author.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
-        dubAuthorNames.forEach{ name in
-            Importer().mergeAuthors(withName: name, context: backgroundContext)
-        }
-        
-        //Remove Duplicated Themes, mergining its quotes
-        let dubThemesNames:[String] = Importer().duplicates(for: Theme.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
-        dubThemesNames.forEach{ name in
-            Importer().mergeTheme(withName: name, context: backgroundContext)
-        }
-        
-        //Remove Duplicate Tags, merging its quotes
-        let dubTagNames:[String] = Importer().duplicates(for: Tag.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
-        dubTagNames.forEach{ name in
-            Importer().mergeTag(withName: name, context: backgroundContext)
-        }
-        
-        //Remove Duplicated Quotes
-        let dubQuotes:[String] = Importer().duplicates(for: Quote.self, keypath: \.unwrappedFuzzy, context: backgroundContext)
-        dubQuotes.forEach{ quoteText in
-           Importer().safeMergeQuotes(withText: quoteText, context: backgroundContext)
-        }
+        let io = Importer()
         
         do{
+            try io.importLocalJSON("AZQuotes100", using: backgroundContext)
+            try io.importLocalJSON("WSQuotes100", using: backgroundContext)
+            
+            io.mergeDuplicates(in: backgroundContext)
+            
             try backgroundContext.save()
             print("Saved DEMO")
         }catch let error as NSError{
             print("did not save DEMO:\(error), \(error.userInfo)")
            
         }
+        
     }
 }

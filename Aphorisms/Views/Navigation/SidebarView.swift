@@ -43,6 +43,9 @@ struct SidebarView: View {
     @State private var isNewTagPresented = false
     @State private var showTagView: EntityEditor<Tag>.editorType?
     
+    @EnvironmentObject var updatter: EntitiesUpdatter
+
+    
    
     var body: some View {
         
@@ -64,11 +67,13 @@ struct SidebarView: View {
             Section("Tags"){
                 ForEach(tags) { tag in
                     NavigationLink(value: NavItem.tag(tag)){
-                        Label(tag.unwrappedName, systemImage: "tag")
+                        Label(tag.unwrappedNameHashtag, systemImage: "tag")
                             .badge(Int(tag.totalQuotes))
                     }
                     .contextMenu{
-                        Button(action: { showTagView = .update(tag)}, label: { Label.editLabel })
+                        Button(action: {
+                            updatter.updateTag = tag
+                        }, label: { Label.editLabel })
                     }
                 }
             }
@@ -85,18 +90,12 @@ struct SidebarView: View {
         .toolbar{
             ToolbarItem(placement: .primaryAction){
                 #if os(macOS)
-                SettingsLink(label: {Label.settings})
+                //SettingsLink(label: {Label.settings})
                 #else
                 Button(action:{print("TODO")}, label:{Label.settings})
                 #endif
             }
-            
-//            ToolbarItem(placement: .primaryAction){
-//                Button(action: addNewTag, label: { Label.newTag })
-//            }
         }
-        //.editTagItemSheet(present:$showTagView)
-        
     }
     
     /// Shows the New tag View
