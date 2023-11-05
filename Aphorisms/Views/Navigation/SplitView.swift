@@ -14,6 +14,9 @@ import CoreData
 
 struct SplitView: View {
     
+    @EnvironmentObject var importer: Importer
+
+    
     @State var selection:NavItem? //= .AllQuotes
     
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
@@ -27,6 +30,11 @@ struct SplitView: View {
             SidebarView(currentSelection: $selection)
         } detail: {
             StackView(selectedSideItem: $selection)
+        }
+        .toolbar{
+            if importer.isImportingQuotes {
+                Text("Is Importing")
+            }
         }
         
         //Edit entoties

@@ -66,6 +66,8 @@
 		8AE6171A29E90F6F004FF3BC /* EnterQuoteViewStruct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* EnterQuoteViewStruct.swift */; };
 		8AF94FF42AF4BDA400B8E82A /* QuoteActionToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF32AF4BDA400B8E82A /* QuoteActionToolbar.swift */; };
 		8AF94FF62AF71AE800B8E82A /* EntitiesUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF52AF71AE800B8E82A /* EntitiesUpdater.swift */; };
+		8AF94FF82AF76E3000B8E82A /* StatusInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF72AF76E2F00B8E82A /* StatusInfo.swift */; };
+		8AF94FFA2AF7708700B8E82A /* StatusProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF92AF7708700B8E82A /* StatusProgressView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -128,6 +130,8 @@
 		8AE6171929E90F6F004FF3BC /* EnterQuoteViewStruct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterQuoteViewStruct.swift; sourceTree = "<group>"; };
 		8AF94FF32AF4BDA400B8E82A /* QuoteActionToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteActionToolbar.swift; sourceTree = "<group>"; };
 		8AF94FF52AF71AE800B8E82A /* EntitiesUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitiesUpdater.swift; sourceTree = "<group>"; };
+		8AF94FF72AF76E2F00B8E82A /* StatusInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusInfo.swift; sourceTree = "<group>"; };
+		8AF94FF92AF7708700B8E82A /* StatusProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusProgressView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -234,6 +238,7 @@
 				8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */,
 				8ABEA4762A184DF100DEEBB4 /* Core Data */,
 				8AF94FF52AF71AE800B8E82A /* EntitiesUpdater.swift */,
+				8AF94FF72AF76E2F00B8E82A /* StatusInfo.swift */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -306,6 +311,7 @@
 			children = (
 				8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */,
 				8AD8C5372AF0D5E8003F7804 /* Alignments.swift */,
+				8AF94FF92AF7708700B8E82A /* StatusProgressView.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -513,12 +519,14 @@
 				8ABE7D522AE5EE850048F2DD /* SettingsUtilities.swift in Sources */,
 				8AE6171A29E90F6F004FF3BC /* EnterQuoteViewStruct.swift in Sources */,
 				8A06194C2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift in Sources */,
+				8AF94FF82AF76E3000B8E82A /* StatusInfo.swift in Sources */,
 				8AD8C5382AF0D5E8003F7804 /* Alignments.swift in Sources */,
 				8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */,
 				8ABEA4852A21ACDF00DEEBB4 /* Labels.swift in Sources */,
 				8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */,
 				8AD8C5342AF0C7E8003F7804 /* TagBox.swift in Sources */,
 				8ABEA4832A1DE74300DEEBB4 /* EntityEditor.swift in Sources */,
+				8AF94FFA2AF7708700B8E82A /* StatusProgressView.swift in Sources */,
 				8ABE7D502AE5EBE20048F2DD /* SettingsAppearance.swift in Sources */,
 				8AD8C5282AEF880A003F7804 /* TagPicker.swift in Sources */,
 				8A48B48429DE863A00EF949F /* SidebarView.swift in Sources */,

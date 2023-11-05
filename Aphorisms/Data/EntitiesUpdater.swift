@@ -9,7 +9,9 @@ import Foundation
 import CoreData
 
 class EntitiesUpdatter:ObservableObject{
+    //Update a entity
     @Published var updateTag:Tag? = nil
     @Published var updateAuthor:Author? = nil
     @Published var updateTheme:Theme? = nil
+    
 }

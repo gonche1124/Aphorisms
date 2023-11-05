@@ -13,6 +13,7 @@ import SwiftUI
 struct AphorismsApp: App {
     
     @StateObject var updatter:EntitiesUpdatter = EntitiesUpdatter()
+    @StateObject var importer:Importer = Importer()
     
     let persistenceController = PersistenceController.shared
     
@@ -27,10 +28,13 @@ struct AphorismsApp: App {
                 }
         }
         .environmentObject(updatter)
+        .environmentObject(importer)
         
         #if os(macOS)
         Settings{
             SettingsContainer()
+                .environmentObject(updatter)
+                .environmentObject(importer)
         }
         #endif
     }
@@ -39,19 +43,19 @@ struct AphorismsApp: App {
         //background context
         let backgroundContext = persistenceController.container.newBackgroundContext()
         let io = Importer()
-        
-        do{
-            try io.importLocalJSON("AZQuotes100", using: backgroundContext)
-            try io.importLocalJSON("WSQuotes100", using: backgroundContext)
-            
-            io.mergeDuplicates(in: backgroundContext)
-            
-            try backgroundContext.save()
-            print("Saved DEMO")
-        }catch let error as NSError{
-            print("did not save DEMO:\(error), \(error.userInfo)")
-           
+        Task{
+            do{
+                try await io.importLocalJSON("AZQuotes100", using: backgroundContext)
+                try await io.importLocalJSON("WSQuotes100", using: backgroundContext)
+                
+                //io.mergeDuplicates(in: backgroundContext)
+                
+                try backgroundContext.save()
+                print("Saved DEMO")
+            }catch let error as NSError{
+                print("did not save DEMO:\(error), \(error.userInfo)")
+               
+            }
         }
-        
     }
 }

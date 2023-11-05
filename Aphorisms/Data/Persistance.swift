@@ -36,22 +36,22 @@ struct PersistenceController {
         let result = PersistenceController(inMemory: true)
         let viewContext = result.container.viewContext
         let io = Importer()
-        do {
-            
-            try io.importLocalJSON("AZQuotes100Preview", using: viewContext)
-            try io.importLocalJSON("WSQuotes100Preview", using: viewContext)
-            io.mergeDuplicates(in: viewContext)
+        Task{
+            do {
+                
+                try await io.importLocalJSON("AZQuotes100Preview", using: viewContext)
+                try await io.importLocalJSON("WSQuotes100Preview", using: viewContext)
+                //io.mergeDuplicates(in: viewContext)
 
-            try viewContext.save()
-        } catch {
-            // Replace this implementation with code to handle the error appropriately.
-            // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-            let nsError = error as NSError
-            fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
+                try viewContext.save()
+            } catch {
+                // Replace this implementation with code to handle the error appropriately.
+                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
+                let nsError = error as NSError
+                fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
+            }
         }
-        
-      
-        
+
         //print(dubAuthorNames)
         //print(dubAuthorNames.count)
         

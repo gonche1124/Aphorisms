@@ -10,6 +10,10 @@ import OSLog
 
 struct SettingsUtilities: View {
     
+    //env objects
+    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var importer: Importer
+    
     @State private var isExporting:Bool = false
     
     @State var filename = "Filename"
@@ -31,45 +35,18 @@ struct SettingsUtilities: View {
                 Button("Import 1000"){
                     importQuotes1000()
                 }
-                
-                Button("Import custom"){
+                Button(action: {
                     showFileChooser.toggle()
-                }
+                }, label: {
+                    Text(importer.isImportingQuotes ? "Importing.." : "Import Custom")
+                    
+                })
+                .disabled(importer.isImportingQuotes)
                 .fileImporter(isPresented: $showFileChooser, allowedContentTypes: [.json]) { result in
-                    //import gfile
                     
                     // no file
-                    guard let selectedFile: URL = try? result.get() else {
-                        return
-                    }
-                        
-                    print("selected file path is: \(selectedFile.relativePath)")
-                    let io = Importer()
-                    let bgMOC = PersistenceController.shared.container.newBackgroundContext()
-                    
-                        Task{
-                            if selectedFile.startAccessingSecurityScopedResource() {
-                                
-                                defer { selectedFile.stopAccessingSecurityScopedResource() }
-                                do{
-                                    let quoteArray = try await io.decodeQuotesFrom(selectedFile)
-                                    selectedFile.stopAccessingSecurityScopedResource()
-                                    for quote in quoteArray{
-                                        _ = Quote(fromStruct: quote, in:bgMOC)
-                                    }
-                                    io.mergeDuplicates(in: bgMOC)
-                                    //TODO:
-                                    //Add merge authors
-                                    try bgMOC.save()
-                                }catch{
-                                    let nsError = error as NSError
-                                    fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
-                                }
-                                
-                            }else {
-                                Logger.importLogger.debug("No Acces to file: \(selectedFile.relativePath)")
-                            }
-                        }
+                    guard let selectedFile: URL = try? result.get() else { return }
+                    importFile(selectedPath: selectedFile)
                 }
             }
             Spacer()
@@ -97,22 +74,41 @@ struct SettingsUtilities: View {
         }
     }
     
+    
+    func importFile(selectedPath:URL){
+        if selectedPath.startAccessingSecurityScopedResource(){
+            
+            
+            Task{
+                do{
+                    let bgMOC = PersistenceController.shared.container.newBackgroundContext()
+                    importer.isImportingQuotes = true
+                    defer { importer.isImportingQuotes = false }
+                    try await importer.importFrom(file: selectedPath, using: bgMOC)
+                    try bgMOC.save()
+                }catch let error as NSError{
+                    fatalError("Unresolved error \(error), \(error.userInfo)")
+                }
+                selectedPath.startAccessingSecurityScopedResource()
+            }
+        }else {
+            Logger.importLogger.debug("No Acces to file: \(selectedPath.relativePath)")
+        }
+    }
+    
+    
     func importQuotes1000(){
         //background context
-        let backgroundContext = PersistenceController.shared.container.newBackgroundContext()
-        let io = Importer()
-        
-        do{
-            try io.importLocalJSON("AZQuotes1000", using: backgroundContext)
-            try io.importLocalJSON("WSQuotes1000", using: backgroundContext)
-            
-            io.mergeDuplicates(in: backgroundContext)
-            
-            try backgroundContext.save()
-            print("Saved 1000K")
-        }catch let error as NSError{
-            print("did not save DEMO:\(error), \(error.userInfo)")
-           
+        let bgMOC = PersistenceController.shared.container.newBackgroundContext()
+        Task{
+            do{
+                try await importer.importLocalJSON("AZQuotes1000", using: bgMOC)
+                try await importer.importLocalJSON("WSQuotes1000", using: bgMOC)
+                try bgMOC.save()
+                print("Saved 1000K")
+            }catch let error as NSError{
+                print("did not save DEMO:\(error), \(error.userInfo)")
+            }
         }
     }
 }
