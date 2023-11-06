@@ -49,6 +49,7 @@ struct ModifyQuote: View {
             .padding()
             .frame(width:400, height:300)
             .navigationTitle(viewType.windowTitle)
+            .interactiveDismissDisabled(true)
             .toolbar{
                 ToolbarItem(placement: .primaryAction){
                     Button(viewType.buttonTitle){

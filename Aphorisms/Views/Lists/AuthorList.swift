@@ -12,14 +12,13 @@ import CoreData
 struct AuthorList: View {
     
     @Environment(\.managedObjectContext) var managedObjectContext
-        
+    @EnvironmentObject var updatter: EntitiesUpdatter
+    
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var authors:FetchedResults<Author>
     
     @State private var searchString = ""
-    @State private var showEditAuthor: EntityEditor<Author>.editorType?
-    @State private var confirmDelete:Bool = false
-    @State private var deleteAuthor:NSManagedObject? = nil
+
     
     var body: some View {
         List{
@@ -28,8 +27,8 @@ struct AuthorList: View {
                     
                     RelationshipCell(author: author)
                         .contextMenu{
-                            Button(action: {showEditAuthor = .update(author)}, label: {Label.editLabel})
-                            Button(action: {deleteSelectedAuthor(author: author)}, label: {Label.deleteLabel})
+                            Button(action: {updatter.updateEntity = .author(author)}, label: {Label.editLabel})
+                            Button(action: {updatter.deleteEntity = .author(author)}, label: {Label.deleteLabel})
                         }
                 }
             }
@@ -37,8 +36,7 @@ struct AuthorList: View {
         .searchable(text: $searchString, prompt: "Search for Author")
         .onChange(of: searchString, perform: updatePredicate)
         .responsiveNavigationTitle("Authors", subtitle: subtitleString)
-        .editAuthorItemSheet(present: $showEditAuthor)
-        .confirmDeleteAction(isPresenting: $confirmDelete, data: $deleteAuthor)
+
 
     }
     
@@ -66,12 +64,6 @@ struct AuthorList: View {
             let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
             authors.nsPredicate = newPredicate
         }
-    }
-    
-    /// Deletes the current author
-    func deleteSelectedAuthor(author: Author){
-        confirmDelete = true
-        deleteAuthor = author
     }
 }
 

@@ -8,19 +8,33 @@
 import SwiftUI
 import CoreData
 
+
+extension View {
+    /// Applies the given transform if the given condition evaluates to `true`.
+    /// - Parameters:
+    ///   - condition: The condition to evaluate.
+    ///   - transform: The transform to apply to the source `View`.
+    /// - Returns: Either the original `View` or the modified `View` if the condition is `true`.
+    @ViewBuilder func `if`<Content: View>(_ condition: Bool, transform: (Self) -> Content) -> some View {
+        if condition {
+            transform(self)
+        } else {
+            self
+        }
+    }
+}
+
+
 struct QuoteView: View {
     
     //Environment Variables
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) var colorScheme
+    @EnvironmentObject var updatter: EntitiesUpdatter
     
     @ObservedObject var quote:Quote
-    @State private var isEditing:Bool = false //present Modal
-    @State private var willDelete:Bool = false
-    
-    @State private var confirmDeletion:Bool = false
-    @State private var deleteQuote:NSManagedObject?
+ 
     
     var body: some View {
         VStack(spacing:10){
@@ -31,20 +45,18 @@ struct QuoteView: View {
             TagBox(quote: quote)
         }
         .padding()
-        .background(colorScheme == .dark ? Color.black : Color.white)
+        .if(colorScheme == .light){ view in
+            view.background(Color.white)
+        }
         .toolbar{
-            QuoteActionToolbar(editing: { isEditing.toggle() },
+            QuoteActionToolbar(editing: { updatter.updateEntity = .quote(quote)},
                                favorite:  toggleFavorite ,
-                               sharing: URL(string: quote.quoteStruct.quoteText)!,
-                               deleting: deleteCurrentQuote)
+                               sharing: URL(string: quote.quoteStruct.quoteText) ?? URL(string: "a")!,
+                               deleting: {updatter.deleteEntity = .quote(quote)})
         }
         
-        .confirmDeleteAction(isPresenting: $confirmDeletion, data: $deleteQuote, onDismiss: { dismiss() })
-        .sheet(isPresented: $isEditing){
-            //EnterQuoteViewStruct(.update(quote))
-            //TODO: add # for macOS specific
-            ModifyQuote(quote: quote)
-        }
+   
+        
     }
     
     /// View that includes the heart and the Theme name
@@ -56,7 +68,7 @@ struct QuoteView: View {
             Text(quote.themesArray.map{$0.unwrappedName}.formatted(.listWrapped2(3)))
                 .textCase(.uppercase)
                 .bold()
-                .foregroundColor(.accentColor)
+                .foregroundColor(.teal)
         }
     }
 }
@@ -68,34 +80,14 @@ extension QuoteView{
     func toggleFavorite(){
         self.quote.favorite.toggle()
         try? viewContext.save()
-        
     }
-    
-    //Deletes the current quote.
-    func deleteCurrentQuote(){
-        confirmDeletion = true
-        deleteQuote = self.quote
-//        viewContext.delete(quote)
-//        try? viewContext.save()
-        dismiss()
-    }
-    
-//    func shareQuote(){
-//        // TODO:Implement
-//        let linkSample = URL(string:"test share")!
-//        ShareLink(item: linkSample){
-//            Text("sssdhfds")
-//        }
-//        print("\(#file):\(#line) : \(#function))")
-//    }
-    
 }
 
 
 //MARK: - Preview
 #Preview {
     
-    let quote = PersistenceController.previewQuotes[6]
+    let quote = PersistenceController.previewQuotes[0]
     let moc = PersistenceController.preview.container.viewContext
     
     return QuoteView(quote: quote)

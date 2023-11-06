@@ -33,3 +33,18 @@ struct StatusInfo {
         isDetermined ? (current ?? 0) / (total ?? 1) : 0
     }
 }
+
+extension StatusInfo {
+    //for Previews
+    static var determinate20 = StatusInfo(title: "determinate20", subtitle: "at 20 %", current: 20, total: 100)
+    static var determinate40 = StatusInfo(title: "determinate40", subtitle: "at 40 %", current: 40, total: 100)
+    static var determinate60 = StatusInfo(title: "determinate60", subtitle: "at 60 %", current: 60, total: 100)
+    static var determinate80 = StatusInfo(title: "determinate80", subtitle: "at 80 %", current: 80, total: 100)
+    static var determinate100 = StatusInfo(title: "determinate100", subtitle: "done", current: 100, total: 100)
+    
+    static var indeterinate1 = StatusInfo(title: "indeterinate1", subtitle: "I dont know")
+    static var indeterinate2 = StatusInfo(title: "indeterinate2", subtitle: "short")
+    static var indeterinate3 = StatusInfo(title: "indeterinate3", subtitle: "very long message to see if here s trimming")
+    static var indeterinate4 = StatusInfo(title: "indeterinate4", subtitle: "lorem ipsum")
+    
+}

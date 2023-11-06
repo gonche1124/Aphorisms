@@ -15,7 +15,7 @@ import UIKit
 #endif
 import OSLog
 
-//TODO: Implement
+
 
 class Importer:ObservableObject{
     
@@ -27,8 +27,14 @@ class Importer:ObservableObject{
         self.progressStatus = progressStatus
     }
     
+    //loggin and performance
+    private static let logger = Logger(subsystem: Logger.subsystem, category: "Importer")
+    private static let signposter = OSSignposter(logger: logger)
     
-    
+    //let interval = Self.signposter.beginInterval("Fetching recent", id: signpostID)
+    //Self.signposter.endInterval("Fetching recent", interval)
+    //Self.signposter.endInterval("Fetching recent", interval, "\(error.localizedDescription, privacy: .public)")
+    //Self.signposter.emitEvent("Account status fetched", id: signpostID)
     
     // type of merge actino to execute
     public enum mergeType:CaseIterable{
@@ -38,7 +44,29 @@ class Importer:ObservableObject{
     /// imports and merges entities from local json file
     func importLocalJSON(_ named:String, using context:NSManagedObjectContext) async throws{
         
-        isImportingQuotes = true //set the flag
+        await MainActor.run{
+            isImportingQuotes = true //set the flag
+        }
+        
+        
+        guard let asset = NSDataAsset(name: named) else {
+            fatalError("Missing data asset: \(named)")
+        }
+        
+        let quoteArray = try decodeQuotesFrom(data: asset.data)
+        //self.progressStatus = StatusInfo(title: "Decoded JSON", subtitle: "Decoded JSON2", current: 1, total: 4)
+        for quote in quoteArray{
+            _ = Quote(fromStruct: quote, in: context)
+        }
+        //self.progressStatus = StatusInfo(title: "Converted to Core data JSON", subtitle: "XYZ", current: 2, total: 4)
+        mergeDuplicates(in: context)
+        print("finished importing local")
+        
+    }
+    
+    func test(_ named:String, using context:NSManagedObjectContext) throws{
+        
+        //isImportingQuotes = true //set the flag
         
         guard let asset = NSDataAsset(name: named) else {
             fatalError("Missing data asset: \(named)")
@@ -49,18 +77,48 @@ class Importer:ObservableObject{
             _ = Quote(fromStruct: quote, in: context)
         }
         mergeDuplicates(in: context)
+        print("finished importing local")
         
     }
     
+    nonisolated func decodeLocalQuotesTEST(_ file:String)->[QuoteStruct]{
+         
+         guard let asset = NSDataAsset(name: file) else {
+             fatalError("Missing data asset: \(file)")
+         }
+         
+         //Setups the decoder
+         let decoder = JSONDecoder()
+         guard let loaded = try? decoder.decode([QuoteStruct].self, from: asset.data) else {
+             fatalError("Failed to decode \(file) from bundle.")
+         }
+         
+         print("Imported \(file) with \(loaded.count) quotes")
+         return loaded
+     }
+    
     /// imports and merges entities from local json file
     func importFrom(file:URL, using context:NSManagedObjectContext) async throws {
-        
-        isImportingQuotes = true // setts local flag
+        //update UI
+        await MainActor.run{
+            isImportingQuotes = true // setts local flag
+            progressStatus = StatusInfo(title: "decoding JSON", current: 1, total: 4)
+        }
         
         let quoteArray = try decodeQuotesFrom(file)
+        //Update UI
+        await MainActor.run{
+            progressStatus = StatusInfo(title: "Converting to core data", current: 2, total: 4)
+        }
         for quote in quoteArray{
             _ = Quote(fromStruct: quote, in: context)
         }
+        
+        //Update UI
+        await MainActor.run{
+            progressStatus = StatusInfo(title: "Finding duplicates...", current: 3, total: 4)
+        }
+        
         mergeDuplicates(in: context)
     }
     
@@ -80,6 +138,8 @@ class Importer:ObservableObject{
     }
     
     private func decodeQuotesFrom(data:Data)  throws ->[QuoteStruct]{
+        
+        Logger.importLogger.debug("will decode data")
         //Setups the decoder
         let decoder = JSONDecoder()
         guard let loaded = try? decoder.decode([QuoteStruct].self, from: data) else {
@@ -91,27 +151,33 @@ class Importer:ObservableObject{
     
     //MARK: - Duplicates
     
-    private func mergeDuplicates(_ forTypes: [mergeType] = mergeType.allCases, in context: NSManagedObjectContext){
+    func mergeDuplicates(_ forTypes: [mergeType] = mergeType.allCases, in context: NSManagedObjectContext){
         
         //Author
         if forTypes.contains(.authors){
+//            MainActor.run{
+//                self.progressStatus = StatusInfo(title: "Looking for Author duplicates", subtitle: "XYZ", current: 3.2, total: 4)
+//            }
             duplicates(for: Author.self, keypath: \.unwrappedFuzzy, in: context)
                 .forEach{ mergeAuthors(withName: $0, context: context)}
         }
         
         //Remove Duplicated Themes, mergining its quotes
+        //self.progressStatus = StatusInfo(title: "Looking for Topic duplicates", subtitle: "XYZ", current: 3.4, total: 4)
         if forTypes.contains(.themes){
             duplicates(for: Theme.self, keypath: \.unwrappedFuzzy, in: context)
                 .forEach{ mergeTheme(withName: $0, context: context)}
         }
        
         //Remove Duplicate Tags, merging its quotes
+        //self.progressStatus = StatusInfo(title: "Looking for tags duplicates", subtitle: "XYZ", current: 3.6, total: 4)
         if forTypes.contains(.tags){
             duplicates(for: Tag.self, keypath: \.unwrappedFuzzy, in: context)
                 .forEach{mergeTag(withName: $0, context: context)}
         }
         
         //Remove Duplicated Quotes
+        //self.progressStatus = StatusInfo(title: "Looking for Quotes duplicates", subtitle: "XYZ", current: 3.8, total: 4)
         if forTypes.contains(.quotes){
             duplicates(for: Quote.self, keypath: \.unwrappedFuzzy, in: context)
                 .forEach{safeMergeQuotes(withText: $0, context: context)}
@@ -154,7 +220,10 @@ class Importer:ObservableObject{
     ///   - for: <#for description#>
     /// - Returns: Array of entites that satisfy the key, value prediate. if the array only has one item it will return nil
     private func nonDuplicateEntities<T>(_ for: T.Type, with searchString:String, key:String = "nameFuzzy", in context:NSManagedObjectContext)->[T] where T:NSManagedObject{
-        let fr = NSFetchRequest<T>(entityName:T.entity().name!)
+        
+        guard let name = T.entity().name else { return [] }
+        
+        let fr = NSFetchRequest<T>(entityName:name)
         fr.predicate = NSPredicate(format: "%K == [cd] %@", key, searchString)
         guard let duplicateEntities = try? context.fetch(fr), duplicateEntities.count > 1 else {
             return []

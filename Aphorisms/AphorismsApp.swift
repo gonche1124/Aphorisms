@@ -7,8 +7,6 @@
 
 import SwiftUI
 
-
-
 @main
 struct AphorismsApp: App {
     
@@ -21,8 +19,6 @@ struct AphorismsApp: App {
         WindowGroup {
             SplitView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
-                //create crud class to show here confirmation dialogs and errors
-                //class also has importer and exporter
                 .onAppear(){
                     loadDemoQuotes()
                 }
@@ -33,6 +29,7 @@ struct AphorismsApp: App {
         #if os(macOS)
         Settings{
             SettingsContainer()
+                .frame(width: 400, height: 300)
                 .environmentObject(updatter)
                 .environmentObject(importer)
         }
@@ -51,7 +48,7 @@ struct AphorismsApp: App {
                 //io.mergeDuplicates(in: backgroundContext)
                 
                 try backgroundContext.save()
-                print("Saved DEMO")
+                print("Saved loadDEMOQuotes using \(backgroundContext.userInfo)")
             }catch let error as NSError{
                 print("did not save DEMO:\(error), \(error.userInfo)")
                

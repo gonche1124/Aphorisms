@@ -10,7 +10,7 @@ import OSLog
 
 extension Logger {
     
-    private static var subsystem = Bundle.main.bundleIdentifier!
+    static var subsystem = Bundle.main.bundleIdentifier!
     
     static let importLogger = Logger(subsystem: subsystem, category: "import operations")
     

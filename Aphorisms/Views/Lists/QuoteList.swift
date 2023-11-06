@@ -12,15 +12,18 @@ struct QuoteList: View {
     
     /// Environment Variables
     @Environment(\.managedObjectContext) var managedObjectContext
-    @Environment(\.editMode) private var editMode
+    
+    // env objects
+    @EnvironmentObject var updatter: EntitiesUpdatter
+
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.quoteText)], animation: .default)
     var quotes:FetchedResults<Quote>
     
     @State private var searchText = ""
-    @State private var showEditQuote : Quote? = nil
-    @State private var confirmDelete:Bool = false
-    @State private var deleteQuote:NSManagedObject? = nil
+    
+    
+    @AppStorage("showMetadata") var showMetadata: Bool = true
     
     var title:String = "Quotes" //Default value for title
     private var basePredicate :NSPredicate = NSPredicate(value: true)
@@ -29,13 +32,20 @@ struct QuoteList: View {
         List{
             ForEach(quotes){ item in
                 NavigationLink(value: item){
-                    QuoteCell(quote: item)
-                        .padding(.horizontal)
-                        .padding(.bottom)
-                        .frame(maxWidth: .infinity)
-                        .contextMenu{
-                            Button(action: {showEditQuote = item}, label: {Label.editLabel})
-                            Button(action: {deleteSelectedQuote(quote: item)}, label: {Label.deleteLabel})
+                    VStack{
+                        QuoteAuthorLabel(quote: item)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .padding()
+                    .contextMenu{
+                            
+                            Button(action: {
+                                updatter.updateEntity = .quote(item)
+                            }, label: {Label.editLabel})
+                            
+                            Button(action: {
+                                updatter.deleteEntity = .quote(item)
+                            }, label: {Label.deleteLabel})
                             Button(action: {item.favorite.toggle()}, label: {Label.favoritesLabel})
                         }
                 }
@@ -44,13 +54,7 @@ struct QuoteList: View {
         .searchable(text: $searchText, prompt: "Search for Quotes")
         .onChange(of: searchText, perform: updatePredicate)
         .responsiveNavigationTitle(title, subtitle: subtitleString)
-        .confirmDeleteAction(isPresenting: $confirmDelete, data: $deleteQuote)
-        .sheet(item: $showEditQuote){ item in
-            ModifyQuote(item)
-            //EnterQuoteViewStruct(item)
-        }
         
-    
     }
     
     /// Shows the current items on screen.
@@ -67,14 +71,6 @@ struct QuoteList: View {
             return "Showing \(quotes.count.formatted(.number)) out of \(totalString)"
         }
     }
-    
-    /// Deletes the current quote.
-    func deleteSelectedQuote(quote:Quote){
-        confirmDelete  = true
-        deleteQuote = quote
-    }
-    
- 
 }
 
 //Actions and inits
@@ -102,64 +98,11 @@ extension QuoteList{
     }
 }
 
-
-//MARK: - Cell View
-struct QuoteCell:View{
+#Preview{
     
-    @AppStorage("showMetadata") var showMetadata: Bool = true
+    let moc = PersistenceController.preview.container.viewContext
     
-    /// NSManaged Object Entity to be displayed.
-    var quote:Quote
+    return QuoteList()
+            .environment(\.managedObjectContext, moc)
     
-    var body: some View{
-        Grid(alignment: .leading, verticalSpacing: 5){
-            if showMetadata{
-                GridRow{
-                    HStack{
-                        Circle()
-                            .fill(quote.favorite ? Color.red : Color.clear)
-                            .frame(width: 10)
-                        Spacer()
-                        Text("\(quote.tags?.count ?? 0) tags")
-                            .font(.caption2)
-                            .padding(.horizontal)
-                            .background(.gray)
-                            .clipShape(Capsule())
-                            .opacity((quote.tags?.count ?? 0 == 0) ? 0 : 1)
-                    }
-                }
-            }
-           
-            GridRow{
-                Text(quote.unwrappedQuoteText)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
-            }
-            .padding(.horizontal, showMetadata ? nil : 0)
-            
-            GridRow{
-                Text(quote.unwrappedAuthorName)
-                    .multilineTextAlignment(.leading)
-                    .foregroundColor(.secondary)
-                    .gridCellAnchor(UnitPoint(x: 0.65, y: 0))
-            }
-            .padding(.horizontal, showMetadata ? nil : 0)
-        }
-    }
 }
-
-struct QuoteCell_Previews:PreviewProvider{
-    
-    static var previews: some View {
-        
-        var fr = Quote.fetchRequest()
-        var quotes = try? PersistenceController.preview.container.viewContext.fetch(fr)
-        
-        return List{
-            QuoteCell(quote: quotes!.randomElement()! )
-            QuoteCell(quote: quotes!.randomElement()!)
-            QuoteCell(quote: quotes!.randomElement()!)
-        }
-    }
-}
-

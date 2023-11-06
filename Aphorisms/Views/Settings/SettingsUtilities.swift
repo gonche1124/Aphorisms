@@ -49,6 +49,11 @@ struct SettingsUtilities: View {
                     importFile(selectedPath: selectedFile)
                 }
             }
+            if importer.isImportingQuotes {
+                StatusProgressView(status: $importer.progressStatus)
+                    .padding()
+            }
+            
             Spacer()
         }
         .padding()
@@ -78,11 +83,10 @@ struct SettingsUtilities: View {
     func importFile(selectedPath:URL){
         if selectedPath.startAccessingSecurityScopedResource(){
             
-            
             Task{
                 do{
                     let bgMOC = PersistenceController.shared.container.newBackgroundContext()
-                    importer.isImportingQuotes = true
+                    bgMOC.undoManager = nil
                     defer { importer.isImportingQuotes = false }
                     try await importer.importFrom(file: selectedPath, using: bgMOC)
                     try bgMOC.save()
@@ -114,6 +118,10 @@ struct SettingsUtilities: View {
 }
 
 #Preview {
-    SettingsUtilities()
+    
+    @StateObject var importer = Importer()
+    
+    return SettingsUtilities()
         .frame(minWidth: 300, minHeight: 400)
+        .environmentObject(importer)
 }
