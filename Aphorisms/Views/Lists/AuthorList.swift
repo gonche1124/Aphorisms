@@ -8,7 +8,6 @@
 import SwiftUI
 import CoreData
 
-
 struct AuthorList: View {
     
     @Environment(\.managedObjectContext) var managedObjectContext

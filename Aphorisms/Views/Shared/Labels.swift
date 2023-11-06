@@ -13,6 +13,11 @@ import SwiftUI
 /// Convinience lables reused through out the App
 extension Label where Icon == Image, Title==Text{
     
+    @ViewBuilder
+    static var editLabel2:Label{
+        Label("Edit", systemImage: "pencil")
+    }
+    
     static var editLabel:Label{
         Label("Edit", systemImage: "pencil")
     }
@@ -71,16 +76,4 @@ extension Label where Icon == Image, Title==Text{
     
 }
 
-//TODO; Test this on the multiple items
-//ContentView()
-//    .toolbar(id: "items") {
-//        ToolbarItem(id: "media") {
-//            ControlGroup {
-//                MediaButton()
-//                ChartButton()
-//                GraphButton()
-//            } label: {
-//                Label("Plus", systemImage: "plus")
-//            }
-//        }
-//    }
+

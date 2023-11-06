@@ -63,7 +63,6 @@
 		8AD8C5362AF0D242003F7804 /* QuoteAuthorLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C5352AF0D242003F7804 /* QuoteAuthorLabel.swift */; };
 		8AD8C5382AF0D5E8003F7804 /* Alignments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C5372AF0D5E8003F7804 /* Alignments.swift */; };
 		8AE6171829E7D31F004FF3BC /* SideBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */; };
-		8AE6171A29E90F6F004FF3BC /* EnterQuoteViewStruct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE6171929E90F6F004FF3BC /* EnterQuoteViewStruct.swift */; };
 		8AF94FF42AF4BDA400B8E82A /* QuoteActionToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF32AF4BDA400B8E82A /* QuoteActionToolbar.swift */; };
 		8AF94FF62AF71AE800B8E82A /* EntitiesUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF52AF71AE800B8E82A /* EntitiesUpdater.swift */; };
 		8AF94FF82AF76E3000B8E82A /* StatusInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF72AF76E2F00B8E82A /* StatusInfo.swift */; };
@@ -127,7 +126,6 @@
 		8AD8C5352AF0D242003F7804 /* QuoteAuthorLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteAuthorLabel.swift; sourceTree = "<group>"; };
 		8AD8C5372AF0D5E8003F7804 /* Alignments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alignments.swift; sourceTree = "<group>"; };
 		8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideBarLabel.swift; sourceTree = "<group>"; };
-		8AE6171929E90F6F004FF3BC /* EnterQuoteViewStruct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnterQuoteViewStruct.swift; sourceTree = "<group>"; };
 		8AF94FF32AF4BDA400B8E82A /* QuoteActionToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteActionToolbar.swift; sourceTree = "<group>"; };
 		8AF94FF52AF71AE800B8E82A /* EntitiesUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitiesUpdater.swift; sourceTree = "<group>"; };
 		8AF94FF72AF76E2F00B8E82A /* StatusInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusInfo.swift; sourceTree = "<group>"; };
@@ -218,7 +216,7 @@
 				8ABE7D582AE7750B0048F2DD /* Quote View */,
 				8ABE7D572AE7738E0048F2DD /* Toolbar */,
 				8ABE7D562AE76D210048F2DD /* Multiselect */,
-				8ABE7D552AE736F50048F2DD /* Editor */,
+				8ABE7D552AE736F50048F2DD /* Editors */,
 				8ABE7D542AE731AF0048F2DD /* Navigation */,
 				8ABEA4812A18643E00DEEBB4 /* Lists */,
 				8ABE7D472AE4BA110048F2DD /* Settings */,
@@ -253,12 +251,12 @@
 			path = Navigation;
 			sourceTree = "<group>";
 		};
-		8ABE7D552AE736F50048F2DD /* Editor */ = {
+		8ABE7D552AE736F50048F2DD /* Editors */ = {
 			isa = PBXGroup;
 			children = (
 				8ABEA4822A1DE74300DEEBB4 /* EntityEditor.swift */,
 			);
-			path = Editor;
+			path = Editors;
 			sourceTree = "<group>";
 		};
 		8ABE7D562AE76D210048F2DD /* Multiselect */ = {
@@ -319,7 +317,6 @@
 		8ABE7D5C2AE87F3E0048F2DD /* Edit Quote */ = {
 			isa = PBXGroup;
 			children = (
-				8AE6171929E90F6F004FF3BC /* EnterQuoteViewStruct.swift */,
 				8AC93A662AEC8FEE007DE87F /* ModifyQuote.swift */,
 			);
 			path = "Edit Quote";
@@ -517,7 +514,6 @@
 				8ABEA47A2A184F1500DEEBB4 /* Author+Extensions.swift in Sources */,
 				8AF94FF62AF71AE800B8E82A /* EntitiesUpdater.swift in Sources */,
 				8ABE7D522AE5EE850048F2DD /* SettingsUtilities.swift in Sources */,
-				8AE6171A29E90F6F004FF3BC /* EnterQuoteViewStruct.swift in Sources */,
 				8A06194C2A2EECC200EF5AD0 /* ConfirmationDeleteModifier.swift in Sources */,
 				8AF94FF82AF76E3000B8E82A /* StatusInfo.swift in Sources */,
 				8AD8C5382AF0D5E8003F7804 /* Alignments.swift in Sources */,
