@@ -74,6 +74,10 @@ extension Label where Icon == Image, Title==Text{
         Label("Settings", systemImage: "gear")
     }
     
+    init(iten:NavItem){
+        self.init(iten.title, systemImage:iten.image)
+    }
 }
+
 
 

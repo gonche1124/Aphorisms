@@ -12,47 +12,80 @@ import CoreData
 struct EntityEditor<T:NSManagedObject & Identifiable>: View{
     
     @Environment(\.managedObjectContext) private var viewContext
+    //@Environment(\.countMOC) private var viewContext
     @Environment(\.presentationMode) var presentationMode
+    @Environment(\.countMOC) private var countContext // used for duplicates
+    @EnvironmentObject var importer: Importer
     
     @ObservedObject var entity:T
     
-    var showMessage:Bool = false
     
+    // State variables
     @State private var stringValue:String = ""
-    
-    var saveButtonTitle:String = "Save"
-    var viewTitle:String = "Update"
-    var infoMessage:String = ""
+    @State private var showMessage:Bool = false
+    @State private var infoMessage:String = "bla bla bla"
     
     var body: some View {
         VStack(spacing: 10) {
-            Text(viewTitle)
+            Text(T.entity().name ?? "???")
                 .font(.title)
-            VStack(alignment: .leading, spacing:0){
+            VStack(alignment: .leading, spacing:3){
                 TextField(text: $stringValue) {
-                    Text("Title TBD")
+                    Text("Enter value")
                 }
+                .onChange(of: stringValue, updateStatusMessage)
+            
+                
                 if showMessage{
                     Text(infoMessage)
                         .font(.footnote)
-                        .foregroundColor(.red)
+                        .foregroundColor(.yellow)
+                        
                 }
             }
-            
+            .fixedSize(horizontal: false, vertical: true)
+
             HStack {
                 Button("Cancel", action: dismiss)
                 Spacer()
-                Button(saveButtonTitle, action:saveOrCreate)
-                    .disabled(stringValue.isEmpty)
+                Button(action: saveOrCreate, label: {
+                    Text((totDuplicates == 0) ? "Save":"Merge")
+                        .foregroundColor((totDuplicates == 0) ? .primary:.yellow)
+                })
+                .disabled(stringValue.isEmpty)
             }
         }
         .padding(20)
-        .frame(width: 250, height: 150)
+        .frame(minWidth: 250, idealWidth: 250, maxWidth: 400, minHeight: 150, idealHeight: 150, maxHeight: 450, alignment: .center)
     }
 }
 
 //MARK: - Functions & Actions
 extension EntityEditor{
+    
+    private var totDuplicates:Int{
+        countContext.count(for: T.self, withname: stringValue, except: entity)
+    }
+    
+    /// refreshes the UI depending on the state
+    func updateStatusMessage(){
+        withAnimation{
+            //String is empty
+            if stringValue.isEmpty{
+                showMessage = true
+                infoMessage = "Value cant be empty"
+                return
+            }
+            
+            if  totDuplicates == 1 {
+                showMessage = true
+                infoMessage = "An entity already exists. Do you want to merge the quotes?"
+                return
+            }
+            showMessage = false
+        }
+    }
+    
     
     func dismiss(){
         viewContext.rollback()
@@ -60,9 +93,15 @@ extension EntityEditor{
     }
     
     func saveOrCreate(){
+        //update value
         entity.setValue(stringValue, forKey: "name")
+        
         do{
             try viewContext.save()
+            
+            //merge duplicates and save
+            importer.mergeDuplicates(in: countContext)
+            
             presentationMode.wrappedValue.dismiss()
         }catch{
             print("error:\(error)")

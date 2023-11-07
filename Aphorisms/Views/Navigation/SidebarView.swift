@@ -30,35 +30,49 @@ import CoreData
 //.background(Color.teal, in: RoundedRectangle(cornerRadius: 8))
 
 
+
+
 struct SidebarView: View {
     
     @Binding var currentSelection:NavItem?
     @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.countMOC) private var countContext
     
-    @Environment(\.openWindow) var openWindow //Update to SettingsLink (MacOS 14 BETA)
+    //@Environment(\.openWindow) var openWindow //Update to SettingsLink (MacOS 14 BETA)
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var tags:FetchedResults<Tag>
     
     @State private var isNewTagPresented = false
-    //@State private var showTagView: EntityEditor<Tag>.editorType?
     
     @EnvironmentObject var updatter: EntitiesUpdatter
 
     
-   
     var body: some View {
         
         List(selection:$currentSelection){
             Section("Library"){
-                ForEach(NavItem.libraryCases){ item in
-                    NavigationLink(value: item){
-                        Label(item.title, systemImage: item.image)
-                            .badge(viewContext.totalObjects(entity: item.entity))
-                        //TODO: Change to get in predicate or something else?
-                        
-                    }
+                
+                NavigationLink(value:NavItem.AllQuotes){
+                    Label(iten: .AllQuotes)
+                        .badge(countContext.totalQuotes)
                 }
+                
+                NavigationLink(value:NavItem.Authors){
+                    Label(iten: .Authors)
+                        .badge(countContext.totalAuthors)
+                }
+                
+                NavigationLink(value:NavItem.Themes){
+                    Label(iten: .Themes)
+                        .badge(countContext.totalThemes)
+                }
+                
+                NavigationLink(value:NavItem.Favorites){
+                    Label(iten: .Favorites)
+                        .badge(countContext.totalFavorites)
+                }
+                
             }
             #if os(macOS)
             .collapsible(false)
@@ -103,9 +117,12 @@ struct SidebarView: View {
 #Preview {
     
     let moc = PersistenceController.preview.container.viewContext
+    let moc2 = PersistenceController.preview.container.viewContext
+    
     return NavigationStack{
                 SidebarView(currentSelection: .constant(.AllQuotes))
             .listStyle(.sidebar)
             }
             .environment(\.managedObjectContext, moc)
+            .environment(\.countMOC, moc2)
 }

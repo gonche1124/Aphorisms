@@ -19,6 +19,7 @@ struct AphorismsApp: App {
         WindowGroup {
             SplitView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                .environment(\.countMOC, persistenceController.container.newBackgroundContext())
                 .onAppear(){
                     loadDemoQuotes()
                 }

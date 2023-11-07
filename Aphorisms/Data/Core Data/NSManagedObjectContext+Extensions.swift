@@ -58,7 +58,7 @@ extension NSManagedObjectContext{
     
     /// counts the number of quotes with a given predicate
     ///  Number should be 0 or 1
-    func countQuotes(predicate:NSPredicate)->Int{
+    func countQuotes(_ predicate:NSPredicate)->Int{
         let fr = Quote.fetchRequest()
         fr.predicate = predicate
         guard let total = try? self.count(for: fr) else {
@@ -77,6 +77,19 @@ extension NSManagedObjectContext{
         return total
     }
     
+    /// Counts the number of entities with a given name
+    func count<T>(for: T.Type, withname name:String, except:NSManagedObject)->Int where T:NSManagedObject{
+        
+        guard let entityName = except.entity.name else { return 0}
+        let fr = NSFetchRequest<NSFetchRequestResult>(entityName: entityName)
+        fr.predicate = NSPredicate(format: "name == %@ AND SELF != %@", name, except)
+        guard let total = try? self.count(for: fr) else {
+            return 0
+        }
+        return total
+    }
+    
+    
     /// Only performs a save if there are changes to commit.
    /// - Returns: `true` if a save was needed. Otherwise, `false`.
    @discardableResult public func saveIfNeeded() throws -> Bool {
@@ -84,6 +97,7 @@ extension NSManagedObjectContext{
        try save()
        return true
    }
+    
 }
 
 // TODO: move elswhere
