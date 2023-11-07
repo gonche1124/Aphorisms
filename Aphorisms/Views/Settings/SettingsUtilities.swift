@@ -68,7 +68,7 @@ struct SettingsUtilities: View {
         }
         
         var location:URL = desktopD.appendingPathComponent("exportTest.json")
-        let io = Importer()
+        let io = Importer(context: PersistenceController.shared.container.newBackgroundContext())
         if let localData = io.exportAllQuotes(){
             do{
                 try localData.write(to: location)
@@ -119,7 +119,8 @@ struct SettingsUtilities: View {
 
 #Preview {
     
-    @StateObject var importer = Importer()
+    let container = PersistenceController.preview.container
+    @StateObject var importer = Importer(context: container.newBackgroundContext())
     
     return SettingsUtilities()
         .frame(minWidth: 300, minHeight: 400)

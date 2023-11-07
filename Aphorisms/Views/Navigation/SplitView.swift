@@ -63,13 +63,13 @@ struct SplitView: View {
 // MARK: - Preview
 #Preview {
     
-    let moc = PersistenceController.preview.container.viewContext
-    @StateObject var importer = Importer()
+    let moc = PersistenceController.preview.container
+    @StateObject var importer = Importer(context:moc.newBackgroundContext())
     @StateObject var updater = EntitiesUpdatter()
     
     return
             SplitView(selection: .AllQuotes)
-                .environment(\.managedObjectContext, moc)
+        .environment(\.managedObjectContext, moc.viewContext)
                 .environmentObject(updater)
                 .environmentObject(importer)
                 

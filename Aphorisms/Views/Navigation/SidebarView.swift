@@ -41,7 +41,7 @@ struct SidebarView: View {
     var tags:FetchedResults<Tag>
     
     @State private var isNewTagPresented = false
-    @State private var showTagView: EntityEditor<Tag>.editorType?
+    //@State private var showTagView: EntityEditor<Tag>.editorType?
     
     @EnvironmentObject var updatter: EntitiesUpdatter
 
@@ -96,11 +96,6 @@ struct SidebarView: View {
                 #endif
             }
         }
-    }
-    
-    /// Shows the New tag View
-    func addNewTag(){
-        showTagView = .new
     }
 }
 

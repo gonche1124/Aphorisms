@@ -22,9 +22,13 @@ class Importer:ObservableObject{
     @Published var isImportingQuotes:Bool
     @Published var progressStatus:StatusInfo
     
-    init(isImportingQuotes: Bool? = nil, progressStatus: StatusInfo = StatusInfo()) {
+    //inner context
+    let bgContext:NSManagedObjectContext
+    
+    init(isImportingQuotes: Bool? = nil, progressStatus: StatusInfo = StatusInfo(), context:NSManagedObjectContext) {
         self.isImportingQuotes = isImportingQuotes ?? false
         self.progressStatus = progressStatus
+        self.bgContext = context
     }
     
     //loggin and performance

@@ -9,38 +9,31 @@ import SwiftUI
 import CoreData
 
 /// View that allows to create an entity or to update an entity.
-/// NOTE: No saving is done here
 struct EntityEditor<T:NSManagedObject & Identifiable>: View{
-    
-    /// used to call the view from outside so no need for multiple sheets
-    public enum editorType:Hashable,Identifiable{
-        var id: Self { return self }
-        case new, update(T)
-    }
     
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.presentationMode) var presentationMode
     
-    private var currentEntity:T?
-    var isDuplicate:Bool = false
+    @ObservedObject var entity:T
+    
+    var showMessage:Bool = false
     
     @State private var stringValue:String = ""
     
-    //inits
-    var textFieldTitle:String = "Noted defined in init"
     var saveButtonTitle:String = "Save"
     var viewTitle:String = "Update"
+    var infoMessage:String = ""
     
     var body: some View {
         VStack(spacing: 10) {
             Text(viewTitle)
                 .font(.title)
             VStack(alignment: .leading, spacing:0){
-                TextField(text: $stringValue, prompt: Text(textFieldTitle)) {
+                TextField(text: $stringValue) {
                     Text("Title TBD")
                 }
-                if isDuplicate{
-                    Text("Entity already exists, do you want to merge?")
+                if showMessage{
+                    Text(infoMessage)
                         .font(.footnote)
                         .foregroundColor(.red)
                 }
@@ -62,18 +55,18 @@ struct EntityEditor<T:NSManagedObject & Identifiable>: View{
 extension EntityEditor{
     
     func dismiss(){
+        viewContext.rollback()
         presentationMode.wrappedValue.dismiss()
     }
     
     func saveOrCreate(){
-        defer {presentationMode.wrappedValue.dismiss()}
-        guard let currentEntity = currentEntity else {
-            //Create entity
-            let newTag = Tag(context: viewContext)
-            newTag.name = stringValue
-            return
+        entity.setValue(stringValue, forKey: "name")
+        do{
+            try viewContext.save()
+            presentationMode.wrappedValue.dismiss()
+        }catch{
+            print("error:\(error)")
         }
-        currentEntity.setValue(stringValue, forKey: "name")
     }
 }
 
@@ -82,40 +75,30 @@ extension EntityEditor{
 extension EntityEditor{
     /// Initializer restricted on the Init not in the extension.
     init(entity:Author) where T == Author{
+        self.entity = entity
         self._stringValue = State(initialValue: entity.unwrappedName)
-        self.currentEntity = entity
-        self.textFieldTitle = "Enter author"
     }
     
     /// Initializer restricted on the Init not in the extension.
     init(entity:Theme) where T == Theme{
+        self.entity = entity
         self._stringValue = State(initialValue: entity.unwrappedName)
-        self.currentEntity = entity
-        self.textFieldTitle = "Enter topic"
     }
     
     /// Initializer restricted on the Init not in the extension.
     init(entity:Tag) where T == Tag{
+        self.entity = entity
         self._stringValue = State(initialValue: entity.unwrappedName)
-        self.currentEntity = entity
-        self.textFieldTitle = "Enter tag"
-    }
-    
-    /// inits to create a new Tag becasue no imlenentation exists for other types
-    init() where T == Tag{
-        self.textFieldTitle = "Tag name"
-        self.viewTitle = "New Tag"
     }
 }
 
+
 #Preview{
-    
     let author = PersistenceController.previewQuotes[0].author!
     return EntityEditor(entity: author)
 }
 
 #Preview{
-    
     let author = PersistenceController.previewQuotes[0].author!
     return EntityEditor(entity: author)
 }

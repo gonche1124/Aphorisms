@@ -41,17 +41,17 @@ struct PersistenceController {
         
         
         //Load Dummy dataset from AZQuotes100
-          let Azquotes100 = Importer().decodeLocalQuotesTEST("AZQuotes100Preview")
+        let Azquotes100 = Importer(context: viewContext).decodeLocalQuotesTEST("AZQuotes100Preview")
           for quote in Azquotes100{
               _ = Quote(fromStruct: quote, in: viewContext)
           }
           
           //Load dummyquotes from WSQuotes100
-          let Wsquotes100 = Importer().decodeLocalQuotesTEST("WSQuotes100Preview")
+        let Wsquotes100 = Importer(context: viewContext).decodeLocalQuotesTEST("WSQuotes100Preview")
           for quote in Wsquotes100{
               _ = Quote(fromStruct: quote, in: viewContext)
           }
-         Importer().mergeDuplicates(in: viewContext)
+        Importer(context: viewContext).mergeDuplicates(in: viewContext)
          //await Importer().importLocalJSON("WSQuotes100Preview", using: viewContext)
         
         do{

@@ -7,6 +7,7 @@
 
 import Foundation
 import CoreData
+import SwiftUI
 
 extension NSManagedObjectContext{
     
@@ -45,6 +46,37 @@ extension NSManagedObjectContext{
         return total
     }
     
+    /// totat quotes that are favorite
+    var totalFavorites:Int {
+        let fr = Quote.fetchRequest()
+        fr.predicate = NSPredicate(format: "favorite == true")
+        guard let total = try? self.count(for: fr) else {
+            return 0
+        }
+        return total
+    }
+    
+    /// counts the number of quotes with a given predicate
+    ///  Number should be 0 or 1
+    func countQuotes(predicate:NSPredicate)->Int{
+        let fr = Quote.fetchRequest()
+        fr.predicate = predicate
+        guard let total = try? self.count(for: fr) else {
+            return 0
+        }
+        return total
+    }
+    
+    /// Counts the number of entities with a given name
+    func count<T>(for: T.Type, withname name:String)->Int where T:NSManagedObject{
+        let fr = T.fetchRequest()
+        fr.predicate = NSPredicate(format: "name == %@", name)
+        guard let total = try? self.count(for: fr) else {
+            return 0
+        }
+        return total
+    }
+    
     /// Only performs a save if there are changes to commit.
    /// - Returns: `true` if a save was needed. Otherwise, `false`.
    @discardableResult public func saveIfNeeded() throws -> Bool {
@@ -52,9 +84,21 @@ extension NSManagedObjectContext{
        try save()
        return true
    }
-    
-    
 }
+
+// TODO: move elswhere
+private struct CountMOC: EnvironmentKey {
+    static let defaultValue: NSManagedObjectContext = NSManagedObjectContext(concurrencyType: .privateQueueConcurrencyType)
+}
+
+extension EnvironmentValues {
+    var countMOC: NSManagedObjectContext {
+        get { self[CountMOC.self] }
+        set { self[CountMOC.self] = newValue }
+    }
+}
+
+
 
 
 

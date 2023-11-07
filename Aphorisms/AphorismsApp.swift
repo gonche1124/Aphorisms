@@ -11,7 +11,7 @@ import SwiftUI
 struct AphorismsApp: App {
     
     @StateObject var updatter:EntitiesUpdatter = EntitiesUpdatter()
-    @StateObject var importer:Importer = Importer()
+    @StateObject var importer:Importer = Importer(context: PersistenceController.shared.container.newBackgroundContext())
     
     let persistenceController = PersistenceController.shared
     
@@ -39,7 +39,7 @@ struct AphorismsApp: App {
     func loadDemoQuotes(){
         //background context
         let backgroundContext = persistenceController.container.newBackgroundContext()
-        let io = Importer()
+        let io = Importer(context: backgroundContext)
         Task{
             do{
                 try await io.importLocalJSON("AZQuotes100", using: backgroundContext)
