@@ -20,11 +20,14 @@ struct QuoteActionToolbar<T: Transferable>: ToolbarContent {
     var body: some ToolbarContent {
         ToolbarItemGroup{
             #if os(macOS)
-            baseSetAction
+            Button(action: { editingAction() }, label: { Label.editLabel })
+            ShareLink(item: shareItem, preview: SharePreview("test"))
             Button(role: .destructive, action: { deleteAction() }, label: { Label.deleteLabel})
             #elseif os(iOS)
             Menu(content: {
-                baseSetAction
+                Button(action: { editingAction() }, label: { Label.editLabel })
+                Button(action: { favoriteAction() }, label: { Label.loveLabel })
+                ShareLink(item: shareItem, preview: SharePreview("test"))
                 Divider()
                 Button(role: .destructive, action: { deleteAction() }, label: { Label.deleteLabel})
             }, label: {
@@ -38,7 +41,7 @@ struct QuoteActionToolbar<T: Transferable>: ToolbarContent {
     @ViewBuilder
     var baseSetAction:some View{
             Button(action: { editingAction() }, label: { Label.editLabel })
-            Button(action: { favoriteAction() }, label: { Label.loveLabel })
+            //Button(action: { favoriteAction() }, label: { Label.loveLabel })
             ShareLink(item: shareItem, preview: SharePreview("test"))
     }
 }

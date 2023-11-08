@@ -1,15 +1,6 @@
 {
   "pins" : [
     {
-      "identity" : "gonchelibrary",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/gonche1124/GoncheLibrary",
-      "state" : {
-        "revision" : "ec02d69dcd5e84b47990659af6ddef326bb94e69",
-        "version" : "1.0.5"
-      }
-    },
-    {
       "identity" : "swift-algorithms",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-algorithms.git",

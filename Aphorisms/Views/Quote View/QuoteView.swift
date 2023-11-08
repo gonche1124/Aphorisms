@@ -62,8 +62,16 @@ struct QuoteView: View {
     /// View that includes the heart and the Theme name
     var topView: some View{
         HStack{
-            Image(systemName: (quote.favorite ? "heart.fill" : "heart"))
-                .imageScale(.large)
+            Button(action: toggleFavorite, label: {
+                Image(systemName: (quote.favorite ? "heart.fill" : "heart"))
+                    .imageScale(.large)
+                    .if(quote.favorite){
+                        $0.foregroundStyle(Color.red)
+                    }
+            })
+            .buttonStyle(.borderless)
+            
+                
             Spacer()
             Text(quote.themesArray.map{$0.unwrappedName}.formatted(.listWrapped2(3)))
                 .textCase(.uppercase)

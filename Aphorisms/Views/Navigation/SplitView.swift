@@ -13,6 +13,7 @@ struct SplitView: View {
     //Environment objects
     @EnvironmentObject var importer: Importer
     @EnvironmentObject var updatter: EntitiesUpdatter
+    @Environment(\.managedObjectContext) var context:NSManagedObjectContext
     
     @State var selection:NavItem? //= .AllQuotes
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
@@ -21,6 +22,7 @@ struct SplitView: View {
         
         NavigationSplitView(columnVisibility: $columnVisibility){
             SidebarView(currentSelection: $selection)
+                .navigationSplitViewColumnWidth(min: 100, ideal: 200, max: 300)
         } detail: {
             StackView(selectedSideItem: $selection)
         }
@@ -42,18 +44,19 @@ struct SplitView: View {
                 EntityEditor(entity: topic)
             }
         })
-        .confirmationDialog("Delete data?", isPresented: $updatter.test, titleVisibility: .visible) {
+        .confirmationDialog("Delete data?", isPresented: $updatter.test, titleVisibility: .visible, presenting: updatter.deleteEntity) { item in
             
-            Button("Yes, delete it all", role: .destructive, action: {})
+            Button("Delete", role: .destructive, action: {
+                context.delete(item.object)
+                try? context.saveIfNeeded()
+              
+            })
                 .keyboardShortcut(.defaultAction)
             
-            // This is an additional action made available to users.
-               Button("Delete but keep my settings", action: {})
-            
             // This button overrides the default Cancel button.
-            Button("I changed my mind", role: .cancel, action: {})
-        }message: {
-            Text("Proceed with caution! This action is permanent and cannot be reverted.")
+            Button("Cancel", role: .cancel, action: {})
+        }message: { item in 
+            Text("Are you sure you want to delete the selected \(item.description)")
         }
       
     }
@@ -63,13 +66,13 @@ struct SplitView: View {
 // MARK: - Preview
 #Preview {
     
-    let moc = PersistenceController.preview.container
-    @StateObject var importer = Importer(context:moc.newBackgroundContext())
+    let moc = PersistenceController.preview.container.viewContext
+    @StateObject var importer = Importer(context:PersistenceController.preview.container.newBackgroundContext())
     @StateObject var updater = EntitiesUpdatter()
     
     return
             SplitView(selection: .AllQuotes)
-        .environment(\.managedObjectContext, moc.viewContext)
+                .environment(\.managedObjectContext, moc)
                 .environmentObject(updater)
                 .environmentObject(importer)
                 
