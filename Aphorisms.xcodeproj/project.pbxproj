@@ -225,12 +225,10 @@
 		8ABE7D532AE6FF9C0048F2DD /* Data */ = {
 			isa = PBXGroup;
 			children = (
-				8AD1D18F2AF2379400A7A28C /* Shared */,
+				8AD1D18F2AF2379400A7A28C /* Shared Models */,
 				8AD8C52F2AF05352003F7804 /* Support */,
-				8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */,
 				8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */,
 				8AC72FA52A40212F00893962 /* MultiEdit.swift */,
-				8A48B48F29E39C7000EF949F /* NavigationElement.swift */,
 				8AAC4F3029FEFF6D000D172A /* EntitiesStruct.swift */,
 				8ABEA4762A184DF100DEEBB4 /* Core Data */,
 				8AF94FF52AF71AE800B8E82A /* EntitiesUpdater.swift */,
@@ -358,13 +356,13 @@
 			path = Styles;
 			sourceTree = "<group>";
 		};
-		8AD1D18F2AF2379400A7A28C /* Shared */ = {
+		8AD1D18F2AF2379400A7A28C /* Shared Models */ = {
 			isa = PBXGroup;
 			children = (
 				8AA070FB2A10B0EE00D6A70C /* ImporterExporter.swift */,
 				8AD1D1902AF237C300A7A28C /* ModelRules.swift */,
 			);
-			path = Shared;
+			path = "Shared Models";
 			sourceTree = "<group>";
 		};
 		8AD8C5202AEEE7F2003F7804 /* Generic list */ = {
@@ -379,7 +377,9 @@
 		8AD8C52F2AF05352003F7804 /* Support */ = {
 			isa = PBXGroup;
 			children = (
+				8A48B48F29E39C7000EF949F /* NavigationElement.swift */,
 				8AD8C51E2AEEDFEE003F7804 /* MultiselectConfig.swift */,
+				8AE6171729E7D31F004FF3BC /* SideBarLabel.swift */,
 				8AD8C52D2AF05322003F7804 /* EditType.swift */,
 			);
 			path = Support;
