@@ -37,15 +37,15 @@ struct SidebarView: View {
     @Binding var currentSelection:NavItem?
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.countMOC) private var countContext
+    @EnvironmentObject var updatter: EntitiesUpdatter
     
-    //@Environment(\.openWindow) var openWindow //Update to SettingsLink (MacOS 14 BETA)
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var tags:FetchedResults<Tag>
     
-    @State private var isNewTagPresented = false
+   // @State private var isNewTagPresented = false
     
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    
 
     
     var body: some View {
@@ -85,9 +85,7 @@ struct SidebarView: View {
                             .badge(Int(tag.totalQuotes))
                     }
                     .contextMenu{
-                        Button(action: {
-                            updatter.updateTag = tag
-                        }, label: { Label.editLabel })
+                        EntityContextMenu(actionItem:.tag(tag))
                     }
                 }
             }

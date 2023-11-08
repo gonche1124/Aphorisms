@@ -19,6 +19,7 @@
 		8A48B49029E39C7000EF949F /* NavigationElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B48F29E39C7000EF949F /* NavigationElement.swift */; };
 		8A5C189C2A021054004DE634 /* GoncheLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = 8A5C189B2A021054004DE634 /* GoncheLibrary */; };
 		8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */; };
+		8A5C60322AFA13F900AFB602 /* EntityContextMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5C60312AFA13F900AFB602 /* EntityContextMenu.swift */; };
 		8A5FC9692A0E03FB006F5E24 /* Model.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 8A5FC9672A0E03FB006F5E24 /* Model.xcdatamodeld */; };
 		8A5FC98B2A0E12BA006F5E24 /* Persistance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */; };
 		8A9254272A0742C9006B2BE2 /* QuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9254262A0742C9006B2BE2 /* QuoteView.swift */; };
@@ -82,6 +83,7 @@
 		8A48B48B29DE99ED00EF949F /* TopicList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicList.swift; sourceTree = "<group>"; };
 		8A48B48F29E39C7000EF949F /* NavigationElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationElement.swift; sourceTree = "<group>"; };
 		8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationTwoLineTitle.swift; sourceTree = "<group>"; };
+		8A5C60312AFA13F900AFB602 /* EntityContextMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityContextMenu.swift; sourceTree = "<group>"; };
 		8A5FC9682A0E03FB006F5E24 /* Model.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Model.xcdatamodel; sourceTree = "<group>"; };
 		8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistance.swift; sourceTree = "<group>"; };
 		8A9254262A0742C9006B2BE2 /* QuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteView.swift; sourceTree = "<group>"; };
@@ -210,7 +212,7 @@
 				8ABE7D5B2AE87B4F0048F2DD /* Shared */,
 				8ABE7D5A2AE87AE80048F2DD /* Title */,
 				8ABE7D582AE7750B0048F2DD /* Quote View */,
-				8ABE7D572AE7738E0048F2DD /* Toolbar */,
+				8ABE7D572AE7738E0048F2DD /* Toolbar and Menu */,
 				8ABE7D562AE76D210048F2DD /* Multiselect */,
 				8ABE7D552AE736F50048F2DD /* Editors */,
 				8ABE7D542AE731AF0048F2DD /* Navigation */,
@@ -266,13 +268,14 @@
 			path = Multiselect;
 			sourceTree = "<group>";
 		};
-		8ABE7D572AE7738E0048F2DD /* Toolbar */ = {
+		8ABE7D572AE7738E0048F2DD /* Toolbar and Menu */ = {
 			isa = PBXGroup;
 			children = (
 				8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */,
 				8AF94FF32AF4BDA400B8E82A /* QuoteActionToolbar.swift */,
+				8A5C60312AFA13F900AFB602 /* EntityContextMenu.swift */,
 			);
-			path = Toolbar;
+			path = "Toolbar and Menu";
 			sourceTree = "<group>";
 		};
 		8ABE7D582AE7750B0048F2DD /* Quote View */ = {
@@ -511,6 +514,7 @@
 				8AD8C52A2AEF8A14003F7804 /* TagSelection.swift in Sources */,
 				8AAC4F2F29FDFC82000D172A /* Utilities.swift in Sources */,
 				8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */,
+				8A5C60322AFA13F900AFB602 /* EntityContextMenu.swift in Sources */,
 				8AA6A2F829F8F04A00CF20A0 /* AddToolBar.swift in Sources */,
 				8AC93A6A2AECBBFF007DE87F /* LabelStyles.swift in Sources */,
 				8AD8C5362AF0D242003F7804 /* QuoteAuthorLabel.swift in Sources */,

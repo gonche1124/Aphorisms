@@ -26,8 +26,7 @@ struct AuthorList: View {
                     
                     RelationshipCell(author: author)
                         .contextMenu{
-                            Button(action: {updatter.updateEntity = .author(author)}, label: {Label.editLabel})
-                            Button(action: {updatter.deleteEntity = .author(author)}, label: {Label.deleteLabel})
+                            EntityContextMenu(actionItem: .author(author))
                         }
                 }
             }

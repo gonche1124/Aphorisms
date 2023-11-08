@@ -40,6 +40,7 @@ struct EntityEditor<T:NSManagedObject & Identifiable>: View{
                     Text(infoMessage)
                         .font(.footnote)
                         .foregroundColor(.yellow)
+                        .transition(.opacity)
                         
                 }
             }

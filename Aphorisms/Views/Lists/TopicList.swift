@@ -30,8 +30,7 @@ struct TopicList: View {
                         Text(theme.authorList.map{$0.unwrappedName}.formatted(.listWrapped2(5)))
                     }
                 }.contextMenu{
-                    Button(action: {updatter.updateEntity = .topic(theme)}, label: {Label.editLabel})
-                    Button(action: {updatter.deleteEntity = .topic(theme)}, label: {Label.deleteLabel})
+                    EntityContextMenu(actionItem: .topic(theme))
                 }
             }
         }
