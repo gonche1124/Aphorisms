@@ -31,23 +31,21 @@ struct QuoteList: View {
     var body: some View {
         List{
             ForEach(quotes){ item in
-                NavigationLink(value: item){
+                
+                ZStack{
+                    NavigationLink("", value: item)
+                        .opacity(0.0)
+                        .buttonStyle(PlainButtonStyle())
+                    
                     VStack{
                         QuoteAuthorLabel(quote: item)
                             .frame(maxWidth: .infinity)
                     }
                     .padding()
-                    .contextMenu{
-                            
-                            Button(action: {
-                                updatter.updateEntity = .quote(item)
-                            }, label: {Label.editLabel})
-                            
-                            Button(action: {
-                                updatter.deleteEntity = .quote(item)
-                            }, label: {Label.deleteLabel})
-                            Button(action: {item.favorite.toggle()}, label: {Label.favoritesLabel})
-                        }
+                }
+                .contextMenu{
+                    Button(action: {item.favorite.toggle()}, label: {Label.favoritesLabel})
+                    QuoteActions(quote: item)
                 }
             }
         }

@@ -49,14 +49,19 @@ struct QuoteView: View {
             view.background(Color.white)
         }
         .toolbar{
-            QuoteActionToolbar(editing: { updatter.updateEntity = .quote(quote)},
-                               favorite:  toggleFavorite ,
-                               sharing: URL(string: quote.quoteStruct.quoteText) ?? URL(string: "a")!,
-                               deleting: {updatter.deleteEntity = .quote(quote)})
+            ToolbarItemGroup{
+                #if os(macOS)
+                QuoteActions(quote: quote)
+                #elseif os(iOS)
+                Menu(content: {
+                    QuoteActions(quote: quote)
+                }, label: {
+                    Label.moreActions
+                })
+                .menuStyle(.borderlessButton)
+                #endif
+            }
         }
-        
-   
-        
     }
     
     /// View that includes the heart and the Theme name
@@ -73,7 +78,7 @@ struct QuoteView: View {
             
                 
             Spacer()
-            Text(quote.themesArray.map{$0.unwrappedName}.formatted(.listWrapped2(3)))
+            Text(quote.sortedThemes.map{$0.unwrappedName}.formatted(.listWrapped2(3)))
                 .textCase(.uppercase)
                 .bold()
                 .foregroundColor(.teal)

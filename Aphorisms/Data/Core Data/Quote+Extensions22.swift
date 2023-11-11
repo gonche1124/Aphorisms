@@ -37,14 +37,24 @@ extension Quote{
         author?.unwrappedName ?? ""
     }
     
-    //Cannot convert value of type 'Binding<NSSet?>' to expected argument type 'Binding<Set<Theme>>'
+    // MARK: - Bindables
     
+    //Cannot convert value of type 'Binding<NSSet?>' to expected argument type 'Binding<Set<Theme>>'
     var themesSet:Set<Theme>{
         get{
             themes as? Set<Theme> ?? Set<Theme>()
         }
         set{
             self.themes = newValue as NSSet
+        }
+    }
+    
+    var tagSet:Set<Tag>{
+        get{
+            tags as? Set<Tag> ?? Set<Tag>()
+        }
+        set{
+            self.tags = newValue as NSSet
         }
     }
     
@@ -56,13 +66,19 @@ extension Quote{
         return Array(tags as? Set<Tag> ?? [])
     }
     
+    var themesArray:[Theme]{
+        return Array(themes as? Set<Theme> ?? [])
+    }
+    
     var sortedArray:[Tag]{
         return tagArray.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal}
     }
     
-    var themesArray:[Theme]{
-        return Array(themes as? Set<Theme> ?? [])
+    var sortedThemes:[Theme]{
+        return themesArray.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal}
     }
+    
+   
     
     /// Initializer from a strut.
     convenience init(fromStruct:QuoteStruct, in context:NSManagedObjectContext){

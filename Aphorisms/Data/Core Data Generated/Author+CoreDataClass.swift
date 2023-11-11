@@ -39,9 +39,6 @@ public class Author: NSManagedObject, Codable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
     }
-    
-    
-
 }
 
 //convenience init(fromStruct:AuthorStruct, in context:NSManagedObjectContext) {

@@ -37,7 +37,7 @@ struct TagPicker: View {
         })
         #if os(macOS)
         .popover(isPresented: $isPresenting){
-            AuthorSelection(selectedAuthor: $quote.author)
+            TagSelection(selectedItems: $quote.tagSet)
                 .frame(width: 350, height: 400)
         }
         #endif

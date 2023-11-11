@@ -44,7 +44,9 @@ struct SelectableList<T:NSManagedObject & Unwrappable, Content:View>:View {
     /// Action executed when single selection is allowed
     func singleItemAction(_ item:T){
         if !selectedItems.contains(item){
-            selectedItems.removeFirst()
+            if !selectedItems.isEmpty {
+                selectedItems.removeFirst()
+            }
             selectedItems.insert(item)
         }
     }

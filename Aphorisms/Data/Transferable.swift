@@ -20,7 +20,7 @@ import CoreData
 //}
 
 extension UTType{
-    static var quote = UTType(exportedAs:"")
+    static var quote = UTType(exportedAs:"com.gonche.aphorisms.quote")
 }
 
 //used for mpc
@@ -32,30 +32,34 @@ enum DecoderConfigurationError: Error {
   case missingManagedObjectContext
 }
 
-//class Author: NSManagedObject, Decodable{
-//    
-//    required convenience public init(from decoder: Decoder) throws {
-//
-//        //no context
-//        guard let context = decoder.userInfo[CodingUserInfoKey.managedObjectContext] as? NSManagedObjectContext else {
-//              throw DecoderConfigurationError.missingManagedObjectContext
+extension Quote : Transferable{
+    static public var transferRepresentation: some TransferRepresentation{
+     
+        //
+//        DataRepresentation(exportedContentType: .plainText){ log in
+//            log
 //        }
-//        
-//        let container = try decoder.container(keyedBy: CodingK)
-//        
-//        self.init(context: context)
-//        self.name =
-//        
-//        
-//    }
-//    
-//    
-//}
-//
-//extension Author:Encodable{
-//    public func encode(to encoder: Encoder) throws {
-//        <#code#>
-//    }
-//    
-//    
-//}
+//        DataRepresentation(exportedContentType: .commaSeparatedText){ archive in
+//            try archive.testCSV()
+//        }
+        CodableRepresentation(contentType: .quote)
+//        ProxyRepresentation(exporting: { item in
+//            item.unwrappedQuoteText + " \nby " + item.unwrappedAuthorName
+//        })
+        
+        
+        
+        CodableRepresentation(contentType: .plainText) // sing;e text with everything attributewise
+        //ProxyRepresentation(exporting: \.text)
+//        FileRepresentation(
+//            contentType: .utf8PlainText,
+//            exporting: { note in SentTransferredFile(note.url) },
+//            importing: { received in
+//                let destination = URL(fileURLWithPath: <# ... #>)
+//                try FileManager.default.copyItem(at: received.file, to: destination)
+//                return Self.init(url: destination) })
+//        }
+        
+    }
+          
+}

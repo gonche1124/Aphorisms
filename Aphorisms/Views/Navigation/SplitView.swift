@@ -32,7 +32,7 @@ struct SplitView: View {
                     .progressViewStyle(ToolbarProgressStyle(importer.progressStatus.isDetermined))
             }
         }
-        .sheet(item: $updatter.updateEntity, onDismiss: {print("dismissed bye")}, content: { item in
+        .sheet(item: $updatter.updateEntity, onDismiss: onDismiss){ item in
             switch item{
             case let .author(author):
                 EntityEditor(entity: author)
@@ -43,7 +43,7 @@ struct SplitView: View {
             case let .topic(topic):
                 EntityEditor(entity: topic)
             }
-        })
+        }
         .confirmationDialog("Delete data?", isPresented: $updatter.test, titleVisibility: .visible, presenting: updatter.deleteEntity) { item in
             
             Button("Delete", role: .destructive, action: {
@@ -59,6 +59,11 @@ struct SplitView: View {
             Text("Are you sure you want to delete the selected \(item.description)")
         }
       
+    }
+    
+    ///rollback unsaved changes
+    func onDismiss(){
+        context.rollback()
     }
 }
 

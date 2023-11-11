@@ -19,7 +19,7 @@ struct ModifyQuote: View {
     
     @ObservedObject var quote:Quote
     
-    var viewType:EditType = .edit
+    var viewType:EditType = .edit // helps set up the right titles
     
     var body: some View {
         NavigationStack{
@@ -27,6 +27,7 @@ struct ModifyQuote: View {
                 Section("Quoteee"){
                     TextField("Quote", text: $quote.editableQuoteText, prompt: Text("type the quote"), axis: .vertical)
                         .lineLimit(6, reservesSpace: true)
+                        
                
                     Toggle("Favorite", isOn: $quote.favorite)
                 }
@@ -47,18 +48,17 @@ struct ModifyQuote: View {
                 })
             }
             .padding()
+            #if os(macOS)
             .frame(width:400, height:300)
+            #endif
             .navigationTitle(viewType.windowTitle)
             .interactiveDismissDisabled(true)
             .toolbar{
                 ToolbarItem(placement: .primaryAction){
-                    Button(viewType.buttonTitle){
-                        print("save")
-                    }
-                    .disabled(!quote.saveable)
+                    Button(viewType.buttonTitle, action: saveOrCreate)
+                        .disabled(!quote.saveable)
                 }
                 ToolbarItem(placement: .cancellationAction){
-                    //Button(action: {presentationMode.wrappedValue.dismiss()}, label: {Button.})
                     Button("Cancel"){presentationMode.wrappedValue.dismiss()}
                 }
             }
@@ -71,41 +71,27 @@ struct ModifyQuote: View {
     /// Themes Footer
     var themesFooter:String{
         let topics = quote.themesArray.map{$0.unwrappedName}
-        if topics.isEmpty || topics.count == 0 {
-            return ""
-        }
-        return topics.formatted(.listWrapped2(3))
+        return topics.isEmpty ? "" : topics.formatted(.listWrapped2(3))
     }
     
     /// Tags Footer
     var tagsFooter:String{
         let tags = quote.tagArray.map{$0.unwrappedName}
-        if tags.isEmpty || tags.count == 0 {
-            return ""
-        }
-        return tags.formatted(.listWrapped2(3))
-    }
-    
-    /// Dismiss action
-    func onDismiss(){
-        print("think through")
-        if self.viewType == .new {
-            
-        }else {
-            
-        }
+        return tags.isEmpty ? "" : tags.formatted(.listWrapped2(3))
     }
     
     /// onSave or onCreate action
-    func onSaveOrCreate(){
+    func saveOrCreate(){
         do{
             try? viewContext.save()
+            presentationMode.wrappedValue.dismiss()
         }catch{
             print("Could not save the changes")
         }
     }
 }
 
+/// custom initializer
 extension ModifyQuote{
     init(_ quote:Quote, intent: EditType = .edit){
         self.quote = quote

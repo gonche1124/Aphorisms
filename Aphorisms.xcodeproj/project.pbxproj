@@ -29,6 +29,7 @@
 		8A73362D2AFB73A6000DD7CD /* Tag+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7336252AFB73A6000DD7CD /* Tag+CoreDataClass.swift */; };
 		8A73362E2AFB73A6000DD7CD /* Tag+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7336262AFB73A6000DD7CD /* Tag+CoreDataProperties.swift */; };
 		8A7336302AFB7607000DD7CD /* Model.xcdatamodeld in Resources */ = {isa = PBXBuildFile; fileRef = 8A5FC9672A0E03FB006F5E24 /* Model.xcdatamodeld */; };
+		8A7336332AFE0F85000DD7CD /* QuoteActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7336322AFE0F85000DD7CD /* QuoteActions.swift */; };
 		8A9254272A0742C9006B2BE2 /* QuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A9254262A0742C9006B2BE2 /* QuoteView.swift */; };
 		8AA070FA2A10A59400D6A70C /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = 8AA070F92A10A59400D6A70C /* Algorithms */; };
 		8AA070FC2A10B0EE00D6A70C /* ImporterExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA070FB2A10B0EE00D6A70C /* ImporterExporter.swift */; };
@@ -102,6 +103,8 @@
 		8A7336242AFB73A6000DD7CD /* Quote+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Quote+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		8A7336252AFB73A6000DD7CD /* Tag+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tag+CoreDataClass.swift"; sourceTree = "<group>"; };
 		8A7336262AFB73A6000DD7CD /* Tag+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tag+CoreDataProperties.swift"; sourceTree = "<group>"; };
+		8A7336312AFCB3E5000DD7CD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8A7336322AFE0F85000DD7CD /* QuoteActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteActions.swift; sourceTree = "<group>"; };
 		8A9254262A0742C9006B2BE2 /* QuoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteView.swift; sourceTree = "<group>"; };
 		8AA070FB2A10B0EE00D6A70C /* ImporterExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImporterExporter.swift; sourceTree = "<group>"; };
 		8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddToolBar.swift; sourceTree = "<group>"; };
@@ -188,6 +191,7 @@
 		8A48B47329DE845600EF949F /* Aphorisms */ = {
 			isa = PBXGroup;
 			children = (
+				8A7336312AFCB3E5000DD7CD /* Info.plist */,
 				8AD8C5302AF06A59003F7804 /* Shared */,
 				8ABE7D532AE6FF9C0048F2DD /* Data */,
 				8A48B47429DE845600EF949F /* AphorismsApp.swift */,
@@ -288,6 +292,7 @@
 				8AA6A2F729F8F04A00CF20A0 /* AddToolBar.swift */,
 				8AF94FF32AF4BDA400B8E82A /* QuoteActionToolbar.swift */,
 				8A5C60312AFA13F900AFB602 /* EntityContextMenu.swift */,
+				8A7336322AFE0F85000DD7CD /* QuoteActions.swift */,
 			);
 			path = "Toolbar and Menu";
 			sourceTree = "<group>";
@@ -510,6 +515,7 @@
 				8AD8C51F2AEEDFEE003F7804 /* MultiselectConfig.swift in Sources */,
 				8AD8C52E2AF05323003F7804 /* EditType.swift in Sources */,
 				8AC93A642AEB4E02007DE87F /* ThemePicker.swift in Sources */,
+				8A7336332AFE0F85000DD7CD /* QuoteActions.swift in Sources */,
 				8AA070FC2A10B0EE00D6A70C /* ImporterExporter.swift in Sources */,
 				8ABEA4872A21B32200DEEBB4 /* CoreData+protocols.swift in Sources */,
 				8A48B47729DE845600EF949F /* SplitView.swift in Sources */,
@@ -703,6 +709,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Aphorisms/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -743,6 +750,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Aphorisms/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
