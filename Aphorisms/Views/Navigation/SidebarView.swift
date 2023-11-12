@@ -95,10 +95,8 @@ struct SidebarView: View {
         }
         
         
-        #if os(iOS)
-        .listStyle(.insetGrouped)
-        #endif
-        
+
+        .listStyle(.sidebar)
         .toolbar{
             ToolbarItem(placement: .primaryAction){
                 #if os(macOS)

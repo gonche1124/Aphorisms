@@ -17,12 +17,15 @@ struct SplitView: View {
     
     @State var selection:NavItem? //= .AllQuotes
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
-        
+    
+    @State var searchString: String = ""
+    
     var body: some View {
         
         NavigationSplitView(columnVisibility: $columnVisibility){
-            SidebarView(currentSelection: $selection)
-                .navigationSplitViewColumnWidth(min: 100, ideal: 200, max: 300)
+            SidebarView(currentSelection: $selection) 
+                .navigationSplitViewColumnWidth(min: 150, ideal: 250, max: 450)
+                //.searchable(text: $searchString, placement: .sidebar, prompt: Text("search.."))
         } detail: {
             StackView(selectedSideItem: $selection)
         }
@@ -32,6 +35,9 @@ struct SplitView: View {
                     .progressViewStyle(ToolbarProgressStyle(importer.progressStatus.isDetermined))
             }
         }
+        .searchable(text: $searchString, placement: .sidebar, prompt: Text("search.."))
+
+//        .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: Text("search.."))
         .sheet(item: $updatter.updateEntity, onDismiss: onDismiss){ item in
             switch item{
             case let .author(author):

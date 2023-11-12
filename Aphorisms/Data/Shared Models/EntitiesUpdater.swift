@@ -34,26 +34,26 @@ class EntitiesUpdatter:ObservableObject{
         var description:String{
             switch self {
             case .quote(_):
-                return "Quote"
+                 "Quote"
             case .author(_):
-                return "Author"
+                 "Author"
             case .tag(_):
-                return "Tag"
+                 "Tag"
             case .topic(_):
-                return "Topic"
+                 "Topic"
             }
         }
         
         var object:NSManagedObject{
             switch self {
             case .quote(let quote):
-                return quote
+                 quote
             case .author(let author):
-                return author
+                 author
             case .tag(let tag):
-                return tag
+                 tag
             case .topic(let theme):
-                return theme
+                 theme
             }
         }
         

@@ -21,19 +21,35 @@ struct AuthorList: View {
     
     var body: some View {
         List{
+            
+            //Information View
+            #if os(iOS)
+            Text(subtitleString)
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .listRowSeparator(.hidden)
+            #endif
+            
+            //All Authors
             ForEach(authors){ author in
                 NavigationLink(value: author){
-                    
-                    RelationshipCell(author: author)
+                    RelationshipRow(coreEntity: author)
                         .contextMenu{
                             EntityContextMenu(actionItem: .author(author))
                         }
                 }
             }
         }
-        .searchable(text: $searchString, prompt: "Search for Author")
+        .listStyle(.plain)
+        .navigationTitle("Authors")
+        #if os(iOS)
+        .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: "Find in Authors")
+        #else
+        .navigationSubtitle(subtitleString)
+        #endif
         .onChange(of: searchString, perform: updatePredicate)
-        .responsiveNavigationTitle("Authors", subtitle: subtitleString)
+        //.responsiveNavigationTitle("Themes", subtitle: subtitleString)
+       
 
 
     }

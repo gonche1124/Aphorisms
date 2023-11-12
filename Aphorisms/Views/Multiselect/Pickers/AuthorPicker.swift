@@ -31,17 +31,16 @@ struct AuthorPicker: View {
                     isPresenting.toggle()
                 }
                 }, label: { pickerLabel })
+            .popover(isPresented: $isPresenting){
+                AuthorSelection(selectedAuthor: $quote.author)
+                    .frame(width: 350, height: 400)
+            }
             #endif
 
         }, label: {
             Text("Author")
         })
-        #if os(macOS)
-        .popover(isPresented: $isPresenting){
-            AuthorSelection(selectedAuthor: $quote.author)
-                .frame(width: 350, height: 400)
-        }
-        #endif
+        
     }
     
     /// Text displat in the button for the Theme Selector

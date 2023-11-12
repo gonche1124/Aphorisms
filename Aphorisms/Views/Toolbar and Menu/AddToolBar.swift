@@ -14,12 +14,14 @@ struct AddToolBarButton: View {
     @State private var showingPopover = false
     
     var body: some View {
-        Button(action: { showingPopover.toggle()}){ Label.addQuote}
+        Button(action: {
+            showingPopover.toggle()
+        }){
+            Label.addQuote
+        }
         .sheet(isPresented: $showingPopover, onDismiss: onDismiss){
             let newQuote = Quote(context:viewContext)
             ModifyQuote(newQuote, intent: .new)
-            //EnterQuoteViewStruct()
-                //.frame(height:900)
         }
     }
     

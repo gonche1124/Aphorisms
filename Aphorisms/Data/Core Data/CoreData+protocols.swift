@@ -17,6 +17,11 @@ protocol SmartSearchabale{
     var unwrappedFuzzySearchPrincipal:String {get}
 }
 
+protocol Related{
+    var total:Int {get}
+    var opposite:[String] {get}
+}
+
 
 
 

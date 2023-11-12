@@ -30,18 +30,16 @@ struct ThemePicker: View {
                 withAnimation{
                     isPresenting.toggle()
                 }
-                }, label: { pickerLabel })
+            }, label: {pickerLabel})
+            .popover(isPresented: $isPresenting){
+                ThemeSelection(selectedItems: $quote.themesSet)
+                    .frame(width: 350, height: 400)
+            }
             #endif
 
         }, label: {
             Text("Theme")
         })
-        #if os(macOS)
-        .popover(isPresented: $isPresenting){
-            ThemeSelection(selectedItems: $quote.themesSet)
-                .frame(width: 350, height: 400)
-        }
-        #endif
     }
     
     /// Text displat in the button for the Theme Selector
@@ -53,13 +51,12 @@ struct ThemePicker: View {
         return "\(quote.themesArray.count) selected"
     }
     
-    var pickerLabel:AnyView{
-        AnyView(
-            HStack{
-                Spacer()
-                Text(labelTitle)
-            }
-        )
+    
+    var pickerLabel:some View{
+        HStack{
+            Spacer()
+            Text(labelTitle)
+        }
     }
 }
 

@@ -16,13 +16,13 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     /// CustomStringConvertible conformance
     var description: String {
         switch self {
-        case .AllQuotes: return "Quotes"
-        case .Authors: return "Authors"
-        case .Themes: return "Themes"
-        case .Favorites: return "Favorites"
-        case .tag:return "Tags"
+        case .AllQuotes:  "Quotes"
+        case .Authors:  "Authors"
+        case .Themes:  "Themes"
+        case .Favorites:  "Favorites"
+        case .tag: "Tags"
         default:
-            return "TBD"
+             "TBD"
         }
     }
     
@@ -42,15 +42,15 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     var entity:NSEntityDescription{
         switch self {
         case .AllQuotes, .Favorites:
-            return Quote.entity()
+             Quote.entity()
         case .Authors:
-            return Author.entity()
+             Author.entity()
         case .Themes:
-            return Theme.entity()
+             Theme.entity()
         case .tag:
-            return Tag.entity()
+             Tag.entity()
         default:
-            return NSManagedObject.entity()
+             NSManagedObject.entity()
         }
     }
 }

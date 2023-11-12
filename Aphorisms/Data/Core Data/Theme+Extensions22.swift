@@ -49,3 +49,13 @@ extension Theme:Unwrappable{
         unwrappedName
     }
 }
+
+extension Theme : Related {
+    var total: Int {
+        Int(self.totalQuotes)
+    }
+    
+    var opposite: [String] {
+        self.authorList.map{$0.unwrappedName}
+    }
+}

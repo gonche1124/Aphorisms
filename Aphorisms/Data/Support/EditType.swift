@@ -13,19 +13,15 @@ enum EditType{
     
     var windowTitle:String{
         switch self {
-        case .new:
-            return "New Quote"
-        case .edit:
-            return "Edit Quote"
+        case .new: "New Quote"
+        case .edit: "Edit Quote"
         }
     }
     
     var buttonTitle:String{
         switch self {
-        case .new:
-            return "Create"
-        case .edit:
-            return "Update"
+        case .new: "Create"
+        case .edit: "Update"
         }
     }
 }

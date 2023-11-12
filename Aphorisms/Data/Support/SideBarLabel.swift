@@ -23,17 +23,17 @@ extension NavItem: SideBarDisplayable{
     var image: String {
         switch self {
         case .AllQuotes:
-            return "list.bullet"
+             "list.bullet"
         case .Favorites:
-            return "heart.fill"
+             "heart.fill"
         case .Authors:
-            return "person.2"
+             "person.2"
         case .Themes:
-            return "pencil.tip"
+             "pencil.tip"
         case .tag:
-            return "tag"
+             "tag"
         case .FilteredQuotes(_):
-            return "transmission"
+             "transmission"
         }
     }
     

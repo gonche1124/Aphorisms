@@ -36,7 +36,7 @@ struct TagSelection: View {
         }
         .listStyle(.sidebar)
         .searchable(text: $config.searchText, placement: .sidebar, prompt: "search theme")
-        .navigationTitle("Select Themess")
+        .navigationTitle("Select Tags")
     }
 }
 

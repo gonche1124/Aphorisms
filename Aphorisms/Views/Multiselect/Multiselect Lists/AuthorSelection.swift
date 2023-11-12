@@ -46,8 +46,8 @@ struct AuthorSelection: View {
             .padding(.horizontal)
         }
         .listStyle(.sidebar)
-        .searchable(text: $config.searchText, placement: .sidebar, prompt: "search theme")
-        .navigationTitle("Select Themess")
+        .searchable(text: $config.searchText, placement: .sidebar, prompt: "filter author")
+        .navigationTitle("Select Author")
     }
 }
 

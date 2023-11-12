@@ -55,3 +55,15 @@ extension Tag:Unwrappable{
         unwrappedName
     }
 }
+
+extension Tag:Related {
+    var total: Int {
+        Int(self.totalQuotes)
+    }
+    
+    var opposite: [String] {
+        []
+    }
+    
+    
+}

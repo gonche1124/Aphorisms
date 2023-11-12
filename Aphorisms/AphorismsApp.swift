@@ -10,6 +10,8 @@ import SwiftUI
 @main
 struct AphorismsApp: App {
     
+    //TODO: Add App VIEW Model
+    
     @StateObject var updatter:EntitiesUpdatter = EntitiesUpdatter()
     @StateObject var importer:Importer = Importer(context: PersistenceController.shared.container.newBackgroundContext())
     

@@ -52,10 +52,12 @@ extension Author:Unwrappable{
     }
 }
 
-//TODO: Move to framework
-extension String{
+extension Author : Related {
+    var total: Int {
+        Int(self.totalQuotes)
+    }
     
-    var fuzzyString:String{
-        self.folding(options:  [.diacriticInsensitive, .widthInsensitive, .caseInsensitive], locale: .current).replacingOccurrences(of: "[^A-Za-z0-9]+", with: "",options: [.regularExpression])
+    var opposite: [String] {
+        self.themeList.map{$0.unwrappedName}
     }
 }

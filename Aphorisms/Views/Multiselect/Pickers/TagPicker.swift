@@ -20,7 +20,7 @@ struct TagPicker: View {
         LabeledContent(content: {
             #if os(iOS)
             NavigationLink(destination: {
-                AuthorSelection(selectedAuthor: $quote.author)
+                TagSelection(selectedItems: $quote.tagSet)
             }, label: {
                 pickerLabel
             })
@@ -30,22 +30,19 @@ struct TagPicker: View {
                     isPresenting.toggle()
                 }
                 }, label: { pickerLabel })
+            .popover(isPresented: $isPresenting){
+                TagSelection(selectedItems: $quote.tagSet)
+                    .frame(width: 350, height: 400)
+            }
             #endif
 
         }, label: {
             Text("Tags")
         })
-        #if os(macOS)
-        .popover(isPresented: $isPresenting){
-            TagSelection(selectedItems: $quote.tagSet)
-                .frame(width: 350, height: 400)
-        }
-        #endif
     }
     
     /// Text displat in the button for the Theme Selector
     var labelTitle:String{
-        /// No current selection.
         guard !quote.tagArray.isEmpty else {
             return "Add tags"
         }

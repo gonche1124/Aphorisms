@@ -17,14 +17,10 @@ enum AppSettingsType:String{
 extension AppSettingsType{
     var localizedString:LocalizedStringKey{
         switch self {
-        case .home:
-            return "Settings_home"
-        case .appeareance:
-            return "Settings_appeareance"
-        case .utilities:
-            return "Settings_utilities"
-        case .rules:
-            return "settings_rules"
+        case .home: "Settings_home"
+        case .appeareance: "Settings_appeareance"
+        case .utilities: "Settings_utilities"
+        case .rules: "settings_rules"
         }
     }
 }

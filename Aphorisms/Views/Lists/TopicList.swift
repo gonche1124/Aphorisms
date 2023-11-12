@@ -8,6 +8,13 @@
 import SwiftUI
 import CoreData
 
+//In iPad:
+// total displayed songs & play and suffle buttons are in custom top view inside thelist
+//Navigation title used
+
+// In iPhone
+
+
 struct TopicList: View {
     
     @Environment(\.managedObjectContext) var managedObjectContext
@@ -21,22 +28,35 @@ struct TopicList: View {
     
     var body: some View {
         List{
+            
+            //Information View
+            #if os(iOS)
+            Text(subtitleString)
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .listRowSeparator(.hidden)
+            #endif
+            
+            //All Themes
             ForEach(topics){ theme in
                 NavigationLink(value: theme){
-                    LabeledContent{
-                        Text(theme.totalQuotes.formatted(.number))
-                    } label: {
-                        Text(theme.unwrappedName)
-                        Text(theme.authorList.map{$0.unwrappedName}.formatted(.listWrapped2(5)))
-                    }
+                  RelationshipRow(coreEntity: theme)
                 }.contextMenu{
                     EntityContextMenu(actionItem: .topic(theme))
                 }
             }
         }
-        .searchable(text: $searchString, prompt: "Search for Theme")
+        .listStyle(.plain)
+        .navigationTitle("Themes")
+        #if os(iOS)
+        .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: "Find in Themes")
+        //.navigationBarTitleDisplayMode(.inline)
+        #else
+        .navigationSubtitle(subtitleString)
+        #endif
+        
         .onChange(of: searchString, perform: updatePredicate)
-        .responsiveNavigationTitle("Themes", subtitle: subtitleString)
+        //.responsiveNavigationTitle("Themes", subtitle: subtitleString)
         
     }
     

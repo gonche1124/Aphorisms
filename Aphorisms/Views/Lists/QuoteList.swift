@@ -30,6 +30,16 @@ struct QuoteList: View {
     
     var body: some View {
         List{
+            
+            //Information View
+            #if os(iOS)
+            Text(subtitleString)
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .listRowSeparator(.hidden)
+            #endif
+            
+            //All Quotes
             ForEach(quotes){ item in
                 
                 ZStack{
@@ -49,9 +59,17 @@ struct QuoteList: View {
                 }
             }
         }
-        .searchable(text: $searchText, prompt: "Search for Quotes")
+        //.listStyle(.plain)
+        .navigationTitle("Quotes")
+        #if os(iOS)
+        .searchable(text: $searchText, placement: .navigationBarDrawer, prompt: "Find in Quotes")
+        //.navigationBarTitleDisplayMode(.inline)
+        #else
+        .navigationSubtitle(subtitleString)
+        #endif
+        //.searchable(text: $searchText, prompt: "Search for Quotes")
         .onChange(of: searchText, perform: updatePredicate)
-        .responsiveNavigationTitle(title, subtitle: subtitleString)
+        //.responsiveNavigationTitle(title, subtitle: subtitleString)
         
     }
     
