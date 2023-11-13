@@ -8,13 +8,18 @@
 import SwiftUI
 
 struct SettingsAbout: View {
+    
+    var navTitle:String = String(localized: "Settings.About", comment:"Title for the about settings pane")
+    
     var body: some View {
         Text("About")
-            .navigationTitle("About")
+            .navigationTitle(navTitle)
+            
         
     }
 }
 
 #Preview {
     SettingsAbout()
+        .frame(width: 200, height: 200)
 }

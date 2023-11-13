@@ -32,7 +32,7 @@ struct SettingsContainer: View {
                     #endif
                 }
         } detail: {
-            Text("Home")
+            Text("Settings.NoItemSelected", comment:"view showed in the settings container when nothing is selected")
             #if os(macOS)
                 .toolbar(.hidden, for: .windowToolbar)
             #endif

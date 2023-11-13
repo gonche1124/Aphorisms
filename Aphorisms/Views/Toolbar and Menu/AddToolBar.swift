@@ -17,7 +17,9 @@ struct AddToolBarButton: View {
         Button(action: {
             showingPopover.toggle()
         }){
-            Label.addQuote
+            //Label.addQuote
+            Label("add", systemImage: "plus.circle.fill")//
+                .foregroundColor(.accentColor)
         }
         .sheet(isPresented: $showingPopover, onDismiss: onDismiss){
             let newQuote = Quote(context:viewContext)
@@ -36,6 +38,13 @@ struct AddToolBarButton: View {
 //MARK: - Preview
 struct AddToolBarButton_Previews: PreviewProvider {
     static var previews: some View {
-        AddToolBarButton()
+    
+        VStack {
+            AddToolBarButton()
+                
+        }.frame(width: 300, height: 300)
+        .toolbar{
+                AddToolBarButton()
+        }
     }
 }

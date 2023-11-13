@@ -12,6 +12,9 @@ struct StackView: View {
     @Binding var selectedSideItem:NavItem?
     @State private var testingPath = NavigationPath()
     
+    //knows if the user is searching
+    @Environment(\.isSearching) var isSearching:Bool
+    
     var body: some View {
         NavigationStack(path:$testingPath){
             Group{
@@ -29,6 +32,8 @@ struct StackView: View {
                         QuoteList(predicate: predicate)
                     case .Favorites:
                         QuoteList(predicate: NSPredicate(format: "favorite == true"))
+                    case .Search:
+                        SearchresultsView()
                     }
                 }
                 else{
@@ -51,6 +56,13 @@ struct StackView: View {
             }
             
         }
+        #if os(macOS)
+        .onChange(of: isSearching){
+            if isSearching{
+                selectedSideItem = .Search
+            }
+        }
+        #endif
     }
 }
 

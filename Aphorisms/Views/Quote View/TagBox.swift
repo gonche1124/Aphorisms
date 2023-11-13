@@ -33,7 +33,7 @@ struct TagBox: View {
                 }
                
             }, label: {
-                Text("Total Tags: \(quote.tagArray.count)")
+                Text("TagBox.TotalTags: \(quote.tagArray.count)", comment: "Title of the tag box with the number of total tags")
                     .foregroundStyle(Color.secondary)
             })
             .frame(maxWidth: .infinity, alignment: .leading)

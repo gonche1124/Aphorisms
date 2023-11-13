@@ -7,6 +7,7 @@
 
 import Foundation
 import CoreData
+import SwiftUI
 
 class EntitiesUpdatter:ObservableObject{
     
@@ -31,7 +32,7 @@ class EntitiesUpdatter:ObservableObject{
             return self
         }
         
-        var description:String{
+        var description:LocalizedStringResource{
             switch self {
             case .quote(_):
                  "Quote"

@@ -25,7 +25,6 @@ struct SplitView: View {
         NavigationSplitView(columnVisibility: $columnVisibility){
             SidebarView(currentSelection: $selection) 
                 .navigationSplitViewColumnWidth(min: 150, ideal: 250, max: 450)
-                //.searchable(text: $searchString, placement: .sidebar, prompt: Text("search.."))
         } detail: {
             StackView(selectedSideItem: $selection)
         }
@@ -35,9 +34,11 @@ struct SplitView: View {
                     .progressViewStyle(ToolbarProgressStyle(importer.progressStatus.isDetermined))
             }
         }
-        .searchable(text: $searchString, placement: .sidebar, prompt: Text("search.."))
-
-//        .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: Text("search.."))
+        #if os(macOS)
+        .searchable(text: $searchString, placement: .sidebar, prompt: Text("Splitview.searchPrompt", comment: "prompt for the main searchbar"))
+        #endif
+        
+        //Update
         .sheet(item: $updatter.updateEntity, onDismiss: onDismiss){ item in
             switch item{
             case let .author(author):
@@ -52,7 +53,8 @@ struct SplitView: View {
         }
         .confirmationDialog("Delete data?", isPresented: $updatter.test, titleVisibility: .visible, presenting: updatter.deleteEntity) { item in
             
-            Button("Delete", role: .destructive, action: {
+            
+            Button("ConfirmationDialog.Delete", role: .destructive, action: {
                 context.delete(item.object)
                 try? context.saveIfNeeded()
               
@@ -60,11 +62,10 @@ struct SplitView: View {
                 .keyboardShortcut(.defaultAction)
             
             // This button overrides the default Cancel button.
-            Button("Cancel", role: .cancel, action: {})
+            Button("ConfirmationDialog.Cancel", role: .cancel, action: {})
         }message: { item in 
-            Text("Are you sure you want to delete the selected \(item.description)")
+            Text("Confirmation.delete.AreYourSure \(item.description)", comment: "Confirmation dialog message for deleting entities")
         }
-      
     }
     
     ///rollback unsaved changes

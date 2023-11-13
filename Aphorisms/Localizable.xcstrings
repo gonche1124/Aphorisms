@@ -1,0 +1,574 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "%@" : {
+
+    },
+    "%lld tags selected" : {
+
+    },
+    "%lld themes selected" : {
+
+    },
+    "About" : {
+
+    },
+    "add" : {
+
+    },
+    "Add Quote" : {
+
+    },
+    "All Quotes" : {
+
+    },
+    "Apply rules now" : {
+
+    },
+    "Author" : {
+
+    },
+    "author dash" : {
+
+    },
+    "author quote" : {
+
+    },
+    "AuthorList.searchPrompt" : {
+      "comment" : "prompt to for the search bar in the Author list",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter authors"
+          }
+        }
+      }
+    },
+    "AuthorList.Title" : {
+      "comment" : "Title for the author list",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authors"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autores"
+          }
+        }
+      }
+    },
+    "Authors" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Confirmation.delete.AreYourSure %@" : {
+      "comment" : "Confirmation dialog message for deleting entities",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Are you sure you want to delete %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguro que desea eliminar %@"
+          }
+        }
+      }
+    },
+    "ConfirmationDialog.Cancel" : {
+
+    },
+    "ConfirmationDialog.Delete" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete data?" : {
+
+    },
+    "Edit" : {
+
+    },
+    "Enter value" : {
+
+    },
+    "Export" : {
+
+    },
+    "Favorite" : {
+
+    },
+    "Favorite Quotes" : {
+
+    },
+    "Favorites" : {
+
+    },
+    "filter author" : {
+
+    },
+    "filter theme" : {
+
+    },
+    "ImportButton.Import Custom" : {
+      "comment" : "Import button to indicate action of imoprt quote",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import Custom"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar custom"
+          }
+        }
+      }
+    },
+    "ImportButton.Importing" : {
+      "comment" : "label for when the button to indicate it is imoprting",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importing..."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importando..."
+          }
+        }
+      }
+    },
+    "Library" : {
+
+    },
+    "Love" : {
+
+    },
+    "Merge" : {
+
+    },
+    "message" : {
+
+    },
+    "More Actions" : {
+
+    },
+    "NavItem.AllQuotes" : {
+      "comment" : "name of the library of quotes",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Quotes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frases"
+          }
+        }
+      }
+    },
+    "NavItem.Authors" : {
+      "comment" : "name of the library of authors",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authors"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autores"
+          }
+        }
+      }
+    },
+    "NavItem.Favorites" : {
+      "comment" : "name of the library of favorites",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorites"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritos"
+          }
+        }
+      }
+    },
+    "NavItem.Search" : {
+      "comment" : "name of the library for search",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        }
+      }
+    },
+    "NavItem.Tags" : {
+      "comment" : "name of the library of tags",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tags"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etiquetas"
+          }
+        }
+      }
+    },
+    "NavItem.Themes" : {
+      "comment" : "name of the library of authors",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Themes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas"
+          }
+        }
+      }
+    },
+    "New" : {
+
+    },
+    "New Tag" : {
+
+    },
+    "Quote" : {
+
+    },
+    "Quoteee" : {
+
+    },
+    "QuoteList.searchPrompt" : {
+      "comment" : "prompto for the search bar in the Quote list",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter quotes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar frases"
+          }
+        }
+      }
+    },
+    "QuoteList.Title" : {
+      "comment" : "Title for the Quote List view",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quotes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frases"
+          }
+        }
+      }
+    },
+    "Quotes" : {
+
+    },
+    "Save" : {
+
+    },
+    "search theme" : {
+
+    },
+    "searching..." : {
+
+    },
+    "Select an item from the left" : {
+
+    },
+    "Select Author" : {
+
+    },
+    "Select Tags" : {
+
+    },
+    "Select Themes" : {
+
+    },
+    "Setting_showBookMark" : {
+
+    },
+    "Setting_showBookMark_Description" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Settings_appeareance" : {
+
+    },
+    "Settings_home" : {
+
+    },
+    "settings_rules" : {
+
+    },
+    "Settings_utilities" : {
+
+    },
+    "Settings.About" : {
+      "comment" : "Title for the about settings pane",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca"
+          }
+        }
+      }
+    },
+    "Settings.Appeareance.title" : {
+      "comment" : "Title in the appearence from the settings pane",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apariencia"
+          }
+        }
+      }
+    },
+    "Settings.NoItemSelected" : {
+      "comment" : "view showed in the settings container when nothing is selected",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select an Item"
+          }
+        }
+      }
+    },
+    "SettingsSideBar" : {
+
+    },
+    "SettingsUtilities.Import1000" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import 1000 Quotes"
+          }
+        }
+      }
+    },
+    "SettingsUtilities.title" : {
+      "comment" : "Title for thre settings pane that shows utilities",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilities"
+          }
+        }
+      }
+    },
+    "Share" : {
+
+    },
+    "Show max ### items for themes for a quote" : {
+
+    },
+    "Show_Tags" : {
+
+    },
+    "Splitview.searchPrompt" : {
+      "comment" : "prompt for the main searchbar",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authors, Topics, Tags and Quotes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autores, temas, etiquetas y frases"
+          }
+        }
+      }
+    },
+    "Tag" : {
+
+    },
+    "TagBox.TotalTags: %lld" : {
+      "comment" : "Title of the tag box with the number of total tags",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "1 Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : " %lld Tags:"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : " No Tags:"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "1 Etiqueta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : " %lld Etiquetas:"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : " Ninguna Etiqueta:"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Tags" : {
+
+    },
+    "Theme" : {
+
+    },
+    "Themes" : {
+
+    },
+    "Topic" : {
+
+    },
+    "TopicList.searchPrompt" : {
+      "comment" : "prompt to for the search bar in the Topic list",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter themes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar temas"
+          }
+        }
+      }
+    },
+    "TopicList.Title" : {
+      "comment" : "Title for the topic list",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Themes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas"
+          }
+        }
+      }
+    },
+    "type the quote" : {
+
+    },
+    "Unlove" : {
+
+    }
+  },
+  "version" : "1.0"
+}

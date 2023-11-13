@@ -18,6 +18,8 @@ struct AuthorList: View {
     
     @State private var searchString = ""
 
+    private var title:String = String(localized:"AuthorList.Title", comment: "Title for the author list")
+    private var searchPrompt:String = String(localized:"AuthorList.searchPrompt",comment: "prompt to for the search bar in the Author list")
     
     var body: some View {
         List{
@@ -41,9 +43,9 @@ struct AuthorList: View {
             }
         }
         .listStyle(.plain)
-        .navigationTitle("Authors")
+        .navigationTitle(title)
         #if os(iOS)
-        .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: "Find in Authors")
+        .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         #else
         .navigationSubtitle(subtitleString)
         #endif

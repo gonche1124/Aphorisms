@@ -11,9 +11,11 @@ struct SettingsAppearance: View {
     
     @AppStorage("showTags") var showTags: Bool = true
     
+    private var title:String = String(localized: "Settings.Appeareance.title", comment:"Title in the appearence from the settings pane")
+    
     var body: some View {
         Form{
-            Text("Appeareance")
+            Text(title)
             Text("Show max ### items for themes for a quote")
             LabeledContent{
                 Toggle(isOn: $showTags, label: {
@@ -29,7 +31,7 @@ struct SettingsAppearance: View {
         }
         .padding()
       
-            .navigationTitle("Appeareance")
+            .navigationTitle(title)
     }
 }
 

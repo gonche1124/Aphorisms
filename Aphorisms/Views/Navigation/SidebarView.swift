@@ -8,26 +8,8 @@
 import SwiftUI
 import CoreData
 
-//VStack(alignment: .leading){
-//    HStack{
-//        Image(systemName: NavItem.AllQuotes.image)
-//            .resizable()
-//            .scaledToFit()
-//            .bold()
-//            .frame(width: 20, height: 20)
-//            .padding(7)
-//            .background(.red, in: Circle())
-//        Spacer()
-//        Text("\(34)")
-//            .fontWeight(.heavy)
-//            .font(.system(size: 24))
-//            
-//    }
-//    Text(NavItem.AllQuotes.title)
-//        .bold()
-//}
-//.padding()
-//.background(Color.teal, in: RoundedRectangle(cornerRadius: 8))
+
+
 
 
 
@@ -53,25 +35,16 @@ struct SidebarView: View {
         List(selection:$currentSelection){
             Section("Library"){
                 
-                NavigationLink(value:NavItem.AllQuotes){
-                    Label(iten: .AllQuotes)
-                        .badge(countContext.totalQuotes)
-                }
+                SidebarRow( NavItem.AllQuotes, totalF: countContext.totalQuotes)
                 
-                NavigationLink(value:NavItem.Authors){
-                    Label(iten: .Authors)
-                        .badge(countContext.totalAuthors)
-                }
+                SidebarRow( NavItem.Authors, totalF: countContext.totalAuthors)
                 
-                NavigationLink(value:NavItem.Themes){
-                    Label(iten: .Themes)
-                        .badge(countContext.totalThemes)
-                }
+                SidebarRow( NavItem.Themes, totalF: countContext.totalThemes)
                 
-                NavigationLink(value:NavItem.Favorites){
-                    Label(iten: .Favorites)
-                        .badge(countContext.totalFavorites)
-                }
+                SidebarRow( NavItem.Favorites, totalF: countContext.totalFavorites)
+                #if os(iOS)
+                SidebarRow( NavItem.Search, totalF: 0)
+                #endif
                 
             }
             #if os(macOS)
@@ -80,13 +53,10 @@ struct SidebarView: View {
     
             Section("Tags"){
                 ForEach(tags) { tag in
-                    NavigationLink(value: NavItem.tag(tag)){
-                        Label(tag.unwrappedNameHashtag, systemImage: "tag")
-                            .badge(Int(tag.totalQuotes))
-                    }
-                    .contextMenu{
-                        EntityContextMenu(actionItem:.tag(tag))
-                    }
+                    SidebarRow(from: tag)
+                        .contextMenu{
+                            EntityContextMenu(actionItem:.tag(tag))
+                        }
                 }
             }
             #if os(macOS)

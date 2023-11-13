@@ -8,12 +8,6 @@
 import SwiftUI
 import CoreData
 
-//In iPad:
-// total displayed songs & play and suffle buttons are in custom top view inside thelist
-//Navigation title used
-
-// In iPhone
-
 
 struct TopicList: View {
     
@@ -24,6 +18,9 @@ struct TopicList: View {
     var topics:FetchedResults<Theme>
     
     @State private var searchString = ""
+    
+    private var title:String = String(localized:"TopicList.Title", comment: "Title for the topic list")
+    private var searchPrompt:String = String(localized:"TopicList.searchPrompt",comment: "prompt to for the search bar in the Topic list")
  
     
     var body: some View {
@@ -47,9 +44,9 @@ struct TopicList: View {
             }
         }
         .listStyle(.plain)
-        .navigationTitle("Themes")
+        .navigationTitle(title)
         #if os(iOS)
-        .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: "Find in Themes")
+        .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         //.navigationBarTitleDisplayMode(.inline)
         #else
         .navigationSubtitle(subtitleString)

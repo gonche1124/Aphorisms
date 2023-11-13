@@ -25,7 +25,9 @@ struct QuoteList: View {
     
     @AppStorage("showMetadata") var showMetadata: Bool = true
     
-    var title:String = "Quotes" //Default value for title
+    var title:String = String(localized: "QuoteList.Title", comment: "Title for the Quote List view")
+    private var searchPrompt:String = String(localized:"QuoteList.searchPrompt",comment: "prompto for the search bar in the Quote list")
+    
     private var basePredicate :NSPredicate = NSPredicate(value: true)
     
     var body: some View {
@@ -60,9 +62,9 @@ struct QuoteList: View {
             }
         }
         //.listStyle(.plain)
-        .navigationTitle("Quotes")
+        .navigationTitle(title)
         #if os(iOS)
-        .searchable(text: $searchText, placement: .navigationBarDrawer, prompt: "Find in Quotes")
+        .searchable(text: $searchText, placement: .navigationBarDrawer, prompt: searchPrompt)
         //.navigationBarTitleDisplayMode(.inline)
         #else
         .navigationSubtitle(subtitleString)
