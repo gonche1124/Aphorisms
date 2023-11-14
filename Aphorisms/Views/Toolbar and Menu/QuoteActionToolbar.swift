@@ -18,12 +18,18 @@ struct QuoteActionToolbar: ToolbarContent {
     var body: some ToolbarContent {
         ToolbarItemGroup{
             #if os(macOS)
-            Button(action: onEdit, label: { Label.editLabel })
+            Button(action: onEdit, label: {
+                Label.editLabel
+                    .foregroundColor(.accentColor)
+            })
+                
             ShareLink(item: quote, message: Text("message"),
                       preview: SharePreview(quote.unwrappedQuoteText) )
+                
             
-            
-            Button(role: .destructive, action: deleteAction, label: { Label.deleteLabel})
+            Button(role: .destructive, action: deleteAction, label: { Label.deleteLabel
+                    .foregroundColor(.red)}
+            )
             
             #elseif os(iOS)
             Menu(content: {
@@ -63,5 +69,4 @@ struct QuoteActionToolbar: ToolbarContent {
     .toolbar{
         QuoteActionToolbar(quote:qq)
     }
-    //.toolbarRole(.editor)
 }

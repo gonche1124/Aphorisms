@@ -9,31 +9,36 @@ import SwiftUI
 
 struct StackView: View {
     
+    @EnvironmentObject var updatter: EntitiesUpdatter
+    
     @Binding var selectedSideItem:NavItem?
-    @State private var testingPath = NavigationPath()
+    //@State private var testingPath = NavigationPath()
     
     //knows if the user is searching
     @Environment(\.isSearching) var isSearching:Bool
     
     var body: some View {
-        NavigationStack(path:$testingPath){
+        NavigationStack(path:$updatter.navPath){
             Group{
                 if let selection = selectedSideItem{
                     switch selection {
                     case .AllQuotes:
-                        QuoteList(predicate: NSPredicate(value: true))
+                        QuoteList(NSPredicate(value: true), title: "aa")
                     case .Authors:
                         AuthorList()
                     case .Themes:
                         TopicList()
                     case .tag(let tag):
-                        QuoteList(predicate: tag.quotePredicate, title: tag.unwrappedName)
+                        QuoteList(tag.quotePredicate, title: tag.unwrappedName)
                     case .FilteredQuotes(let predicate):
-                        QuoteList(predicate: predicate)
+                        QuoteList(predicate)
                     case .Favorites:
-                        QuoteList(predicate: NSPredicate(format: "favorite == true"))
+                        QuoteList(NSPredicate(format: "favorite == true"))
                     case .Search:
                         SearchresultsView()
+                    default:
+                        Text("")
+                        //SearchresultsView(searchString:$hotFix)
                     }
                 }
                 else{
@@ -41,10 +46,10 @@ struct StackView: View {
                 }
             }
             .navigationDestination(for: Theme.self){ topic in
-                QuoteList(predicate: topic.quotePredicate, title: topic.unwrappedName)
+                QuoteList(topic.quotePredicate, title: topic.unwrappedName)
             }
             .navigationDestination(for: Author.self){ author in
-                QuoteList(predicate: author.quotePredicate, title:author.unwrappedName)
+                QuoteList(author.quotePredicate, title:author.unwrappedName)
             }
             .navigationDestination(for: Quote.self){ quote in
                 QuoteView(quote: quote)

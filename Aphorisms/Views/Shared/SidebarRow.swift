@@ -17,7 +17,6 @@ struct SidebarRow: View {
     var body: some View{
         NavigationLink(value:value){
             Label(title, systemImage: symbolName)
-                //.font(.system(size:18))
                 .badge(total)
         }
     }
@@ -41,5 +40,7 @@ extension SidebarRow{
 }
 
 #Preview {
-    SidebarRow(NavItem.AllQuotes, totalF: 4)
+    SidebarRow(NavItem.AllQuotes, totalF: 40)
+        .padding()
+        .frame(width: 300)
 }

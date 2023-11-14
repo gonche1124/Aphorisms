@@ -19,11 +19,11 @@ struct SettingsUtilities: View {
     @State var filename = "Filename"
     @State var showFileChooser = false
     
-    private var title:String = String(localized:"SettingsUtilities.title", comment: "Title for thre settings pane that shows utilities")
+//    private var title:String = String(localized:"SettingsUtilities.title", comment: "Title for thre settings pane that shows utilities")
     
     var body: some View {
         VStack{
-            Text(title)
+            Text("title")
             GroupBox("Export"){
                 Button(action: {
                     exportAndSavequotes()
@@ -40,7 +40,8 @@ struct SettingsUtilities: View {
                 Button(action: {
                     showFileChooser.toggle()
                 }, label: {
-                    Text(importer.isImportingQuotes ? String(localized: "ImportButton.Importing", comment:"label for when the button to indicate it is imoprting") : String(localized: "ImportButton.Import Custom", comment: "Import button to indicate action of imoprt quote"))
+                    Text("")
+//                    Text(importer.isImportingQuotes ? String(localized: "ImportButton.Importing", comment:"label for when the button to indicate it is imoprting") : String(localized: "ImportButton.Import Custom", comment: "Import button to indicate action of imoprt quote"))
                     
                 })
                 .disabled(importer.isImportingQuotes)
@@ -59,7 +60,7 @@ struct SettingsUtilities: View {
             Spacer()
         }
         .padding()
-        .navigationTitle(title)
+        .navigationTitle("title")
         
     }
     

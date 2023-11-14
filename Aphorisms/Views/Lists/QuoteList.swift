@@ -95,13 +95,13 @@ struct QuoteList: View {
 extension QuoteList{
     
     /// initialier based on a predicate. and a title
-    init(predicate:NSPredicate = NSPredicate(value: true), title:String? = nil){
+    init(_ predicate:NSPredicate = NSPredicate(value: true), title:String? = nil){
         let sort = SortDescriptor(\Quote.quoteText)
         let fr = FetchRequest(sortDescriptors: [sort], predicate: predicate, animation: .default)
         self.basePredicate = predicate
         self._quotes = fr
         if let title = title {
-            self.title = "Quotes for " + title
+           // self.title = "Quotes for " + title
         }
     }
     

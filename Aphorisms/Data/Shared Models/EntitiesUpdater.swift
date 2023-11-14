@@ -12,14 +12,21 @@ import SwiftUI
 class EntitiesUpdatter:ObservableObject{
     
     //update generic
+    @Published var presentDialog:Bool = false
     @Published var deleteEntity:updaterType? {
         didSet{
-            test = (deleteEntity == nil) ? false : true
+            presentDialog = (deleteEntity == nil) ? false : true
         }
     }
-    @Published var updateEntity:updaterType?
     
-    @Published var test:Bool = false
+    
+    @Published var updateEntity:updaterType?
+    @Published var searchString:String = "a"
+    @Published var navPath = NavigationPath() { //not really used yet, only as input to the path.
+        didSet{
+            print("aa:\(navPath.count)")
+        }
+    }
     
     
     public enum updaterType:Hashable, Identifiable{
@@ -32,7 +39,7 @@ class EntitiesUpdatter:ObservableObject{
             return self
         }
         
-        var description:LocalizedStringResource{
+        var description:String{
             switch self {
             case .quote(_):
                  "Quote"

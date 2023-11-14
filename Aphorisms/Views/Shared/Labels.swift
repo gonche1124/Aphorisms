@@ -19,7 +19,7 @@ extension Label where Icon == Image, Title==Text{
     }
     
     static var editLabel:Label{
-        Label("Edit", systemImage: "pencil")
+        Label("Edit", systemImage: "pencil.circle.fill")
     }
     
     static var deleteLabel:Label{

@@ -18,8 +18,6 @@ struct SplitView: View {
     @State var selection:NavItem? //= .AllQuotes
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
     
-    @State var searchString: String = ""
-    
     var body: some View {
         
         NavigationSplitView(columnVisibility: $columnVisibility){
@@ -27,7 +25,9 @@ struct SplitView: View {
                 .navigationSplitViewColumnWidth(min: 150, ideal: 250, max: 450)
         } detail: {
             StackView(selectedSideItem: $selection)
+              
         }
+       
         .toolbar{
             if importer.isImportingQuotes {
                 StatusProgressView(status: $importer.progressStatus)
@@ -35,7 +35,7 @@ struct SplitView: View {
             }
         }
         #if os(macOS)
-        .searchable(text: $searchString, placement: .sidebar, prompt: Text("Splitview.searchPrompt", comment: "prompt for the main searchbar"))
+        .searchable(text: $updatter.searchString, placement: .sidebar, prompt: Text("Splitview.searchPrompt", comment: "prompt for the main searchbar"))
         #endif
         
         //Update
@@ -51,12 +51,12 @@ struct SplitView: View {
                 EntityEditor(entity: topic)
             }
         }
-        .confirmationDialog("Delete data?", isPresented: $updatter.test, titleVisibility: .visible, presenting: updatter.deleteEntity) { item in
+        .confirmationDialog("Delete data?", isPresented: $updatter.presentDialog, titleVisibility: .visible, presenting: updatter.deleteEntity) { item in
             
             
             Button("ConfirmationDialog.Delete", role: .destructive, action: {
                 context.delete(item.object)
-                try? context.saveIfNeeded()
+                _ = try? context.saveIfNeeded()
               
             })
                 .keyboardShortcut(.defaultAction)
@@ -81,9 +81,12 @@ struct SplitView: View {
     let moc = PersistenceController.preview.container.viewContext
     @StateObject var importer = Importer(context:PersistenceController.preview.container.newBackgroundContext())
     @StateObject var updater = EntitiesUpdatter()
+    //@State var path:NavItem? = .AllQuotes
     
-    return
-            SplitView(selection: .AllQuotes)
+    return //WindowGroup{
+            SplitView()
+            //}
+            
                 .environment(\.managedObjectContext, moc)
                 .environmentObject(updater)
                 .environmentObject(importer)

@@ -28,6 +28,18 @@
     "Apply rules now" : {
 
     },
+    "AppSettings.appeareance.title" : {
+      "comment" : "Appearence title of the settings"
+    },
+    "AppSettings.home.title" : {
+      "comment" : "About page of the settings"
+    },
+    "Appsettings.rules.totle" : {
+      "comment" : "Rules title in the settings"
+    },
+    "Appsettings.utilities.title" : {
+      "comment" : "Utilities title in the settings view"
+    },
     "Author" : {
 
     },
@@ -66,6 +78,9 @@
       }
     },
     "Authors" : {
+
+    },
+    "Begin searching" : {
 
     },
     "Cancel" : {
@@ -126,6 +141,7 @@
     },
     "ImportButton.Import Custom" : {
       "comment" : "Import button to indicate action of imoprt quote",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -143,6 +159,7 @@
     },
     "ImportButton.Importing" : {
       "comment" : "label for when the button to indicate it is imoprting",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -281,6 +298,9 @@
     "New Tag" : {
 
     },
+    "on" : {
+
+    },
     "Quote" : {
 
     },
@@ -330,9 +350,6 @@
     "search theme" : {
 
     },
-    "searching..." : {
-
-    },
     "Select an item from the left" : {
 
     },
@@ -354,18 +371,6 @@
     "Settings" : {
 
     },
-    "Settings_appeareance" : {
-
-    },
-    "Settings_home" : {
-
-    },
-    "settings_rules" : {
-
-    },
-    "Settings_utilities" : {
-
-    },
     "Settings.About" : {
       "comment" : "Title for the about settings pane",
       "localizations" : {
@@ -385,6 +390,7 @@
     },
     "Settings.Appeareance.title" : {
       "comment" : "Title in the appearence from the settings pane",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -426,6 +432,7 @@
     },
     "SettingsUtilities.title" : {
       "comment" : "Title for thre settings pane that shows utilities",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -524,6 +531,9 @@
 
     },
     "Themes" : {
+
+    },
+    "title" : {
 
     },
     "Topic" : {

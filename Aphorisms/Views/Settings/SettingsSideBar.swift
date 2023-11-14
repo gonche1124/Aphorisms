@@ -7,20 +7,35 @@
 
 import SwiftUI
 
-enum AppSettingsType:String{
+enum AppSettingsType: CaseIterable, Identifiable{
     case home
     case appeareance
     case utilities
     case rules
+    
+    var id: Self {
+        return self
+    }
 }
 
 extension AppSettingsType{
-    var localizedString:LocalizedStringKey{
+    
+    /// Used for a label
+    var title:String{
         switch self {
-        case .home: "Settings_home"
-        case .appeareance: "Settings_appeareance"
-        case .utilities: "Settings_utilities"
-        case .rules: "settings_rules"
+        case .home: String(localized: "AppSettings.home.title", comment: "About page of the settings")
+        case .appeareance: String(localized:"AppSettings.appeareance.title", comment: "Appearence title of the settings")
+        case .utilities: String(localized:"Appsettings.utilities.title", comment: "Utilities title in the settings view")
+        case .rules: String(localized:"Appsettings.rules.totle", comment: "Rules title in the settings")
+        }
+    }
+    
+    var systemImageString:String{
+        switch self {
+        case .home: "list.and.film"
+        case .appeareance: "list.and.film"
+        case .utilities: "list.and.film"
+        case .rules: "list.and.film"
         }
     }
 }
@@ -28,18 +43,13 @@ extension AppSettingsType{
 struct SettingsSideBar: View {
     var body: some View {
         List{
-            NavigationLink(value: AppSettingsType.home){
-                Label(AppSettingsType.home.localizedString, systemImage: "list.and.film")
+            
+            ForEach(AppSettingsType.allCases){ setting in
+                NavigationLink(value:setting){
+                    Label(setting.title, systemImage: setting.systemImageString)
+                }
             }
-            NavigationLink(value: AppSettingsType.appeareance){
-                Label(AppSettingsType.appeareance.localizedString, systemImage: "list.and.film")
-            }
-            NavigationLink(value: AppSettingsType.utilities){
-                Label(AppSettingsType.utilities.localizedString, systemImage: "list.and.film")
-            }
-            NavigationLink(value: AppSettingsType.rules){
-                Label(AppSettingsType.rules.localizedString, systemImage: "list.and.film")
-            }
+
         }
         .navigationTitle("SettingsSideBar")
 //#if !os(macOS)

@@ -9,7 +9,7 @@ import SwiftUI
 import CoreData
 
 
-enum NavItem:Hashable, Identifiable {
+enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     
     case AllQuotes, Favorites, Authors, Themes, tag(Tag), FilteredQuotes(NSPredicate), Search
     

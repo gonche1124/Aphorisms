@@ -8,12 +8,6 @@
 import SwiftUI
 import CoreData
 
-
-
-
-
-
-
 struct SidebarView: View {
     
     @Binding var currentSelection:NavItem?
