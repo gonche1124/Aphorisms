@@ -21,7 +21,11 @@ class EntitiesUpdatter:ObservableObject{
     
     
     @Published var updateEntity:updaterType?
-    @Published var searchString:String = "a"
+    //Search:
+    @Published var searchString:String = ""
+    @Published var scopeFilters:AphorismosScopes = .Top
+    
+    //navigatoin
     @Published var navPath = NavigationPath() { //not really used yet, only as input to the path.
         didSet{
             print("aa:\(navPath.count)")

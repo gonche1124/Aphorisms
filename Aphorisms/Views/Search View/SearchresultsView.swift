@@ -7,67 +7,72 @@
 
 import SwiftUI
 
-enum searchTypes: String,CaseIterable, Identifiable{
+enum AphorismosScopes: String,CaseIterable, Identifiable, Hashable{
     case Top, Quotes, Authors, Tags, Themes
     var id: Self { self }
+    
+    
 }
 
 struct SearchresultsView: View {
     
     @EnvironmentObject var updatter: EntitiesUpdatter
     
-    @State private var scopeFilters:searchTypes = .Top
+    //@State private var scopeFilters:searchTypes = .Top
     
 
     var body: some View {
-        
-        if updatter.searchString.isEmpty {
-            Text("Begin searching")
-        }else{
-            Picker("on",selection: $scopeFilters){
-                ForEach(searchTypes.allCases) { search in
-                    Text(search.rawValue.capitalized)
+        Group{
+            if updatter.searchString.isEmpty {
+                Text("Begin searching")
+            }else{
+
+                switch updatter.scopeFilters {
+                case .Authors:
+                    ScopeResults(forAuthor: updatter.searchString){ author in
+                        NavigationLink(value:author){
+                            CardResult(title: author.unwrappedName)
+                        }
+                    }
+
+                case .Themes:
+                    ScopeResults(forTheme: updatter.searchString){ topic in
+                        NavigationLink(value:topic){
+                            CardResult(title: topic.unwrappedName)
+                        }
+                    }
+                case .Tags:
+                    ScopeResults(forTag: updatter.searchString){ tag in
+                        NavigationLink(value:tag){
+                            CardResult(title: tag.unwrappedName)
+                        }
+                    }
+                case .Quotes:
+                    ScopeResults(forQuote: updatter.searchString){ quote in
+                        NavigationLink(value:quote){
+                            CardResult(title: quote.unwrappedQuoteText)
+                        }
+                    }
+              
+                case .Top:
+                    EmptyView()
+//                    ScopeResults(Author.self, searching: updatter.searchString){ author in
+//                        NavigationLink(value:author){
+//                            CardResult(title: author.unwrappedName)
+//                        }
+//                    }
                 }
-            }
-            .pickerStyle(.segmented)
-            
-            ScrollView {
-                VStack(alignment: .leading, spacing:0){
-                    
-                    Text("Quotes")
-                        .font(.title2)
-                    SearchResultsContainer(searchingQuote: updatter.searchString){ quote in
-                        CardResult(title: quote.unwrappedQuoteText)
-                    }
-                    .padding(.bottom)
-                    
-                    Text("Authors")
-                        .font(.title2)
-                    SearchResultsContainer(searchingAuthor: updatter.searchString){ item in
-                        CardResult(title: item.unwrappedName)
-                    }
-                    .padding(.bottom)
-                    
-                    
-                    Text("Themes")
-                        .font(.title2)
-                    SearchResultsContainer(searchingThemes: updatter.searchString){ topic in
-                        CardResult(title: topic.unwrappedName)
-                    }
-                    .padding(.bottom)
-                    
-                    
-                    Text("Tags")
-                        .font(.title2)
-                    SearchResultsContainer(searchingTag: updatter.searchString){ tag in
-                        CardResult(title: tag.unwrappedName)
-                    }
-                    
-                    Spacer()
-                }
-                .padding()
             }
         }
+        .buttonStyle(PlainButtonStyle())
+        #if os(iOS)
+        .searchable(text: $updatter.searchString)
+        .searchScopes($updatter.scopeFilters){
+            ForEach(AphorismosScopes.allCases) { search in
+                Text(search.rawValue.capitalized)
+            }
+        }
+        #endif
     }
 }
 

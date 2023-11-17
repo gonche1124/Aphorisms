@@ -35,7 +35,14 @@ struct SplitView: View {
             }
         }
         #if os(macOS)
-        .searchable(text: $updatter.searchString, placement: .sidebar, prompt: Text("Splitview.searchPrompt", comment: "prompt for the main searchbar"))
+        .searchable(text: $updatter.searchString, placement: .toolbar, prompt: Text("Splitview.searchPrompt", comment: "prompt for the main searchbar"))
+        
+        .searchScopes($updatter.scopeFilters){
+            ForEach(AphorismosScopes.allCases) { search in
+                Text(search.rawValue.capitalized)
+                    .tag(search)
+            }
+        }
         #endif
         
         //Update
