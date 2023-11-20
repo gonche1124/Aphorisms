@@ -26,7 +26,8 @@ struct TagBox: View {
                             Text("\(tag.unwrappedNameHashtag)")
                                 .foregroundStyle(.white)
                                 .padding(.horizontal)
-                                .background(Color.teal, in: RoundedRectangle(cornerRadius: 4))
+                                .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 4))
+                            //TODO: Into custom style label???
                         }
                         Spacer()
                     }

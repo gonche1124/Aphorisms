@@ -202,9 +202,9 @@
 			isa = PBXGroup;
 			children = (
 				8A7336312AFCB3E5000DD7CD /* Info.plist */,
+				8A48B47429DE845600EF949F /* AphorismsApp.swift */,
 				8AD8C5302AF06A59003F7804 /* Shared */,
 				8ABE7D532AE6FF9C0048F2DD /* Data */,
-				8A48B47429DE845600EF949F /* AphorismsApp.swift */,
 				8A48B47829DE845900EF949F /* Assets.xcassets */,
 				8A48B47A29DE845900EF949F /* Aphorisms.entitlements */,
 				8A48B47B29DE845900EF949F /* Preview Content */,

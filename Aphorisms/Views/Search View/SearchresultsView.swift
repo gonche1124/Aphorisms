@@ -20,6 +20,8 @@ struct SearchresultsView: View {
     
     //@State private var scopeFilters:searchTypes = .Top
     
+//    let width:CGFloat =
+//    let height:CGFloat = 
 
     var body: some View {
         Group{
@@ -29,26 +31,27 @@ struct SearchresultsView: View {
 
                 switch updatter.scopeFilters {
                 case .Authors:
-                    ScopeResults(forAuthor: updatter.searchString){ author in
+                    
+                    ScopeResults(updatter.searchString){ (author:Author) in
                         NavigationLink(value:author){
-                            CardResult(title: author.unwrappedName)
+                            CardResult(title: author.unwrappedName, total: author.total)
                         }
                     }
 
                 case .Themes:
-                    ScopeResults(forTheme: updatter.searchString){ topic in
+                    ScopeResults(updatter.searchString){ (topic:Theme) in
                         NavigationLink(value:topic){
-                            CardResult(title: topic.unwrappedName)
+                            CardResult(title: topic.unwrappedName, total: topic.total)
                         }
                     }
                 case .Tags:
-                    ScopeResults(forTag: updatter.searchString){ tag in
+                    ScopeResults(updatter.searchString){ (tag:Tag) in
                         NavigationLink(value:tag){
-                            CardResult(title: tag.unwrappedName)
+                            CardResult(title: tag.unwrappedName, total: tag.total)
                         }
                     }
                 case .Quotes:
-                    ScopeResults(forQuote: updatter.searchString){ quote in
+                    ScopeResults(updatter.searchString){ (quote:Quote) in
                         NavigationLink(value:quote){
                             CardResult(title: quote.unwrappedQuoteText)
                         }
@@ -56,11 +59,6 @@ struct SearchresultsView: View {
               
                 case .Top:
                     EmptyView()
-//                    ScopeResults(Author.self, searching: updatter.searchString){ author in
-//                        NavigationLink(value:author){
-//                            CardResult(title: author.unwrappedName)
-//                        }
-//                    }
                 }
             }
         }
@@ -83,8 +81,17 @@ struct SearchresultsView: View {
     @StateObject var updatter:EntitiesUpdatter = EntitiesUpdatter()
     let moc = PersistenceController.preview.container.viewContext
     
-    return SearchresultsView()
-        .frame(width: 300, height: 300)
+    return NavigationStack{
+            SearchresultsView()
+            .searchable(text: $updatter.searchString)
+            .searchScopes($updatter.scopeFilters){
+                ForEach(AphorismosScopes.allCases) { search in
+                    Text(search.rawValue.capitalized)
+                }
+            }
+        }
+        .frame(width: 500, height: 500)
+       
         .environment(\.managedObjectContext, moc)
         .environmentObject(updatter)
 }

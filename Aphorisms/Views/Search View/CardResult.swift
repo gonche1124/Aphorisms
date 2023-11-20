@@ -10,31 +10,62 @@ import SwiftUI
 struct CardResult:View {
     
     let title:String
-    let subtitle: String?
-    let totalquotes:Int?
+    var subtitle: String?
+    var totalquotes:Int?
+    
+    /// Dimensions
+    var height:CGFloat
+    var width:CGFloat
     
     var body: some View {
-        VStack{
-            Spacer()
+        ZStack(alignment: .bottomLeading){
+
+            Rectangle()
+                .fill(.clear)
+                //.frame(width: width, height: height)
+                
+           
             Text(title)
                 .font(.subheadline)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer()
+                .foregroundColor(.primary)
+                .lineLimit(...2)
+                .padding([.leading, .bottom], 3)
+            
+            VStack {
+                HStack {
+                    Spacer()
+                    Text("\(totalquotes ?? 0)")
+                        .foregroundStyle(.white)
+                        .padding([.top, .trailing], 3)
+                }
+                Spacer()
+            }
+        
         }
-        .padding()
-        .multilineTextAlignment(.center)
-        .frame(width:100, height: 60)
-        .background(Color.LakeColors.color6, in: RoundedRectangle(cornerRadius: 8))
+        .padding(4)
+        .background(.purple, in: RoundedRectangle(cornerRadius: 8))
+        .frame(width: width, height: height)
+        
     }
     
-    init(title: String, subtitle: String? = nil, totalquotes: Int? = nil) {
+    /// Initializer
+    init(title: String, subtitle: String? = nil, total: Int? = nil, height:CGFloat = 60, width:CGFloat = 110) {
         self.title = title
         self.subtitle = subtitle
-        self.totalquotes = totalquotes
+        self.totalquotes = total
+        self.width = width
+        self.height = height
     }
 }
 
 #Preview {
-    CardResult(title: "test")
+    NavigationStack{
+        CardResult(title: "test an before ")
+        CardResult(title: "test an before 2 ")
+        CardResult(title: "test an before 3 extremely long very test longer than anything")
+        Spacer()
+    }
+   
+        .padding()
         .frame(width: 300, height: 300)
 }

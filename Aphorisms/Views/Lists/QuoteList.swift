@@ -54,14 +54,17 @@ struct QuoteList: View {
                             .frame(maxWidth: .infinity)
                     }
                     .padding()
+                    //.border(.red)
                 }
                 .contextMenu{
                     Button(action: {item.favorite.toggle()}, label: {Label.favoritesLabel})
                     QuoteActions(quote: item)
                 }
+                .listRowSeparator(.hidden)
+                Divider()
             }
         }
-        //.listStyle(.plain)
+        .listStyle(.plain)
         .navigationTitle(title)
         #if os(iOS)
         .searchable(text: $searchText, placement: .navigationBarDrawer, prompt: searchPrompt)
@@ -122,5 +125,6 @@ extension QuoteList{
     
     return QuoteList()
             .environment(\.managedObjectContext, moc)
+            .frame(width: 600, height: 500)
     
 }

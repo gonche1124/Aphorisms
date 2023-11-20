@@ -11,6 +11,8 @@ import SwiftUI
 
 extension NSManagedObjectContext{
     
+    
+    
     /// Returns the total amount of entities for a given entity.
     func totalObjects(entity:NSEntityDescription)-> Int{
         guard let name = entity.name else {
@@ -77,7 +79,7 @@ extension NSManagedObjectContext{
         return total
     }
     
-    /// Counts the number of entities with a given name
+    /// Counts the number of entities with a given name without countint itself
     func count<T>(for: T.Type, withname name:String, except:NSManagedObject)->Int where T:NSManagedObject{
         
         guard let entityName = except.entity.name else { return 0}
@@ -112,6 +114,22 @@ extension EnvironmentValues {
     }
 }
 
+
+extension NSEntityDescription{
+    
+    var searchKey:String{
+        if ["Tag", "Author", "Theme"].contains(self.name){
+            return "name"
+        }
+        
+        if self.name == "Quote"{
+            return "quoteText"
+        }
+        
+        return ""
+    }
+    
+}
 
 
 

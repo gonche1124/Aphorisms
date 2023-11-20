@@ -19,16 +19,31 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
     
     @ViewBuilder var elementView: (T)->Content
     
-    let layout = [GridItem(.adaptive(minimum: 100, maximum: 120))]
+    let layout:[GridItem] //= [GridItem(.adaptive(minimum: 100, maximum: 120))]
     
     var body: some View{
-        ZStack{
+        ZStack(alignment: .leading){
+            
             ScrollView{
+                HStack{
+                    VStack(alignment:.leading){
+                        Text("Authors")
+                            .font(.title)
+                        Text("\(items.count) items found")
+                            .font(.subheadline)
+                    }
+                    Spacer()
+                }
+                .padding([.leading, .top], 5)
+                .opacity(items.count > 0 ? 1 : 0)
+                
+                
                 LazyVGrid(columns: layout){
                     ForEach(items, id:\.self){ item in
                         elementView(item)
                     }
                 }
+                .border(.yellow)
             }
             if items.count == 0 {
                 ContentUnavailableView.search
@@ -38,30 +53,12 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
 }
 
 extension ScopeResults {
-    
-    
-    init(forAuthor:String,  _ element: @escaping (T) -> Content) where T == Author{
-        let predicate = NSPredicate(format: "name CONTAINS[cd] %@", forAuthor)
+
+    init(_ search:String, min:CGFloat = 120, max:CGFloat = 120, _ element: @escaping (T) -> Content ){
+        let predicate = NSPredicate(format: "%K CONTAINS[cd] %@", T.entity().searchKey, search)
         fetchRequest = FetchRequest(entity: T.entity(), sortDescriptors: [], predicate: predicate)
         self.elementView = element
-    }
-    
-    init(forTheme:String,  _ element: @escaping (T) -> Content) where T == Theme{
-        let predicate = NSPredicate(format: "name CONTAINS[cd] %@", forTheme)
-        fetchRequest = FetchRequest(entity: T.entity(), sortDescriptors: [], predicate: predicate)
-        self.elementView = element
-    }
-    
-    init(forTag:String,  _ element: @escaping (T) -> Content) where T == Tag{
-        let predicate = NSPredicate(format: "name CONTAINS[cd] %@", forTag)
-        fetchRequest = FetchRequest(entity: T.entity(), sortDescriptors: [], predicate: predicate)
-        self.elementView = element
-    }
-    
-    init(forQuote:String,  _ element: @escaping (T) -> Content) where T == Quote{
-        let predicate = NSPredicate(format: "quoteText CONTAINS[cd] %@", forQuote)
-        fetchRequest = FetchRequest(entity: T.entity(), sortDescriptors: [], predicate: predicate)
-        self.elementView = element
+        self.layout = [GridItem(.adaptive(minimum: min, maximum: max))]
     }
 }
 

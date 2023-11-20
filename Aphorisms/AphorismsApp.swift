@@ -32,7 +32,7 @@ struct AphorismsApp: App {
         #if os(macOS)
         Settings{
             SettingsContainer()
-                .frame(width: 400, height: 300)
+                .frame(width: 500, height: 300)
                 .environmentObject(updatter)
                 .environmentObject(importer)
         }

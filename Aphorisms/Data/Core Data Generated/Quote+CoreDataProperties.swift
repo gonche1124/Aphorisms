@@ -62,3 +62,4 @@ extension Quote {
 extension Quote : Identifiable {
 
 }
+

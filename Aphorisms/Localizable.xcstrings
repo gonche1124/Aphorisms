@@ -7,6 +7,12 @@
     "%@" : {
 
     },
+    "%lld" : {
+
+    },
+    "%lld items found" : {
+
+    },
     "%lld tags selected" : {
 
     },
@@ -32,16 +38,48 @@
 
     },
     "AppSettings.appeareance.title" : {
-      "comment" : "Appearence title of the settings"
+      "comment" : "Appearence title of the settings",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearence"
+          }
+        }
+      }
     },
     "AppSettings.home.title" : {
-      "comment" : "About page of the settings"
+      "comment" : "About page of the settings",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        }
+      }
     },
     "Appsettings.rules.totle" : {
-      "comment" : "Rules title in the settings"
+      "comment" : "Rules title in the settings",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules"
+          }
+        }
+      }
     },
     "Appsettings.utilities.title" : {
-      "comment" : "Utilities title in the settings view"
+      "comment" : "Utilities title in the settings view",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilities"
+          }
+        }
+      }
     },
     "Author" : {
 

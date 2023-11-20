@@ -81,7 +81,10 @@ struct QuoteView: View {
             Text(quote.sortedThemes.map{$0.unwrappedName}.formatted(.listWrapped2(3)))
                 .textCase(.uppercase)
                 .bold()
-                .foregroundColor(.teal)
+                .foregroundColor(Color.StarFish.color1)
+//                .padding(.horizontal)
+//                .padding([.top, .bottom], 3)
+//                .background(Color.StarFish.color1, in: RoundedRectangle(cornerRadius: 3))
         }
     }
 }

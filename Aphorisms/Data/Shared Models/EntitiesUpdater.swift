@@ -23,7 +23,7 @@ class EntitiesUpdatter:ObservableObject{
     @Published var updateEntity:updaterType?
     //Search:
     @Published var searchString:String = ""
-    @Published var scopeFilters:AphorismosScopes = .Top
+    @Published var scopeFilters:AphorismosScopes = .Themes
     
     //navigatoin
     @Published var navPath = NavigationPath() { //not really used yet, only as input to the path.
