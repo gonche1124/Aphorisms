@@ -16,5 +16,7 @@ extension Logger {
     
     static let mergingLogger = Logger(subsystem: subsystem, category: "merging operations")
     
+    static let coreData = Logger(subsystem: subsystem, category: "core data operations")
+    
     
 }

@@ -10,13 +10,14 @@ import SwiftUI
 struct SettingsAppearance: View {
     
     @AppStorage("showTags") var showTags: Bool = true
+    @AppStorage("maxElementsList") var maxElementsList: Int = 3
     
-//    private var title:String = String(localized: "Settings.Appeareance.title", comment:"Title in the appearence from the settings pane")
     
     var body: some View {
         Form{
             Text("")
             Text("Show max ### items for themes for a quote")
+            TextField("Double",value: $maxElementsList,format: .number)
             LabeledContent{
                 Toggle(isOn: $showTags, label: {
                     Text("Show_Tags")
@@ -25,8 +26,9 @@ struct SettingsAppearance: View {
 //                .labelsHidden()
                
             } label: {
-                Text("Setting_showBookMark")
-                Text("Setting_showBookMark_Description")
+                Text("m")
+                //Text("Setting_showBookMark")
+                //Text("Setting_showBookMark_Description")
             }
         }
         .padding()

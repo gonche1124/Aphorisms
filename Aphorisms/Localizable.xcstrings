@@ -22,16 +22,10 @@
     "aa" : {
 
     },
-    "About" : {
-
-    },
     "add" : {
 
     },
     "Add Quote" : {
-
-    },
-    "All Quotes" : {
 
     },
     "Apply rules now" : {
@@ -54,7 +48,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "About"
+            "value" : "Story"
           }
         }
       }
@@ -150,10 +144,16 @@
     "ConfirmationDialog.Delete" : {
 
     },
+    "Contact Me" : {
+
+    },
     "Delete" : {
 
     },
     "Delete data?" : {
+
+    },
+    "Double" : {
 
     },
     "Edit" : {
@@ -165,10 +165,13 @@
     "Export" : {
 
     },
-    "Favorite" : {
+    "Export All Favorite Quotes" : {
 
     },
-    "Favorite Quotes" : {
+    "Export All Quotes" : {
+
+    },
+    "Favorite" : {
 
     },
     "Favorites" : {
@@ -180,27 +183,22 @@
     "filter theme" : {
 
     },
-    "ImportButton.Import Custom" : {
+    "Import" : {
+
+    },
+    "ImportButton.Import_Custom" : {
       "comment" : "Import button to indicate action of imoprt quote",
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Import Custom"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importar custom"
+            "value" : "Import File"
           }
         }
       }
     },
     "ImportButton.Importing" : {
       "comment" : "label for when the button to indicate it is imoprting",
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -220,6 +218,9 @@
 
     },
     "Love" : {
+
+    },
+    "m" : {
 
     },
     "Merge" : {
@@ -400,12 +401,6 @@
     "Select Themes" : {
 
     },
-    "Setting_showBookMark" : {
-
-    },
-    "Setting_showBookMark_Description" : {
-
-    },
     "Settings" : {
 
     },
@@ -415,12 +410,12 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "About"
+            "value" : "Story"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Acerca"
           }
         }
@@ -451,6 +446,19 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select an Item"
+          }
+        }
+      }
+    },
+    "Settings.Utilities.ImportURL" : {
+
+    },
+    "Settings.Utilities.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilities"
           }
         }
       }
@@ -569,9 +577,6 @@
 
     },
     "Themes" : {
-
-    },
-    "title" : {
 
     },
     "Topic" : {

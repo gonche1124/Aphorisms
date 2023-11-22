@@ -16,71 +16,52 @@ struct SettingsUtilities: View {
     
     @State private var isExporting:Bool = false
     
-    @State var filename = "Filename"
+    //@State var filename = "Filename"
     @State var showFileChooser = false
     
-//    private var title:String = String(localized:"SettingsUtilities.title", comment: "Title for thre settings pane that shows utilities")
     
     var body: some View {
         VStack{
-            Text("title")
-            GroupBox("Export"){
-                Button(action: {
-                    exportAndSavequotes()
-                }, label: {
-                    Text("All Quotes")
-                })
-                Button(action: {}, label: {
-                    Text("Favorite Quotes")
-                })
+            
+            GroupBox("Import"){
                 
-                Button("SettingsUtilities.Import1000"){
-                    importQuotes1000()
-                }
+                Button("SettingsUtilities.Import1000", action: importQuotes1000)
+                
                 Button(action: {
                     showFileChooser.toggle()
                 }, label: {
-                    Text("")
-//                    Text(importer.isImportingQuotes ? String(localized: "ImportButton.Importing", comment:"label for when the button to indicate it is imoprting") : String(localized: "ImportButton.Import Custom", comment: "Import button to indicate action of imoprt quote"))
-                    
+                    Text(importingString)
                 })
                 .disabled(importer.isImportingQuotes)
                 .fileImporter(isPresented: $showFileChooser, allowedContentTypes: [.json]) { result in
                     
                     // no file
                     guard let selectedFile: URL = try? result.get() else { return }
+                    
+                    //Import file
                     importFile(selectedPath: selectedFile)
                 }
+                
+                Button("Settings.Utilities.ImportURL"){
+                    
+                }
             }
-            if importer.isImportingQuotes {
-                StatusProgressView(status: $importer.progressStatus)
-                    .padding()
-            }
+            //.background(Material.ultraThin)
+            
+            SettingsExport()
             
             Spacer()
         }
         .padding()
-        .navigationTitle("title")
+        .navigationTitle("Settings.Utilities.title")
         
     }
     
-    func exportAndSavequotes(){
-        guard let desktopD = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
-            print("no desktop")
-            return
-        }
-        
-        var location:URL = desktopD.appendingPathComponent("exportTest.json")
-        let io = Importer(context: PersistenceController.shared.container.newBackgroundContext())
-        if let localData = io.exportAllQuotes(){
-            do{
-                try localData.write(to: location)
-                print("location: \(location.absoluteString)")
-            }catch{
-                print("cant save: \(error.localizedDescription)")
-            }
-        }
+    var importingString:String{
+        importer.isImportingQuotes ? String(localized: "ImportButton.Importing", comment:"label for when the button to indicate it is imoprting") : String(localized: "ImportButton.Import_Custom", comment: "Import button to indicate action of imoprt quote")
     }
+    
+
     
     
     func importFile(selectedPath:URL){

@@ -190,7 +190,7 @@ class Importer:ObservableObject{
     
     /// <#Description#>
     /// - Parameters:
-    ///   - for: <#for description#>
+    ///   - for: Entity Type used to find duplicates
     ///   - keypath: <#keypath description#>
     ///   - context: managed object context used to perform the search of the dulicate entities
     /// - Returns: Array of strings that represent the unique keys from the keypath passed that are duplicated
@@ -331,35 +331,36 @@ class Importer:ObservableObject{
     
     //MARK: - Export
     func exportAllQuotes()->Data?{
-        let bgContext = PersistenceController.shared.container.newBackgroundContext()
-        let frqAll = Quote.fetchRequest()
-        do{
-            let allQuotes = try bgContext.fetch(frqAll)
-            print("fetched \(allQuotes.count) quotes")
-            var structsQuotes = allQuotes.map{$0.quoteStruct}
-            structsQuotes = structsQuotes.sorted{$0.authorName > $1.authorName}
-            print("converted \(structsQuotes.count) quotes")
-            let encoder = JSONEncoder()
-            encoder.outputFormatting = .prettyPrinted
-            do {
-                let quoteData = try encoder.encode(structsQuotes)
-                print("encoded data")
-                return quoteData
-            }catch{
-                print("Cant encode")
-            }
+        
+        let allQuotes = self.allQuotes()
+        var structsQuotes = allQuotes.map{$0.quoteStruct}
+        structsQuotes = structsQuotes.sorted{$0.authorName > $1.authorName}
+        Logger.importLogger.info("Converted \(structsQuotes.count) quotes to structs")
+
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .prettyPrinted
+        do {
+            let quoteData = try encoder.encode(structsQuotes)
+            Logger.importLogger.info("Encoded the data to export")
+            return quoteData
         }catch{
-            print("Error fetching objects")
-        } 
+            Logger.importLogger.error("Error enconding the quotes")
+        }
+       
         return nil
     }
     
-//    init(context:NSManagedObjectContext) {
-//        let model = context.persistentStoreCoordinator?.managedObjectModel
-//        let firstEntity = model?.entities.first
-//        let what = firstEntity?.toManyRelationshipKeys
-//
-//    }
+    // Exports an array of quotes with a given predicate.
+    func allQuotes(predicate:NSPredicate = NSPredicate(value: true))->[Quote]{
+        
+        let frqAll = Quote.fetchRequest()
+        frqAll.predicate = predicate
+        guard let allQ = try? bgContext.fetch(frqAll) else {
+            return []
+        }
+        Logger.coreData.info("Fetched \(allQ.count) quotes for predicate: \(predicate.description)")
+        return allQ
+    }
     
     // NOTES: HOW TO HANDEL DUPLICATE QUOTES WITH DIFFERENT AUTHORS?
     // NOTES: Should the model have a one to many relatinship to themes? or should excesive themes become Tags?
