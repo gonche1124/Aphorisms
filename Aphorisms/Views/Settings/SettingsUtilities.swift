@@ -33,20 +33,18 @@ struct SettingsUtilities: View {
                     Text(importingString)
                 })
                 .disabled(importer.isImportingQuotes)
-                .fileImporter(isPresented: $showFileChooser, allowedContentTypes: [.json]) { result in
-                    
-                    // no file
-                    guard let selectedFile: URL = try? result.get() else { return }
-                    
-                    //Import file
-                    importFile(selectedPath: selectedFile)
-                }
                 
                 Button("Settings.Utilities.ImportURL"){
                     
                 }
             }
-            //.background(Material.ultraThin)
+            .fileImporter(isPresented: $showFileChooser, allowedContentTypes: [.json]) { result in
+                
+                // no file
+                guard let selectedFile: URL = try? result.get() else { return }
+                //Import file
+                importFile(selectedPath: selectedFile)
+            }
             
             SettingsExport()
             
@@ -66,14 +64,22 @@ struct SettingsUtilities: View {
     
     func importFile(selectedPath:URL){
         if selectedPath.startAccessingSecurityScopedResource(){
+        //let accessing = url.startAccessingSecurityScopedResource()
+        //    defer {
+        //      if accessing {
+        //        url.stopAccessingSecurityScopedResource()
+        //      }
+        //    }
+            
             
             Task{
                 do{
                     let bgMOC = PersistenceController.shared.container.newBackgroundContext()
                     bgMOC.undoManager = nil
+                    
                     defer { importer.isImportingQuotes = false }
                     try await importer.importFrom(file: selectedPath, using: bgMOC)
-                    try bgMOC.save()
+                    //try bgMOC.save()
                 }catch let error as NSError{
                     fatalError("Unresolved error \(error), \(error.userInfo)")
                 }

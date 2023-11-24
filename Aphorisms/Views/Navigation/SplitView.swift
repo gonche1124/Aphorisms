@@ -25,13 +25,20 @@ struct SplitView: View {
                 .navigationSplitViewColumnWidth(min: 150, ideal: 250, max: 450)
         } detail: {
             StackView(selectedSideItem: $selection)
-              
         }
-       
+        
         .toolbar{
             if importer.isImportingQuotes {
-                StatusProgressView(status: $importer.progressStatus)
-                    .progressViewStyle(ToolbarProgressStyle(importer.progressStatus.isDetermined))
+                ToolbarItem{
+                    ToolBarProgressStatusView(status: $importer.progressStatus)
+                    //StatusProgressView(status: $importer.progressStatus)
+                     //   .progressViewStyle(.toolBar(importer.progressStatus.isDetermined))
+                        //.progressViewStyle(ToolbarProgressStyle(importer.progressStatus.isDetermined))
+                        //.frame(width: 400)
+                }
+            
+                
+               
             }
         }
         #if os(macOS)

@@ -101,7 +101,10 @@ extension EntityEditor{
             try viewContext.save()
             
             //merge duplicates and save
-            importer.mergeDuplicates(in: countContext)
+            Task{
+               await  importer.mergeDuplicates(in: countContext)
+            }
+            
             
             presentationMode.wrappedValue.dismiss()
         }catch{
@@ -134,11 +137,11 @@ extension EntityEditor{
 
 
 #Preview{
-    let author = PersistenceController.previewQuotes[0].author!
+    let author = PersistenceController.previewAuthors[0]
     return EntityEditor(entity: author)
 }
 
 #Preview{
-    let author = PersistenceController.previewQuotes[0].author!
+    let author = PersistenceController.previewAuthors[0]
     return EntityEditor(entity: author)
 }

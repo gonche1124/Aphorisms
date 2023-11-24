@@ -22,6 +22,9 @@
     "aa" : {
 
     },
+    "aaaa" : {
+
+    },
     "add" : {
 
     },
@@ -165,10 +168,10 @@
     "Export" : {
 
     },
-    "Export All Favorite Quotes" : {
+    "Export All Quotes" : {
 
     },
-    "Export All Quotes" : {
+    "Export Favorite Quotes" : {
 
     },
     "Favorite" : {
@@ -181,6 +184,9 @@
 
     },
     "filter theme" : {
+
+    },
+    "hello" : {
 
     },
     "Import" : {

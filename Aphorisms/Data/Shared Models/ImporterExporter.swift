@@ -21,12 +21,17 @@ class Importer:ObservableObject{
     
     @Published var isImportingQuotes:Bool
     @Published var progressStatus:StatusInfo
+    @Published var isExportingQuotes:Bool
     
     //inner context
     let bgContext:NSManagedObjectContext
     
-    init(isImportingQuotes: Bool? = nil, progressStatus: StatusInfo = StatusInfo(), context:NSManagedObjectContext) {
-        self.isImportingQuotes = isImportingQuotes ?? false
+    init(isImportingQuotes: Bool = false, 
+         isExportingQuotes:Bool = false,
+         progressStatus: StatusInfo = StatusInfo(),
+         context:NSManagedObjectContext) {
+        self.isImportingQuotes = isImportingQuotes
+        self.isExportingQuotes = isExportingQuotes
         self.progressStatus = progressStatus
         self.bgContext = context
     }
@@ -45,6 +50,8 @@ class Importer:ObservableObject{
         case authors, tags, themes, quotes
     }
     
+    //MARK: - Imprter
+    
     /// imports and merges entities from local json file
     func importLocalJSON(_ named:String, using context:NSManagedObjectContext) async throws{
         
@@ -52,38 +59,35 @@ class Importer:ObservableObject{
             isImportingQuotes = true //set the flag
         }
         
-        
         guard let asset = NSDataAsset(name: named) else {
             fatalError("Missing data asset: \(named)")
         }
         
         let quoteArray = try decodeQuotesFrom(data: asset.data)
-        //self.progressStatus = StatusInfo(title: "Decoded JSON", subtitle: "Decoded JSON2", current: 1, total: 4)
         for quote in quoteArray{
             _ = Quote(fromStruct: quote, in: context)
         }
-        //self.progressStatus = StatusInfo(title: "Converted to Core data JSON", subtitle: "XYZ", current: 2, total: 4)
-        mergeDuplicates(in: context)
+        await mergeDuplicates(in: context)
         print("finished importing local")
         
     }
     
-    func test(_ named:String, using context:NSManagedObjectContext) throws{
-        
-        //isImportingQuotes = true //set the flag
-        
-        guard let asset = NSDataAsset(name: named) else {
-            fatalError("Missing data asset: \(named)")
-        }
-        
-        let quoteArray = try decodeQuotesFrom(data: asset.data)
-        for quote in quoteArray{
-            _ = Quote(fromStruct: quote, in: context)
-        }
-        mergeDuplicates(in: context)
-        print("finished importing local")
-        
-    }
+//    func test(_ named:String, using context:NSManagedObjectContext) throws{
+//        
+//        //isImportingQuotes = true //set the flag
+//        
+//        guard let asset = NSDataAsset(name: named) else {
+//            fatalError("Missing data asset: \(named)")
+//        }
+//        
+//        let quoteArray = try decodeQuotesFrom(data: asset.data)
+//        for quote in quoteArray{
+//            _ = Quote(fromStruct: quote, in: context)
+//        }
+//        mergeDuplicates(in: context)
+//        print("finished importing local")
+//        
+//    }
     
     nonisolated func decodeLocalQuotesTEST(_ file:String)->[QuoteStruct]{
          
@@ -106,25 +110,79 @@ class Importer:ObservableObject{
         //update UI
         await MainActor.run{
             isImportingQuotes = true // setts local flag
-            progressStatus = StatusInfo(title: "decoding JSON", current: 1, total: 4)
+            progressStatus = StatusInfo(title: "Importing \(file.lastPathComponent)", subtitle: "Decoding JSON")
         }
         
         let quoteArray = try decodeQuotesFrom(file)
-        //Update UI
+        
+        //Chunks & Batches
+        let batchSize = 256
+        let total = quoteArray.count
+        let numBatches = (total / batchSize) + ((total / batchSize) % batchSize > 0 ? 1 : 0)
+        
         await MainActor.run{
-            progressStatus = StatusInfo(title: "Converting to core data", current: 2, total: 4)
-        }
-        for quote in quoteArray{
-            _ = Quote(fromStruct: quote, in: context)
+            self.progressStatus.total = Double(numBatches)
         }
         
-        //Update UI
-        await MainActor.run{
-            progressStatus = StatusInfo(title: "Finding duplicates...", current: 3, total: 4)
+        //Iterate over the batches
+        for batchNumber in 0..<numBatches {
+            
+            // Determine the range for this batch.
+           let batchStart = batchNumber * batchSize
+           let batchEnd = batchStart + min(batchSize, total - batchNumber * batchSize)
+           let range = batchStart..<batchEnd
+            
+            // Create a batch for this range from the decoded JSON.
+            let quoteBatch = quoteArray[range]
+            
+            await MainActor.run{
+                self.progressStatus.title = "Processing Batch \(batchNumber) of \(numBatches) [\(batchNumber*batchSize) quotes]"
+                self.progressStatus.current = Double(batchNumber)
+                self.progressStatus.subtitle = "Converting to Core Data"
+            }
+            Logger.importLogger.info("Processing Batch:\(batchNumber) of \(numBatches) [\(batchNumber*batchSize) quotes]")
+            
+            //await convertStructToCD(quoteBatch, using: context, batchNumber: batchNumber)
+            for quote in quoteBatch{
+                _ = Quote(fromStruct: quote, in: context)
+            }
+            
+            await mergeDuplicates(in: context, withUpdates: true)
+            
+            
+            try context.save()
+//            context.performAndWait {
+//                context.reset()
+//            }
+            
+            
         }
         
-        mergeDuplicates(in: context)
+//        //Update UI
+//        await MainActor.run{
+//            progressStatus = StatusInfo(title: "Converting to core data", current: 2, total: 4)
+//        }
+//        for quote in quoteArray{
+//            _ = Quote(fromStruct: quote, in: context)
+//        }
+//        
+//        //Update UI
+//        await MainActor.run{
+//            progressStatus = StatusInfo(title: "Finding duplicates...", current: 3, total: 4)
+//        }
+//        
+//        await mergeDuplicates(in: context, withUpdates: true)
     }
+    
+    /// Receives  an ArraySlice frm an array of QuotesStructs to convert it to core data, SAVE?  and remove duplicates
+//    private func convertStructToCD(_ list:ArraySlice<QuoteStruct>, using context:NSManagedObjectContext, batchNumber: Int = 1) async {
+//        
+//        for quote in list{
+//            _ = Quote(fromStruct: quote, in: context)
+//        }
+//        
+//        await mergeDuplicates(in: context, withUpdates: true)
+//    }
     
     //MARK: - Decoders
     
@@ -146,22 +204,27 @@ class Importer:ObservableObject{
         Logger.importLogger.debug("will decode data")
         //Setups the decoder
         let decoder = JSONDecoder()
-        guard let loaded = try? decoder.decode([QuoteStruct].self, from: data) else {
-            fatalError("Failed to decode data")
-        }
+        let loaded = try decoder.decode([QuoteStruct].self, from: data)
+//        guard let loaded = try? decoder.decode([QuoteStruct].self, from: data) else {
+//            fatalError("Failed to decode data")
+//        }
         return loaded
     }
     
     
     //MARK: - Duplicates
     
-    func mergeDuplicates(_ forTypes: [mergeType] = mergeType.allCases, in context: NSManagedObjectContext){
+    func mergeDuplicates(_ forTypes: [mergeType] = mergeType.allCases, in context: NSManagedObjectContext, withUpdates:Bool = false) async{
         
         //Author
         if forTypes.contains(.authors){
-//            MainActor.run{
-//                self.progressStatus = StatusInfo(title: "Looking for Author duplicates", subtitle: "XYZ", current: 3.2, total: 4)
-//            }
+            if withUpdates{
+                await MainActor.run{
+                    self.progressStatus.subtitle = "Looking for Author duplicates"
+                    //self.progressStatus = StatusInfo(title: "Looking for Author duplicates", subtitle: "XYZ", current: 3.2, total: 4)
+                }
+            }
+
             duplicates(for: Author.self, keypath: \.unwrappedFuzzy, in: context)
                 .forEach{ mergeAuthors(withName: $0, context: context)}
         }
@@ -169,6 +232,12 @@ class Importer:ObservableObject{
         //Remove Duplicated Themes, mergining its quotes
         //self.progressStatus = StatusInfo(title: "Looking for Topic duplicates", subtitle: "XYZ", current: 3.4, total: 4)
         if forTypes.contains(.themes){
+            if withUpdates{
+                await MainActor.run{
+                    self.progressStatus.subtitle = "Looking for Theme Duplicates"
+                    //self.progressStatus = StatusInfo(title: "Looking for Themes duplicates", subtitle: "XYZ", current: 3.3, total: 4)
+                }
+            }
             duplicates(for: Theme.self, keypath: \.unwrappedFuzzy, in: context)
                 .forEach{ mergeTheme(withName: $0, context: context)}
         }
@@ -176,22 +245,31 @@ class Importer:ObservableObject{
         //Remove Duplicate Tags, merging its quotes
         //self.progressStatus = StatusInfo(title: "Looking for tags duplicates", subtitle: "XYZ", current: 3.6, total: 4)
         if forTypes.contains(.tags){
+            if withUpdates{
+                await MainActor.run{
+                    self.progressStatus.subtitle = "Looking for Tag Duplicates"
+                }
+            }
             duplicates(for: Tag.self, keypath: \.unwrappedFuzzy, in: context)
                 .forEach{mergeTag(withName: $0, context: context)}
         }
         
         //Remove Duplicated Quotes
-        //self.progressStatus = StatusInfo(title: "Looking for Quotes duplicates", subtitle: "XYZ", current: 3.8, total: 4)
         if forTypes.contains(.quotes){
+            if withUpdates{
+                await MainActor.run{
+                    self.progressStatus.subtitle = "Looking for Quote Duplicates"
+                }
+            }
             duplicates(for: Quote.self, keypath: \.unwrappedFuzzy, in: context)
                 .forEach{safeMergeQuotes(withText: $0, context: context)}
         }
     }
     
-    /// <#Description#>
+    /// Finds the duplicate entities and returns the string that was used for the mathcing and dup finding
     /// - Parameters:
     ///   - for: Entity Type used to find duplicates
-    ///   - keypath: <#keypath description#>
+    ///   - keypath: keypath to use to determine if there are duplcates.
     ///   - context: managed object context used to perform the search of the dulicate entities
     /// - Returns: Array of strings that represent the unique keys from the keypath passed that are duplicated
     private func duplicates<T>(for: T.Type, keypath:KeyPath<T, String>, in context:NSManagedObjectContext)->[String] where T:NSManagedObject {
@@ -330,9 +408,9 @@ class Importer:ObservableObject{
     
     
     //MARK: - Export
-    func exportAllQuotes()->Data?{
+    func encodeQuotes(predicate:NSPredicate = NSPredicate(value: true))->Data?{
         
-        let allQuotes = self.allQuotes()
+        let allQuotes = self.allQuotes(predicate: predicate)
         var structsQuotes = allQuotes.map{$0.quoteStruct}
         structsQuotes = structsQuotes.sorted{$0.authorName > $1.authorName}
         Logger.importLogger.info("Converted \(structsQuotes.count) quotes to structs")

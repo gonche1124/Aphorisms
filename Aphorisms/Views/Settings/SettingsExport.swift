@@ -17,25 +17,32 @@ struct SettingsExport: View {
     
     @EnvironmentObject var importer: Importer
     
-    @State private var shareURL:URL = URL(string:"https://apple.com")!
     @State var exportDocument:JSONDocument?
-    
-    @State private var presentExport:Bool = false
+    @State private var showExport:Bool = false
     
     var body: some View {
         
         GroupBox("Export"){
-            Button(action: {
-               // exportAndSavequotes()
-                exportAllQQ()
-            }, label: {
-                Text("Export All Quotes")
+            
+            Button(action: {exportQuotes()}, label: {
+                Label("Export All Quotes", systemImage: "square.and.arrow.up.on.square")
             })
-            Button(action: {}, label: {
-                Text("Export All Favorite Quotes")
+            
+            Button(action: {exportQuotes(Quote.favoritePredicate)}, label: {
+                Label("Export Favorite Quotes", systemImage: "square.and.arrow.up.on.square")
             })
+            
         }
-        .fileExporter(isPresented: $presentExport, document: exportDocument, contentType: .json, defaultFilename: defaultFileName){ result in
+        .disabled(importer.isExportingQuotes)
+        .overlay{
+            if importer.isExportingQuotes {
+                Text("aaaa")
+                //StatusProgressView(status: $importer.progressStatus)
+            }
+        }
+       
+        
+        .fileExporter(isPresented: $showExport, document: exportDocument, contentType: .json, defaultFilename: defaultName){ result in
             switch result {
                     case .success(let url):
                         print("Saved to \(url)")
@@ -43,74 +50,35 @@ struct SettingsExport: View {
                         print(error.localizedDescription)
                     }
         }
-        
-//        if importer.isImportingQuotes {
-//            StatusProgressView(status: $importer.progressStatus)
-//                .padding()
-//        }
     }
     
-    var defaultFileName:String{
+    var defaultName:String{
         "Export\(Date().formatted(date: .abbreviated, time: .omitted)).json"
     }
     
-    func exportAllQQ(){
-        if let quotesData = importer.exportAllQuotes(){
-            let myDocument = JSONDocument(data: quotesData)
-            exportDocument = myDocument
-            presentExport = true
-        }
-    }
-    
-    func exportQuotesToFile(){
-        //Get quotes
-        do{
-            if let quotesData = importer.exportAllQuotes(){
-                if let jsonString = String(data: quotesData, encoding: .utf32){
-                    if let tempURL = FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask).first {
-                        let pathURL = tempURL.appending(component: "Export\(Date().formatted(date: .complete, time: .omitted)).json")
-                        
-                        try jsonString.write(to: pathURL, atomically: true, encoding: .utf32)
-                        //shareURL = pathURL
-                        //presentShareSheet.toggle()
-                    }
-                }
-            }
-        }catch{
-            print(error.localizedDescription)
+    //uses the filter to fecth quotes, convert them to data and export into a fle chose by theuse
+    func exportQuotes(_ filtered:NSPredicate = NSPredicate(value: true)){
+        importer.isExportingQuotes = true
+        
+        defer{
+            importer.isExportingQuotes = false
         }
         
-    }
-    
-    func deleteTempFile(){
-        do{
-            try FileManager.default.removeItem(at: shareURL)
-            Logger.importLogger.info("removed the temp file at: \(shareURL.absoluteString)")
-        }catch{
+        importer.progressStatus = StatusInfo(title: "Exporting quotes")
+        sleep(5)
+        Task{
             
-        }
-    }
-    
-    func exportAndSavequotes(){
-        guard let desktopD = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
-            print("no desktop")
-            return
-        }
-        
-        let location:URL = desktopD.appendingPathComponent("exportTest.json")
-        //let io = Importer(context: PersistenceController.shared.container.newBackgroundContext())
-        if let localData = importer.exportAllQuotes(){
-            do{
-                try localData.write(to: location)
-                print("location: \(location.absoluteString)")
-            }catch{
-                print("cant save: \(error.localizedDescription)")
+            if let quotesData = importer.encodeQuotes(predicate: filtered){
+                let myDocument = JSONDocument(data: quotesData)
+                exportDocument = myDocument
+                showExport = true
             }
         }
+
     }
-    
 }
 
 #Preview {
     SettingsExport()
+        .padding()
 }

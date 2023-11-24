@@ -22,10 +22,7 @@ struct StatusInfo {
     }
     
     var isDetermined:Bool{
-        guard let current else { return false }
-        
-        guard let total else { return false }
-        
+        guard let current, let total else {return false}
         return current <= total
     }
     

@@ -32,6 +32,22 @@ struct PersistenceController {
         
     }()
     
+    static let previewAuthors:[Author] = {
+        
+        let moc = PersistenceController.preview.container.viewContext
+        print("did create shared context in preview")
+        let frq = Author.fetchRequest()
+        
+        do {
+            let objects = try moc.fetch(frq)
+            return objects
+        }catch {
+            print("no quotes available in simulator")
+            return []
+        }
+        
+    }()
+    
     
     /// Preview for Simulation
     static var preview: PersistenceController = {
@@ -51,8 +67,6 @@ struct PersistenceController {
           for quote in Wsquotes100{
               _ = Quote(fromStruct: quote, in: viewContext)
           }
-        Importer(context: viewContext).mergeDuplicates(in: viewContext)
-         //await Importer().importLocalJSON("WSQuotes100Preview", using: viewContext)
         
         do{
             try viewContext.save()
@@ -63,37 +77,17 @@ struct PersistenceController {
 
         }
         
-          
-          //let a :[Author] = Importer().duplicateEntities(context: viewContext)
-          //TODO: Move to background Task
-//          let dubAuthorNames :[String] = Importer().duplicateEntities(for: Author.self, keypath: \.unwrappedName, context: viewContext)
-//          dubAuthorNames.forEach{ name in
-//              Importer().mergeAuthors(withName: name, context: viewContext)
-//          }
-        
-//        do { try viewContext.save()} 
-//        catch {
-//            let nsError = error as NSError
-//                   fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
-//               }
-        
-//        //Task{
-//            do {
-//                var io = Importer()
-//                try io.test("AZQuotes100Preview", using: viewContext)
-//                try io.test("WSQuotes100Preview", using: viewContext)
+//        Task{
+//           await  Importer(context: viewContext).mergeDuplicates(in: viewContext)
+//            do{
 //                try viewContext.save()
-//            } catch {
-//                // Replace this implementation with code to handle the error appropriately.
-//                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
+//                print("did save")
+//            }catch {
 //                let nsError = error as NSError
 //                print("will error: \(nsError.userInfo) \n \(nsError.localizedDescription)")
-//                fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
+//
 //            }
-//        //}
-
-        //print(dubAuthorNames)
-        //print(dubAuthorNames.count)
+//        }
         
         return result
     }()
