@@ -81,12 +81,6 @@
     "Author" : {
 
     },
-    "author dash" : {
-
-    },
-    "author quote" : {
-
-    },
     "AuthorList.searchPrompt" : {
       "comment" : "prompt to for the search bar in the Author list",
       "localizations" : {
@@ -184,6 +178,9 @@
 
     },
     "filter theme" : {
+
+    },
+    "ForTesting" : {
 
     },
     "hello" : {

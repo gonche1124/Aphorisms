@@ -33,6 +33,7 @@ struct AphorismsApp: App {
         Settings{
             SettingsContainer()
                 .frame(width: 500, height: 300)
+                .environment(\.managedObjectContext, persistenceController.container.viewContext)
                 .environmentObject(updatter)
                 .environmentObject(importer)
         }

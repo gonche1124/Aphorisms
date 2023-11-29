@@ -72,22 +72,6 @@ class Importer:ObservableObject{
         
     }
     
-//    func test(_ named:String, using context:NSManagedObjectContext) throws{
-//        
-//        //isImportingQuotes = true //set the flag
-//        
-//        guard let asset = NSDataAsset(name: named) else {
-//            fatalError("Missing data asset: \(named)")
-//        }
-//        
-//        let quoteArray = try decodeQuotesFrom(data: asset.data)
-//        for quote in quoteArray{
-//            _ = Quote(fromStruct: quote, in: context)
-//        }
-//        mergeDuplicates(in: context)
-//        print("finished importing local")
-//        
-//    }
     
     nonisolated func decodeLocalQuotesTEST(_ file:String)->[QuoteStruct]{
          
@@ -224,7 +208,7 @@ class Importer:ObservableObject{
                     //self.progressStatus = StatusInfo(title: "Looking for Author duplicates", subtitle: "XYZ", current: 3.2, total: 4)
                 }
             }
-
+            
             duplicates(for: Author.self, keypath: \.unwrappedFuzzy, in: context)
                 .forEach{ mergeAuthors(withName: $0, context: context)}
         }
@@ -273,7 +257,7 @@ class Importer:ObservableObject{
     ///   - context: managed object context used to perform the search of the dulicate entities
     /// - Returns: Array of strings that represent the unique keys from the keypath passed that are duplicated
     private func duplicates<T>(for: T.Type, keypath:KeyPath<T, String>, in context:NSManagedObjectContext)->[String] where T:NSManagedObject {
-        Logger.importLogger.debug("Will find duplicates for \(T.Type.self) using:\(keypath.debugDescription)")
+        Logger.importLogger.debug("Looking for \(T.Type.self) duplicates using:\(keypath.debugDescription)")
         //Check that the entity name is not empty
         guard let entityName = T.entity().name else {
             return []
@@ -316,8 +300,12 @@ class Importer:ObservableObject{
     //Merge N Authors
     private func mergeAuthors(withName:String, context:NSManagedObjectContext){
         //Checks it is still a duplicate
+        Logger.mergingLogger.info("Will merge author with name: \(withName)")
         var duplicateAuthors = nonDuplicateEntities(Author.self, with: withName, in: context)
-        guard !duplicateAuthors.isEmpty else { return }
+        guard !duplicateAuthors.isEmpty else {
+            Logger.mergingLogger.info("Author with name: \(withName) no longer a duplicate")
+            return
+        }
         
         //Define winner and loosers
         let winner = duplicateAuthors.first!
@@ -330,6 +318,7 @@ class Importer:ObservableObject{
             }
             context.delete(author)
         }
+        Logger.mergingLogger.info("Did merge author with name: \(withName) and \(duplicateAuthors.count) duplicates")
     }
     
     

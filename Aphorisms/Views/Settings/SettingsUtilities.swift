@@ -13,6 +13,7 @@ struct SettingsUtilities: View {
     //env objects
     @EnvironmentObject var updatter: EntitiesUpdatter
     @EnvironmentObject var importer: Importer
+    @Environment(\.managedObjectContext) var context
     
     @State private var isExporting:Bool = false
     
@@ -34,9 +35,7 @@ struct SettingsUtilities: View {
                 })
                 .disabled(importer.isImportingQuotes)
                 
-                Button("Settings.Utilities.ImportURL"){
-                    
-                }
+                Button("Settings.Utilities.ImportURL"){}
             }
             .fileImporter(isPresented: $showFileChooser, allowedContentTypes: [.json]) { result in
                 
@@ -58,8 +57,6 @@ struct SettingsUtilities: View {
     var importingString:String{
         importer.isImportingQuotes ? String(localized: "ImportButton.Importing", comment:"label for when the button to indicate it is imoprting") : String(localized: "ImportButton.Import_Custom", comment: "Import button to indicate action of imoprt quote")
     }
-    
-
     
     
     func importFile(selectedPath:URL){

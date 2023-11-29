@@ -8,7 +8,7 @@
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
             uuid = "FC43D8A6-062E-4CC4-BAEA-E1087D2B99C6"
-            shouldBeEnabled = "Yes"
+            shouldBeEnabled = "No"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "Aphorisms/Data/Core Data/NSManagedObjectContext+Extensions.swift"
@@ -18,6 +18,20 @@
             endingLineNumber = "129"
             landmarkName = "searchKey"
             landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.SymbolicBreakpoint">
+         <BreakpointContent
+            uuid = "660B85B0-5E32-41F6-9E81-34448B330034"
+            shouldBeEnabled = "Yes"
+            nameForDebugger = "Symbolic"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            symbolName = ""
+            moduleName = "">
+            <Locations>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

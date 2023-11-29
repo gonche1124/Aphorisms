@@ -6,43 +6,66 @@
 //
 
 import SwiftUI
+import CoreData
+
+//struct RegexRule:Identifiable{
+//    var id:String
+//    var title:String
+//    var regexRule:Regex<Any>
+//    var description:String
+//}
+
 
 struct SettingsRules: View {
     
-    @AppStorage("import_author_dash") var importAuthorDash:Bool = false
-    @AppStorage("import_author_doubleQuote") var importAuthorDoubleQuote:Bool = false
-    @AppStorage("import_author_hasParenthesis") var importAuthorParenthesis:Bool = false
+    @Environment(\.managedObjectContext) var context
+    
+//    @AppStorage("Rule_author_startsWithDash") var importAuthorDash:Bool = false
+//    @AppStorage("import_author_doubleQuote") var importAuthorDoubleQuote:Bool = false
+//    @AppStorage("import_author_hasParenthesis") var importAuthorParenthesis:Bool = false
+    
+    @StateObject var ruleModel = DataCleanupModel()
     
     var body: some View {
         
-        Toggle(isOn: $importAuthorDash, label: {
-            Text("author dash")
-        })
+        Form{
+            Section("Author"){
+                ForEach($ruleModel.authorRules){ $rule in
+                    Toggle(isOn: $rule.isActive){
+                        Text(rule.title)
+                        Text(rule.description)
+                    }
+                }
+            }
+        }
         
-        Toggle(isOn: $importAuthorDoubleQuote, label: {
-            Text("author quote")
-        })
+           
+            Button(action: {
+                updateCoreData2()
+            }, label: {
+                Text("Apply rules now")
+            })
+            
+            Button("ForTesting"){
+                testingFunction()
+            }
         
-        Toggle(isOn: $importAuthorParenthesis, label: {
-            Text("author quote")
-        })
+    }
+    
+    func updateCoreData2(){
+        ruleModel.processRules()
         
-        Button(action: {
-            updateCoreDataWithRules()
-        }, label: {
-            Text("Apply rules now")
-        })
     }
     
     func updateCoreDataWithRules(){
         
         let tt = Author.fetchRequest()
         tt.predicate = NSPredicate(value:true)
-        if let dd = try? RulesModel().bgMOC.fetch(tt){
+        if let dd = try? DataCleanupModel().bgMOC.fetch(tt){
             dd.forEach{print($0.unwrappedName)}
         }
         
-        let RM = RulesModel()
+        let RM = DataCleanupModel()
         let lmoc = RM.bgMOC
         
         //starts with dash
@@ -51,7 +74,7 @@ struct SettingsRules: View {
         }
 
         //starts with double quote
-        if let regexDQ = try? Regex(#"^\\"#) {
+        if let regexDQ = try? Regex(#"^\\""#) {
             RM.applyRegex(regexDQ, for: Author.self, updating: \.name, in: lmoc)
         }
 
@@ -73,8 +96,19 @@ struct SettingsRules: View {
 
         
     }
+    
+    func testingFunction(){
+        //Prints all themes:
+        //TODO: FetchRequets gives errors!
+        let fr = NSFetchRequest<Theme>(entityName: "Theme")//Theme.fetchRequest()
+        fr.sortDescriptors = [NSSortDescriptor(key: "name", ascending: true)]
+        let results = try? context.fetch(fr)
+        let out = results?.compactMap{$0.name ?? ""}
+        print(out)
+    }
 }
 
 #Preview {
     SettingsRules()
+        .padding()
 }

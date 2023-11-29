@@ -16,7 +16,22 @@ extension Author {
         return NSFetchRequest<Author>(entityName: "Author")
     }
 
-    @NSManaged public var name: String?
+    //@NSManaged public var name: String?
+    @NSManaged fileprivate var primitiveName:String?
+    @objc public var name:String?{
+        get{
+            willAccessValue(forKey: #keyPath(Author.name))
+            let value = primitiveName
+            didAccessValue(forKey: #keyPath(Author.name))
+            return value
+        }
+        set{
+            willChangeValue(for: \.name)
+            primitiveName = newValue
+            nameFuzzy = newValue?.fuzzyString
+            didChangeValue(for: \.name)
+        }
+    }
     @NSManaged public var nameFuzzy: String?
     @NSManaged public var totalQuotes: Int32
     @NSManaged public var quotes: NSSet?
@@ -43,4 +58,5 @@ extension Author {
 extension Author : Identifiable {
 
 }
+
 
