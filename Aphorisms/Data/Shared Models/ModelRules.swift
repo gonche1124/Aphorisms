@@ -17,36 +17,40 @@ class DataCleanupModel:ObservableObject{
     let bgMOC = PersistenceController.shared.container.newBackgroundContext()
     
     //Author Rules
-    @Published var authorRules:[RegexRule] = [RegexRule(title: "Starts with Dash", pattern: #"^-"#, description: "Removes dashes at the start of the name"),
-                               RegexRule(title: "Starts with doule quotes", pattern: #"^""#, description: "Removes double quotes at the start of the name"),
-                               RegexRule(title: "Ends with doule quotes", pattern: #""$"#, description: "Removes double quotes at the end of the name"),
-                               RegexRule(title: "Parenthesis at beginning ", pattern: #"^\(.*\)[\, ]*"#, description: "Removes words inside parenthesis at start of name")]
-    //Theme Rules
+    @Published var authorRules:[RegexRule] = 
+            [RegexRule(title: "Starts with Dash", pattern: #"^-"#, description: "Removes dashes at the start of the name"),
+             RegexRule(title: "Starts with doule quotes", pattern: #"^""#, description: "Removes double quotes at the start of the name"),
+             RegexRule(title: "Ends with doule quotes", pattern: #""$"#, description: "Removes double quotes at the end of the name"),
+             RegexRule(title: "Parenthesis at beginning ", pattern: #"^\(.*\)[\, ]*"#, description: "Removes words inside parenthesis at start of name"),
+             RegexRule(title: "Biblical Verses", pattern: #" [\d]{1,2}: ?[\d]{1,2}-?[\d]*"#, description: "Removes the trailing verses of biblica references")]
     
-    func startWith(_ initialCharacter:String, saving:Bool = true, moc:NSManagedObjectContext? = nil){
-        
-        //Fetch Request
-        let authorFRQ = Author.fetchRequest()
-        authorFRQ.predicate = NSPredicate(format:"name BEGINSWITH [cd] %@", initialCharacter)
-        
-        //define moc
-        let lmoc =  moc ?? self.bgMOC
-        
-        guard let authors = try? lmoc.fetch(authorFRQ), !authors.isEmpty else {
-            return
-        }
-        //update values
-        for item in authors {
-            if let name = item.name {
-                item.name = String(name.dropFirst())
-            }
-        }
-        
-        // conditionally save
-        if saving {
-            try? lmoc.save()
-        }
-    }
+    //Theme Rules
+    @Published var themeRules:[String] = [""]
+    
+//    func startWith(_ initialCharacter:String, saving:Bool = true, moc:NSManagedObjectContext? = nil){
+//        
+//        //Fetch Request
+//        let authorFRQ = Author.fetchRequest()
+//        authorFRQ.predicate = NSPredicate(format:"name BEGINSWITH [cd] %@", initialCharacter)
+//        
+//        //define moc
+//        let lmoc =  moc ?? self.bgMOC
+//        
+//        guard let authors = try? lmoc.fetch(authorFRQ), !authors.isEmpty else {
+//            return
+//        }
+//        //update values
+//        for item in authors {
+//            if let name = item.name {
+//                item.name = String(name.dropFirst())
+//            }
+//        }
+//        
+//        // conditionally save
+//        if saving {
+//            try? lmoc.save()
+//        }
+//    }
     
     func hasParenthesis(saving:Bool = true, moc:NSManagedObjectContext? = nil){
         

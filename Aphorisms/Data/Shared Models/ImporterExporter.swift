@@ -205,7 +205,6 @@ class Importer:ObservableObject{
             if withUpdates{
                 await MainActor.run{
                     self.progressStatus.subtitle = "Looking for Author duplicates"
-                    //self.progressStatus = StatusInfo(title: "Looking for Author duplicates", subtitle: "XYZ", current: 3.2, total: 4)
                 }
             }
             
@@ -214,12 +213,10 @@ class Importer:ObservableObject{
         }
         
         //Remove Duplicated Themes, mergining its quotes
-        //self.progressStatus = StatusInfo(title: "Looking for Topic duplicates", subtitle: "XYZ", current: 3.4, total: 4)
         if forTypes.contains(.themes){
             if withUpdates{
                 await MainActor.run{
                     self.progressStatus.subtitle = "Looking for Theme Duplicates"
-                    //self.progressStatus = StatusInfo(title: "Looking for Themes duplicates", subtitle: "XYZ", current: 3.3, total: 4)
                 }
             }
             duplicates(for: Theme.self, keypath: \.unwrappedFuzzy, in: context)
@@ -227,7 +224,6 @@ class Importer:ObservableObject{
         }
        
         //Remove Duplicate Tags, merging its quotes
-        //self.progressStatus = StatusInfo(title: "Looking for tags duplicates", subtitle: "XYZ", current: 3.6, total: 4)
         if forTypes.contains(.tags){
             if withUpdates{
                 await MainActor.run{
