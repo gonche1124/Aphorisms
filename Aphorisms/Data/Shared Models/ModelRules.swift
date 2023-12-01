@@ -9,7 +9,7 @@ import Foundation
 import CoreData
 import Swift
 import OSLog
-
+import NaturalLanguage
 
 
 class DataCleanupModel:ObservableObject{
@@ -25,8 +25,61 @@ class DataCleanupModel:ObservableObject{
              RegexRule(title: "Biblical Verses", pattern: #" [\d]{1,2}: ?[\d]{1,2}-?[\d]*"#, description: "Removes the trailing verses of biblica references")]
     
     //Theme Rules
-    @Published var themeRules:[SplitRule] =
-             [SplitRule(title: "Multiple Themes", splitWord: " and ", description: "Splits themes that are combined by the AND connector")]
+    @Published var themeRules:[RuleWrapper] =
+    [RuleWrapper("Multiple Themes", splitWord: " and ", description: "Splits themes that are combined by the AND connector"),
+     RuleWrapper("Lexical Reduction", tagger: .lexicalClass, description: "Uses lexical classes to identify the words e.g. Noun, Adverb, Adjetive and then simplifies the theme")
+     ]
+        
+//        Rules.split(SplitRule(title: "Multiple Themes", splitWord: " and ", description: "Splits themes that are combined by the AND connector")),
+//     Rules.nlp(NLPRule(title: "Lexical Reduction", tagScheme: .lexicalClass, description: "Uses lexical classes to identify the words e.g. Noun, Adverb, Adjetive and then simplifies the theme"))]
+    
+    //MARK: -
+    
+    func processRules(){
+        Task{
+            //creates imprter for merging
+            let importer = Importer(context: bgMOC)
+            
+            // process Author rules
+            let authorRulesToApply = authorRules.filter{$0.isActive == true}
+            for rule in authorRulesToApply{
+                Logger.ruleLogger.info("==Applying \(rule.title) to author with regex: \(rule.pattern)")
+                if let regexPattern = try? Regex(rule.pattern) {
+                    let tot = self.applyRegex(regexPattern, for: Author.self, updating: \.name, in: bgMOC)
+                    Logger.ruleLogger.info("==Changed: \(tot)")
+                }
+                
+                //Saves changes
+                try? bgMOC.saveIfNeeded()
+            }
+            
+            // Process Theme Rules
+            let themesRulesToApply = themeRules.filter{$0.isActive == true}
+            for item in themesRulesToApply{
+                
+                switch item.rule {
+                case .regex(let string):
+                    print("")
+                case .nlp(let tagger):
+                    Logger.ruleLogger.info("==Applying \(item.title) to theme using Tagger: \(tagger.rawValue)")
+                    let tot = applyLexicalRules(for: Theme.self, updating: \.name, in: bgMOC)
+                    Logger.ruleLogger.info("==Changed: \(tot) themes")
+                case .split(let splitWord):
+                    Logger.ruleLogger.info("==Applying \(item.title) to theme using splitWord: \(splitWord)")
+                    let (tot, totNew) = splitElements(by: splitWord, for: Theme.self, updating: \.name, in: bgMOC)
+                    Logger.ruleLogger.info("==Changed: \(tot) and added: \(totNew)")
+                }
+                
+                //Saves changes
+                try? bgMOC.saveIfNeeded()
+            }
+            
+            
+            try? bgMOC.saveIfNeeded()
+            await importer.mergeDuplicates([.authors], in: bgMOC)
+            try? bgMOC.saveIfNeeded()
+        }
+    }
     
     /// generic fuvtion to substitute a match in a string with ""
     func applyRegex<T>(_ regex:Regex<AnyRegexOutput>, for managedObjectType:T.Type,updating:WritableKeyPath<T, String?>, in moc:NSManagedObjectContext) -> Int
@@ -59,7 +112,52 @@ class DataCleanupModel:ObservableObject{
     }
     
     /// Splits the element by the separator and adds it to the quote.
-    func splitElements<T>(by splitString:String, for managedObjectType:T.Type, updating:WritableKeyPath<T, String?>, in moc:NSManagedObjectContext) -> Int where T:NSManagedObject{
+    func splitElements<T>(by splitString:String, for managedObjectType:T.Type, updating:WritableKeyPath<T, String?>, in moc:NSManagedObjectContext) -> (Int, Int)
+    where T:NSManagedObject{
+        
+        guard let entityName = T.entity().name else {
+            print("no entity name")
+            return (0, 0)
+        }
+        let request = NSFetchRequest<T>(entityName: entityName)
+        request.predicate = NSPredicate(value:true)
+        
+        //check for values.... unnecesary??
+        guard let entities = try? moc.fetch(request), !entities.isEmpty else {
+            print ("No match")
+            return (0, 0)
+        }
+        
+        //Iterate over entities and split them up
+        var counter = 0
+        var newElements = 0
+        for var entity in entities{
+            if let name = entity[keyPath: updating], name.lowercased().contains(splitString){
+                let components = name.lowercased().components(separatedBy: splitString)
+                Logger.ruleLogger.info("Splitting: \(name) into: \(components.joined(separator: " ,"))")
+                for (n, newName)  in components.enumerated() {
+                    if n == 0 {
+                        entity[keyPath: updating] = newName.capitalized
+                    }else{
+                        //CReate new entity and add the relatiionships.
+                        let newEntity = managedObjectType.init(context: moc)
+                        newEntity.setValue(newName.capitalized, forKey: "name")
+                        newEntity.setValue(newName.fuzzyString, forKey: "nameFuzzy")
+                        if let quoteArray = entity.value(forKey: "quotes") as? Set<Quote>{
+                            newEntity.setValue(quoteArray, forKey: "quotes")
+                        }
+                        newElements = newElements + 1
+                    }
+                }
+                counter = counter + 1
+            }
+        }
+        return (counter, newElements)
+    }
+    
+    /// Appliy Lexical rules to the entities that have more than one name. Uses NLP
+    func applyLexicalRules<T>(for managedObjectType:T.Type, updating:WritableKeyPath<T, String?>,in moc:NSManagedObjectContext)->Int
+    where T:NSManagedObject{
         
         guard let entityName = T.entity().name else {
             print("no entity name")
@@ -74,56 +172,63 @@ class DataCleanupModel:ObservableObject{
             return 0
         }
         
-        //Iterate over entities and split them up
-        var counter = 0
+        //Creates tagger and processes the data in LOWERCASE to help it out. See "Amazing Friend vs Amazing friend vs amazing friend" for an example
+        let tagger = NLTagger(tagSchemes: [.lexicalClass])
+        let options : NLTagger.Options = [.omitPunctuation, .omitWhitespace]
         for var entity in entities{
-            if let name = entity[keyPath: updating], name.lowercased().contains(splitString){
-                let components = name.lowercased().components(separatedBy: splitString)
-                for (n, newName)  in components.enumerated() {
-                    if n == 0 {
-                        entity[keyPath: updating] = newName
-                    }else{
-                        //CReate new entity and add the relatiionships.
-                        let newEntity = managedObjectType.init(context: moc)
-                        newEntity.setValue(newName, forKey: "name")
-                        newEntity.setValue(newName.fuzzyString, forKey: "nameFuzzy")
-                        //set quotes that were associated to the original Entity.
-                        if let quoteArray = entity.value(forKey: "quotes") as? [Quote]{
-                            newEntity.setValue(quoteArray, forKey: "quotes")
-                        }
-                        
-                        
+            if let name = entity[keyPath: updating], name.split(separator: " ").count > 1{
+                var output = [(String, NLTag)]() //array to hold them
+                tagger.string = name.lowercased()
+                tagger.enumerateTags(in: name.startIndex..<name.endIndex, unit: .word, scheme: .lexicalClass, options: options){ tag, tokenRange in
+                    if let tag = tag {
+                        output.append((String(name[tokenRange]),tag))
                     }
+                    return true
                 }
+                Logger.ruleLogger.info("Tagging \(T.description()) with name: \(name) ----> (\(output.map{$0.1.rawValue}.joined(separator: "--")))")
             }
         }
         
-        return counter
+        
+        return 0
     }
     
-    //MARK: -
+ 
+    private func resolve(lexicalTagArray:[(String, NLTag)])->String{
+        
+        //Adjetive + Noun -> Noun
+        
+        
+        //Adverb + Adjetive = Adjective?
+        
+        //verb + Adjerive
+        
+        //Adjective + Adjective = Should we xreate 2 entities?
+        
+        //Verb + pronoun = Verb?
+        
+        //Verb+Noun=Not clear
+        
+        return ""
+    }
     
-    func processRules(){
-        Task{
-            //creates imprter for merging
-            let importer = Importer(context: bgMOC)
-            
-            // process Author rules
-            let rulesToApply = authorRules.filter{$0.isActive == true}
-            for item in rulesToApply{
-                Logger.ruleLogger.info("==Applying \(item.title) to author with regex: \(item.pattern)")
-                if let regexPattern = try? Regex(item.pattern) {
-                    let tot = self.applyRegex(regexPattern, for: Author.self, updating: \.name, in: bgMOC)
-                    Logger.ruleLogger.info("==Changed: \(tot)")
-                }
-            }
-            
-            try? bgMOC.saveIfNeeded()
-            await importer.mergeDuplicates([.authors], in: bgMOC)
-            try? bgMOC.saveIfNeeded()
+    
+    private func getEntitiesToApplyRule<T>(for managedObjectType:T.Type, in moc:NSManagedObjectContext )->[T] where T:NSManagedObject{
+        
+        guard let entityName = T.entity().name else {
+            print("no entity name")
+            return []
         }
+        let request = NSFetchRequest<T>(entityName: entityName)
+        request.predicate = NSPredicate(value:true)
+        
+        //check for values.... unnecesary??
+        guard let entities = try? moc.fetch(request), !entities.isEmpty else {
+            print ("No match")
+            return []
+        }
+        return entities
+        
     }
-    
-    
-    
+
 }

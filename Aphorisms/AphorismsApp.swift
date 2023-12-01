@@ -32,7 +32,8 @@ struct AphorismsApp: App {
         #if os(macOS)
         Settings{
             SettingsContainer()
-                .frame(width: 500, height: 300)
+                //.frame(width: 500, height: 300)
+                .frame(minWidth: 500, idealWidth: 500, minHeight: 300, idealHeight: 300)
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
                 .environmentObject(updatter)
                 .environmentObject(importer)
