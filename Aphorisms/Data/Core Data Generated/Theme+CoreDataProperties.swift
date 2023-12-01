@@ -15,8 +15,24 @@ extension Theme {
     @nonobjc public class func fetchRequest() -> NSFetchRequest<Theme> {
         return NSFetchRequest<Theme>(entityName: "Theme")
     }
-
-    @NSManaged public var name: String?
+    
+    @NSManaged fileprivate var primitiveName:String?
+    @objc public var name:String?{
+        get{
+            willAccessValue(forKey: #keyPath(Theme.name))
+            let value = primitiveName
+            didAccessValue(forKey: #keyPath(Theme.name))
+            return value
+        }
+        set{
+            willChangeValue(for: \.name)
+            primitiveName = newValue
+            nameFuzzy = newValue?.fuzzyString
+            didChangeValue(for: \.name)
+        }
+    }
+    
+    //@NSManaged public var name: String?
     @NSManaged public var nameFuzzy: String?
     @NSManaged public var totalQuotes: Int64
     @NSManaged public var quotes: NSSet?

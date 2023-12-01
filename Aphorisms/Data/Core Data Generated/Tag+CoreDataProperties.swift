@@ -16,7 +16,23 @@ extension Tag {
         return NSFetchRequest<Tag>(entityName: "Tag")
     }
 
-    @NSManaged public var name: String?
+    @NSManaged fileprivate var primitiveName:String?
+    @objc public var name:String?{
+        get{
+            willAccessValue(forKey: #keyPath(Tag.name))
+            let value = primitiveName
+            didAccessValue(forKey: #keyPath(Tag.name))
+            return value
+        }
+        set{
+            willChangeValue(for: \.name)
+            primitiveName = newValue
+            nameFuzzy = newValue?.fuzzyString
+            didChangeValue(for: \.name)
+        }
+    }
+    
+    //@NSManaged public var name: String?
     @NSManaged public var nameFuzzy: String?
     @NSManaged public var totalQuotes: Int64
     @NSManaged public var quotes: NSSet?

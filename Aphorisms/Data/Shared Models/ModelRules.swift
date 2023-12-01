@@ -25,75 +25,15 @@ class DataCleanupModel:ObservableObject{
              RegexRule(title: "Biblical Verses", pattern: #" [\d]{1,2}: ?[\d]{1,2}-?[\d]*"#, description: "Removes the trailing verses of biblica references")]
     
     //Theme Rules
-    @Published var themeRules:[String] = [""]
-    
-//    func startWith(_ initialCharacter:String, saving:Bool = true, moc:NSManagedObjectContext? = nil){
-//        
-//        //Fetch Request
-//        let authorFRQ = Author.fetchRequest()
-//        authorFRQ.predicate = NSPredicate(format:"name BEGINSWITH [cd] %@", initialCharacter)
-//        
-//        //define moc
-//        let lmoc =  moc ?? self.bgMOC
-//        
-//        guard let authors = try? lmoc.fetch(authorFRQ), !authors.isEmpty else {
-//            return
-//        }
-//        //update values
-//        for item in authors {
-//            if let name = item.name {
-//                item.name = String(name.dropFirst())
-//            }
-//        }
-//        
-//        // conditionally save
-//        if saving {
-//            try? lmoc.save()
-//        }
-//    }
-    
-    func hasParenthesis(saving:Bool = true, moc:NSManagedObjectContext? = nil){
-        
-        //define moc
-        let lmoc =  moc ?? self.bgMOC
-        
-        //Define refex
-        let regexTry = try? Regex(#"\(.*\)"#)
-        guard let regex = regexTry else {
-            return print("wrong regex")
-        }
-        
-        //Fetch Request
-        let authorFRQ = Author.fetchRequest()
-        authorFRQ.predicate = NSPredicate(value:true)
-        //NSPredicate(format:"name MATCHES [cd] %@", #"*\(*\)*"#)
-        //NSPredicate(format:"name MATCHES [cd] %@", "*(*)*")
-        
-        
-        
-        guard let authors = try? lmoc.fetch(authorFRQ), !authors.isEmpty else {
-            return print ("No match")
-        }
-        //update values
-        for item in authors {
-            if let name = item.name {
-                let fullName = name.replacing(regex, with: "")
-                item.name = fullName
-            }
-        }
-        
-        // conditionally save
-        if saving {
-            try? lmoc.save()
-        }
-    }
+    @Published var themeRules:[SplitRule] =
+             [SplitRule(title: "Multiple Themes", splitWord: " and ", description: "Splits themes that are combined by the AND connector")]
     
     /// generic fuvtion to substitute a match in a string with ""
     func applyRegex<T>(_ regex:Regex<AnyRegexOutput>, for managedObjectType:T.Type,updating:WritableKeyPath<T, String?>, in moc:NSManagedObjectContext) -> Int
     where T:NSManagedObject{
         
         guard let entityName = T.entity().name else {
-             print("no entity name")
+            print("no entity name")
             return 0
         }
         let request = NSFetchRequest<T>(entityName: entityName)
@@ -101,20 +41,63 @@ class DataCleanupModel:ObservableObject{
         
         //check for values.... unnecesary??
         guard let entities = try? moc.fetch(request), !entities.isEmpty else {
-             print ("No match")
+            print ("No match")
             return 0
         }
         
         //update values
         var counter = 0
         for var item in entities {
-            if var name = item[keyPath: updating], name.contains(regex){
+            if let name = item[keyPath: updating], name.contains(regex){
                 let newName = name.replacing(regex, with: "")
                 item[keyPath: updating] = newName
                 counter = counter + 1
                 Logger.ruleLogger.info("\(name)-->\(newName)")
             }
         }
+        return counter
+    }
+    
+    /// Splits the element by the separator and adds it to the quote.
+    func splitElements<T>(by splitString:String, for managedObjectType:T.Type, updating:WritableKeyPath<T, String?>, in moc:NSManagedObjectContext) -> Int where T:NSManagedObject{
+        
+        guard let entityName = T.entity().name else {
+            print("no entity name")
+            return 0
+        }
+        let request = NSFetchRequest<T>(entityName: entityName)
+        request.predicate = NSPredicate(value:true)
+        
+        //check for values.... unnecesary??
+        guard let entities = try? moc.fetch(request), !entities.isEmpty else {
+            print ("No match")
+            return 0
+        }
+        
+        //Iterate over entities and split them up
+        var counter = 0
+        for var entity in entities{
+            if let name = entity[keyPath: updating], name.lowercased().contains(splitString){
+                let components = name.lowercased().components(separatedBy: splitString)
+                for (n, newName)  in components.enumerated() {
+                    if n == 0 {
+                        entity[keyPath: updating] = newName
+                    }else{
+                        //CReate new entity and add the relatiionships.
+                        let newEntity = managedObjectType.init(context: moc)
+                        newEntity.setValue(newName, forKey: "name")
+                        newEntity.setValue(newName.fuzzyString, forKey: "nameFuzzy")
+                        //set quotes that were associated to the original Entity.
+                        if let quoteArray = entity.value(forKey: "quotes") as? [Quote]{
+                            newEntity.setValue(quoteArray, forKey: "quotes")
+                        }
+                        
+                        
+                    }
+                }
+            }
+        }
+        
         return counter
     }
     
