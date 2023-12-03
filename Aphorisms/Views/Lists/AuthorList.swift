@@ -8,10 +8,14 @@
 import SwiftUI
 import CoreData
 
+//TODO:
+//1 - When searching authors and nothing is found, hide the count label and show a no-resulst view
+
+
 struct AuthorList: View {
     
     @Environment(\.managedObjectContext) var managedObjectContext
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var updatter: AppModel
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var authors:FetchedResults<Author>

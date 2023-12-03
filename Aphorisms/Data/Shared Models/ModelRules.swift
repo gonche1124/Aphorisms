@@ -173,32 +173,53 @@ class DataCleanupModel:ObservableObject{
         }
         
         //Creates tagger and processes the data in LOWERCASE to help it out. See "Amazing Friend vs Amazing friend vs amazing friend" for an example
+        var counter = 0
         let tagger = NLTagger(tagSchemes: [.lexicalClass])
         let options : NLTagger.Options = [.omitPunctuation, .omitWhitespace]
         for var entity in entities{
             if let name = entity[keyPath: updating], name.split(separator: " ").count > 1{
-                var output = [(String, NLTag)]() //array to hold them
+                var lexicalArray = [(String, NLTag)]() //array to hold them
                 tagger.string = name.lowercased()
                 tagger.enumerateTags(in: name.startIndex..<name.endIndex, unit: .word, scheme: .lexicalClass, options: options){ tag, tokenRange in
                     if let tag = tag {
-                        output.append((String(name[tokenRange]),tag))
+                        lexicalArray.append((String(name[tokenRange]),tag))
                     }
                     return true
                 }
-                Logger.ruleLogger.info("Tagging \(T.description()) with name: \(name) ----> (\(output.map{$0.1.rawValue}.joined(separator: "--")))")
+                
+                //Apply rule and resolver:
+                if let newName = resolve(lexicalTagArray: lexicalArray){
+                    counter = counter + 1
+                    entity[keyPath: updating] = newName
+                }
             }
+               
         }
-        
-        
-        return 0
+        return counter
     }
     
  
-    private func resolve(lexicalTagArray:[(String, NLTag)])->String{
+    // Apply individual rules depending on the structure.
+    private func resolve(lexicalTagArray list:[(String, NLTag)])->String?{
         
-        //Adjetive + Noun -> Noun
+        //FinaL
+        //Adjective--Noun --> Noun
+        if list.count == 2, let firstElement = list.first, let secondElement = list.second {
+            
+            switch (firstElement.1, secondElement.1){
+            case (.adjective, .noun):
+                Logger.ruleLogger.info("Fixing name: (\(list.map{$0.0+":"+$0.1.rawValue}.joined(separator: "-"))) into \(secondElement.0)")
+                return secondElement.0
+            default:
+                print("No matches yet")
+            }
+            
+        }
+        Logger.ruleLogger.info("Tagging name: \(list.map{$0.0}.joined(separator: " ")) ----> (\(list.map{$0.1.rawValue}.joined(separator: "--")))")
+        return list.map{$0.0}.joined(separator: " ")
         
-        
+        /// -------
+               
         //Adverb + Adjetive = Adjective?
         
         //verb + Adjerive
@@ -208,8 +229,6 @@ class DataCleanupModel:ObservableObject{
         //Verb + pronoun = Verb?
         
         //Verb+Noun=Not clear
-        
-        return ""
     }
     
     

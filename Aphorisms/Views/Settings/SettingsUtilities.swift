@@ -11,7 +11,7 @@ import OSLog
 struct SettingsUtilities: View {
     
     //env objects
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var updatter: AppModel
     @EnvironmentObject var importer: Importer
     @Environment(\.managedObjectContext) var context
     

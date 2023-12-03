@@ -7,9 +7,13 @@
 
 import SwiftUI
 
+//TODO:
+//1 - Light View should diplay the Edit icon without filling, in dark mode it should be filled?
+//test this out
+
 struct QuoteActions: View {
     
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var updatter: AppModel
     @ObservedObject var quote: Quote
     
     

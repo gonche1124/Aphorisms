@@ -9,7 +9,7 @@ import SwiftUI
 
 struct StackView: View {
     
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var updatter: AppModel
     
     @Binding var selectedSideItem:NavItem?
     //@State private var testingPath = NavigationPath()

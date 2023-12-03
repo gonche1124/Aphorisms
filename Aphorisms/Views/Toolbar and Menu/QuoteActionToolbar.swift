@@ -11,7 +11,7 @@ import CoreTransferable
 //toolbarrole(.editor)
 struct QuoteActionToolbar: ToolbarContent {
     
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var updatter: AppModel
     
     @ObservedObject var quote: Quote
      

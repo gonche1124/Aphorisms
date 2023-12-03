@@ -12,7 +12,7 @@ import CoreData
 struct TopicList: View {
     
     @Environment(\.managedObjectContext) var managedObjectContext
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var updatter: AppModel
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)], animation: .default)
     var topics:FetchedResults<Theme>

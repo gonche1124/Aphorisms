@@ -8,13 +8,17 @@
 import SwiftUI
 import CoreData
 
+//TODO:
+//1 - Make heart and label be marked imply the action (make favorite unfavorite) and filed.unfilled
+
+
 struct QuoteList: View {
     
     /// Environment Variables
     @Environment(\.managedObjectContext) var managedObjectContext
     
     // env objects
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var updatter: AppModel
 
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.quoteText)], animation: .default)

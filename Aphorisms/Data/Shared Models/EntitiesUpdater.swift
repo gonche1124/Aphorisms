@@ -9,18 +9,20 @@ import Foundation
 import CoreData
 import SwiftUI
 
-class EntitiesUpdatter:ObservableObject{
+class AppModel:ObservableObject{
     
     //update generic
-    @Published var presentDialog:Bool = false
+    @Published var presentDeleteDialog:Bool = false
     @Published var deleteEntity:updaterType? {
         didSet{
-            presentDialog = (deleteEntity == nil) ? false : true
+            //dismiss dialog after variable is modified.
+            presentDeleteDialog = (deleteEntity == nil) ? false : true
         }
     }
     
-    
+    //Update Entity
     @Published var updateEntity:updaterType?
+    
     //Search:
     @Published var searchString:String = ""
     @Published var scopeFilters:AphorismosScopes = .Themes
@@ -56,6 +58,7 @@ class EntitiesUpdatter:ObservableObject{
             }
         }
         
+        /// Returns the NSMAnagedObject associated in the raw value.
         var object:NSManagedObject{
             switch self {
             case .quote(let quote):
@@ -66,6 +69,21 @@ class EntitiesUpdatter:ObservableObject{
                  tag
             case .topic(let theme):
                  theme
+            }
+        }
+        
+        /// Shows the corresponding view to edit
+        @ViewBuilder
+        func showUpdateView()-> some View{
+            switch self{
+            case let .author(author):
+                EntityEditor(entity: author)
+            case let .quote(quote):
+                ModifyQuote(quote)
+            case let .tag(tag):
+                EntityEditor(entity: tag)
+            case let .topic(topic):
+                EntityEditor(entity: topic)
             }
         }
         

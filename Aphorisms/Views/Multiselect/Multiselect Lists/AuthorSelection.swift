@@ -8,6 +8,17 @@
 import SwiftUI
 import CoreData
 
+//TODO:
+//1 - Make sure that when no results are shown there is a message with the option to create the Author/Theme/tag
+
+//2 - iOS view remove the left and right padding
+
+//Swap order of Button and Selection Count
+
+//3 - Make sure wrappable list is sorted so it does not change
+
+
+
 struct AuthorSelection: View {
     /// Binds from the parent view
     @Binding var selectedAuthor:Author?

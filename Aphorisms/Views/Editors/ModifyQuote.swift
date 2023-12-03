@@ -9,7 +9,8 @@ import SwiftUI
 import CoreData
 //1Z9758RW7824567128
 
-
+//TODO:
+//1 - in iOS rewmove padding from Form and make everthng light gray (should I use material?)
 
 struct ModifyQuote: View {
     

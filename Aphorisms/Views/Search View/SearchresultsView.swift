@@ -16,7 +16,7 @@ enum AphorismosScopes: String,CaseIterable, Identifiable, Hashable{
 
 struct SearchresultsView: View {
     
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var updatter: AppModel
     
     //@State private var scopeFilters:searchTypes = .Top
     
@@ -78,7 +78,7 @@ struct SearchresultsView: View {
 
 #Preview {
     
-    @StateObject var updatter:EntitiesUpdatter = EntitiesUpdatter()
+    @StateObject var updatter:AppModel = AppModel()
     let moc = PersistenceController.preview.container.viewContext
     
     return NavigationStack{

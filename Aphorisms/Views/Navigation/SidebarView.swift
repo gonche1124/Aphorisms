@@ -13,7 +13,7 @@ struct SidebarView: View {
     @Binding var currentSelection:NavItem?
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.countMOC) private var countContext
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var updatter: AppModel
     
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])

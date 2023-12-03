@@ -7,12 +7,16 @@
 
 import SwiftUI
 
+//TODO:
+//1 - Make settings work also in iOS
+
+
 @main
 struct AphorismsApp: App {
     
     //TODO: Add App VIEW Model
     
-    @StateObject var updatter:EntitiesUpdatter = EntitiesUpdatter()
+    @StateObject var updatter:AppModel = AppModel()
     @StateObject var importer:Importer = Importer(context: PersistenceController.shared.container.newBackgroundContext())
     
     let persistenceController = PersistenceController.shared
@@ -28,6 +32,7 @@ struct AphorismsApp: App {
         }
         .environmentObject(updatter)
         .environmentObject(importer)
+        
         
         #if os(macOS)
         Settings{

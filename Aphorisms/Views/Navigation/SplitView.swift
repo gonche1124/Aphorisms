@@ -12,7 +12,7 @@ struct SplitView: View {
     
     //Environment objects
     @EnvironmentObject var importer: Importer
-    @EnvironmentObject var updatter: EntitiesUpdatter
+    @EnvironmentObject var updatter: AppModel
     @Environment(\.managedObjectContext) var context:NSManagedObjectContext
     
     @State var selection:NavItem? //= .AllQuotes
@@ -31,14 +31,7 @@ struct SplitView: View {
             if importer.isImportingQuotes {
                 ToolbarItem{
                     ToolBarProgressStatusView(status: $importer.progressStatus)
-                    //StatusProgressView(status: $importer.progressStatus)
-                     //   .progressViewStyle(.toolBar(importer.progressStatus.isDetermined))
-                        //.progressViewStyle(ToolbarProgressStyle(importer.progressStatus.isDetermined))
-                        //.frame(width: 400)
                 }
-            
-                
-               
             }
         }
         #if os(macOS)
@@ -54,18 +47,9 @@ struct SplitView: View {
         
         //Update
         .sheet(item: $updatter.updateEntity, onDismiss: onDismiss){ item in
-            switch item{
-            case let .author(author):
-                EntityEditor(entity: author)
-            case let .quote(quote):
-                ModifyQuote(quote)
-            case let .tag(tag):
-                EntityEditor(entity: tag)
-            case let .topic(topic):
-                EntityEditor(entity: topic)
-            }
+            item.showUpdateView()
         }
-        .confirmationDialog("Delete data?", isPresented: $updatter.presentDialog, titleVisibility: .visible, presenting: updatter.deleteEntity) { item in
+        .confirmationDialog("Delete data?", isPresented: $updatter.presentDeleteDialog, titleVisibility: .visible, presenting: updatter.deleteEntity) { item in
             
             
             Button("ConfirmationDialog.Delete", role: .destructive, action: {
@@ -94,7 +78,7 @@ struct SplitView: View {
     
     let moc = PersistenceController.preview.container.viewContext
     @StateObject var importer = Importer(context:PersistenceController.preview.container.newBackgroundContext())
-    @StateObject var updater = EntitiesUpdatter()
+    @StateObject var updater = AppModel()
     //@State var path:NavItem? = .AllQuotes
     
     return //WindowGroup{

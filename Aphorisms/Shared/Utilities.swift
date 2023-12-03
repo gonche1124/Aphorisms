@@ -29,3 +29,7 @@ extension String{
     }
 }
 
+extension Collection {
+    var second: Element? { dropFirst().first }
+}
+

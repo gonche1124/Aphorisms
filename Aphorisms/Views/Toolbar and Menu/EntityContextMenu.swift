@@ -9,8 +9,8 @@ import SwiftUI
 
 struct EntityContextMenu: View {
     
-    @EnvironmentObject var updatter: EntitiesUpdatter
-    var actionItem:EntitiesUpdatter.updaterType
+    @EnvironmentObject var updatter: AppModel
+    var actionItem:AppModel.updaterType
     
     var body: some View {
         
