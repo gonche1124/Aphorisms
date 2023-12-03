@@ -7,6 +7,11 @@
 
 import SwiftUI
 
+
+
+
+
+
 struct SettingsAbout: View {
     
     @Environment(\.openURL) var openURL
@@ -20,11 +25,13 @@ struct SettingsAbout: View {
     
     var body: some View {
         VStack {
-            
-            Image("AppIcon")
+            #if os(macOS)
+            Image(nsImage: NSImage(named: "AppIcon") ?? NSImage())
+            #elseif os(iOS)
+            Image(uiImage: UIImage(named: "AppIcon") ?? UIImage())
+            #endif
             
             Text(story)
-                
                 .multilineTextAlignment(.leading)
                 .font(.subheadline)
                 .padding()
@@ -34,6 +41,7 @@ struct SettingsAbout: View {
             })
             
         }
+        .padding()
         .navigationTitle(navTitle)
         
     }

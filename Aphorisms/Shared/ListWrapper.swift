@@ -26,7 +26,7 @@ public struct WrappedList2<C>:FormatStyle where C: Collection
                 outString += " and \(totItems - index) more"
                 break
             }
-            outString += ",\(item)"
+            outString += ", \(item)"
         }
         let out = outString.dropFirst()
         return String(out)
