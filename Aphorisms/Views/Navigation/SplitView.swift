@@ -17,7 +17,7 @@ struct SplitView: View {
     
     @State var selection:NavItem? //= .AllQuotes
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
-    
+       
     var body: some View {
         
         NavigationSplitView(columnVisibility: $columnVisibility){
@@ -26,7 +26,6 @@ struct SplitView: View {
         } detail: {
             StackView(selectedSideItem: $selection)
         }
-        
         .toolbar{
             if importer.isImportingQuotes {
                 ToolbarItem{
@@ -44,6 +43,16 @@ struct SplitView: View {
             }
         }
         #endif
+        
+        //Show settings
+        .sheet(isPresented: $updatter.showSettings){
+            SettingsContainer()
+//                .frame(minWidth: 500, idealWidth: 500, minHeight: 300, idealHeight: 300)
+//                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+//                .environmentObject(updatter)
+//                .environmentObject(importer)
+        }
+        
         
         //Update
         .sheet(item: $updatter.updateEntity, onDismiss: onDismiss){ item in

@@ -19,11 +19,6 @@ struct SidebarView: View {
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var tags:FetchedResults<Tag>
     
-   // @State private var isNewTagPresented = false
-    
-    
-
-    
     var body: some View {
         
         List(selection:$currentSelection){
@@ -36,6 +31,7 @@ struct SidebarView: View {
                 SidebarRow( NavItem.Themes, totalF: countContext.totalThemes)
                 
                 SidebarRow( NavItem.Favorites, totalF: countContext.totalFavorites)
+                
                 #if os(iOS)
                 SidebarRow( NavItem.Search, totalF: 0)
                 #endif
@@ -57,16 +53,13 @@ struct SidebarView: View {
             .collapsible(false)
             #endif
         }
-        
-        
-
         .listStyle(.sidebar)
         .toolbar{
             ToolbarItem(placement: .primaryAction){
                 #if os(macOS)
-                //SettingsLink(label: {Label.settings})
+                SettingsLink(label: {Label.settings})
                 #else
-                Button(action:{print("TODO")}, label:{Label.settings})
+                Button(action:{ updatter.showSettings.toggle() }, label:{Label.settings})
                 #endif
             }
         }

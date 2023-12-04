@@ -7,13 +7,10 @@
 
 import SwiftUI
 
-//TODO:
-//1 - Light View should diplay the Edit icon without filling, in dark mode it should be filled?
-//test this out
-
 struct QuoteActions: View {
     
     @EnvironmentObject var updatter: AppModel
+    @Environment(\.colorScheme) var colorScheme
     @ObservedObject var quote: Quote
     
     
@@ -23,10 +20,28 @@ struct QuoteActions: View {
     
     @ViewBuilder
     var mainBody: some View{
-        Button(action: {updatter.updateEntity = .quote(quote)}, label: { Label.editLabel })
+        
+        //Favorite:
+        Button(action: {quote.favorite.toggle()}, label: {
+            Group{
+                quote.favorite ? Label.favoritesLabelFalse : Label.favoritesLabelTrue
+            }
+        })
+        
+        //Edit Label
+        Button(action: {updatter.updateEntity = .quote(quote)}, label: {
+            Group{
+                colorScheme == .dark ?  Label.editLabelDark : Label.editLabelLight
+            }
+            
+        })
+        
+        //Share
         ShareLink(item: quote, message: Text("message"),
                   preview: SharePreview(quote.unwrappedQuoteText) )
         Divider()
+        
+        //Delete
         Button(role: .destructive, action: {updatter.deleteEntity = .quote(quote)}, label: { Label.deleteLabel})
     }
 }

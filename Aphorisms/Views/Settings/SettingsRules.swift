@@ -57,15 +57,6 @@ struct SettingsRules: View {
         .padding()
     }
     
-    func testingFunction(){
-        //Prints all themes:
-        //TODO: FetchRequets gives errors!
-        let fr = NSFetchRequest<Theme>(entityName: "Theme")//Theme.fetchRequest()
-        fr.sortDescriptors = [NSSortDescriptor(key: "name", ascending: true)]
-        let results = try? context.fetch(fr)
-        let out = results?.compactMap{$0.name ?? ""}
-        print(out)
-    }
 }
 
 #Preview {

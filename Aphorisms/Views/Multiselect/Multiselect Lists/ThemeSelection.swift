@@ -20,22 +20,11 @@ struct ThemeSelection: View {
     
     var body: some View {
 
-        SelectableList(config.predicate, selection: $selectedItems) {
-            HStack{
-                Text("\(selectedItems.count) themes selected")
-                    .font(.subheadline)
-                    .foregroundStyle(Color.secondary)
-                Spacer()
-                Button(action: {
-                    print("to implement")
-                }, label: {
-                    Label.addNew
-                })
-                .buttonStyle(BorderlessButtonStyle())
-            }
-            .padding(.horizontal)
+        SelectableList(config, selection: $selectedItems) {
+            Text("\(selectedItems.count) themes selected")
+                .font(.subheadline)
+                .foregroundStyle(Color.secondary)
         }
-        .listStyle(.sidebar)
         .searchable(text: $config.searchText, placement: .sidebar, prompt: "filter theme")
         .navigationTitle("Select Themes")
     }

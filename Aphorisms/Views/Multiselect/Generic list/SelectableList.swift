@@ -11,6 +11,10 @@ import SwiftUI
 
 struct SelectableList<T:NSManagedObject & Unwrappable, Content:View>:View {
     
+    //Environment
+    @EnvironmentObject var appModel : AppModel
+    @Environment(\.managedObjectContext) var moc
+    
     private var fetchRequest:FetchRequest<T>
     private var items: FetchedResults<T>{
         fetchRequest.wrappedValue
@@ -22,21 +26,37 @@ struct SelectableList<T:NSManagedObject & Unwrappable, Content:View>:View {
     var header:Content
     
     let isSingleSelection:Bool
+    private var config: SelectionListConfig
     
     var body: some View {
-        
-        #if os(iOS)
-        if !isSearching { header }
-        #endif
-        
+                
         List{
-            #if os(macOS)
             header
-            #endif
+                .listRowSeparator(.hidden, edges: .all)
+                
             ForEach(items, id:\.self) { item in
                 SelectionRow(item.unwrappedPrincipal, state: selectedItems.contains(item)) {
                     isSingleSelection ? singleItemAction(item) : multipleSelectionAction(item)
                 }
+            }
+        }
+        #if os(macOS)
+        .listStyle(.sidebar)
+        #elseif os(iOS)
+        .listStyle(.plain)
+        #endif
+        .overlay{
+            if items.isEmpty {
+                //Empty results
+                ContentUnavailableView(label: {
+                    Label("no results for \(config.searchText)", systemImage: "magnifyingglass")
+                }, description: {
+                    Text("Check the spelling, try a new search, or create a new \(T.entity().name ?? "") ")
+                }, actions: {
+                    Button(action: createNewEntity, label: {
+                        Label("Create with: \(config.searchText)", systemImage: "plus")
+                    })
+                })
             }
         }
     }
@@ -59,6 +79,12 @@ struct SelectableList<T:NSManagedObject & Unwrappable, Content:View>:View {
             selectedItems.insert(item)
         }
     }
+    
+    /// If  the results re empty, it will create  a new entity
+    func createNewEntity(){
+        let newEntity = T.init(context: moc)
+        newEntity.setValue(config.searchText, forKey: "name")
+    }
 }
 
 //Mark: - Init
@@ -68,36 +94,46 @@ extension SelectableList{
     /// - Parameters:
     ///   - predicate: <#predicate description#>
     ///   - selectedIems: <#selectedIems description#>
-    init(_ predicate:NSPredicate?, selection:Binding<Set<T>>, @ViewBuilder _ header: () -> Content) where T == Theme{
-        fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:predicate)
+    init(_ config:SelectionListConfig, selection:Binding<Set<T>>, @ViewBuilder _ header: () -> Content) where T == Theme{
+        fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:config.predicate)
         self._selectedItems = selection
         self.header = header()
         self.isSingleSelection = false
+        self.config = config
     }
     
     /// Creates a electable list when the entuty is a Theme
     /// - Parameters:
     ///   - predicate: <#predicate description#>
     ///   - selectedIems: <#selectedIems description#>
-    init(_ predicate:NSPredicate?, selection:Binding<Set<T>>, @ViewBuilder _ header: () -> Content) where T == Author{
-        fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:predicate)
+    init(_ config:SelectionListConfig, selection:Binding<Set<T>>, @ViewBuilder _ header: () -> Content) where T == Author{
+        fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:config.predicate)
         self._selectedItems = selection
         self.header = header()
         self.isSingleSelection = true
+        self.config = config
     }
     
     /// Creates a electable list when the entuty is a Theme
     /// - Parameters:
     ///   - predicate: <#predicate description#>
     ///   - selectedIems: <#selectedIems description#>
-    init(_ predicate:NSPredicate?, selection:Binding<Set<T>>, @ViewBuilder _ header: () -> Content) where T == Tag{
-        fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:predicate)
+    init(_ config:SelectionListConfig, selection:Binding<Set<T>>, @ViewBuilder _ header: () -> Content) where T == Tag{
+        fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:config.predicate)
         self._selectedItems = selection
         self.header = header()
         self.isSingleSelection = false
+        self.config = config
     }
+    
+    //SelectionListConfig
 }
     
-   
+#Preview {
+    NavigationStack{
+        ThemeSelection(selectedItems: .constant(Set()))
+            .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
+    }
+}
 
 

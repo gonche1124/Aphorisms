@@ -71,20 +71,20 @@ struct ModifyQuote: View {
     
     /// Themes Footer
     var themesFooter:String{
-        let topics = quote.themesArray.map{$0.unwrappedName}
+        let topics = quote.sortedThemes.map{$0.unwrappedName}
         return topics.isEmpty ? "" : topics.formatted(.listWrapped2(3))
     }
     
     /// Tags Footer
     var tagsFooter:String{
-        let tags = quote.tagArray.map{$0.unwrappedName}
+        let tags = quote.sortedTags.map{$0.unwrappedName}
         return tags.isEmpty ? "" : tags.formatted(.listWrapped2(3))
     }
     
     /// onSave or onCreate action
     func saveOrCreate(){
         do{
-            try? viewContext.save()
+            try viewContext.save()
             presentationMode.wrappedValue.dismiss()
         }catch{
             print("Could not save the changes")

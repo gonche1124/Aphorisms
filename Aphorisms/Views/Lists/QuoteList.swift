@@ -8,10 +8,6 @@
 import SwiftUI
 import CoreData
 
-//TODO:
-//1 - Make heart and label be marked imply the action (make favorite unfavorite) and filed.unfilled
-
-
 struct QuoteList: View {
     
     /// Environment Variables
@@ -60,10 +56,7 @@ struct QuoteList: View {
                     .padding()
                     //.border(.red)
                 }
-                .contextMenu{
-                    Button(action: {item.favorite.toggle()}, label: {Label.favoritesLabel})
-                    QuoteActions(quote: item)
-                }
+                .contextMenu{ QuoteActions(quote: item) }
                 .listRowSeparator(.hidden)
                 Divider()
             }

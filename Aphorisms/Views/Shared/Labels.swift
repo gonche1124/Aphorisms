@@ -8,17 +8,19 @@
 import Foundation
 import SwiftUI
 
-//TODO: Move inot Library Framework
-
 /// Convinience lables reused through out the App
 extension Label where Icon == Image, Title==Text{
     
     @ViewBuilder
-    static var editLabel2:Label{
-        Label("Edit", systemImage: "pencil")
+    static var editLabel:Label{
+        Label("Edit", systemImage: "pencil.circle.fill")
     }
     
-    static var editLabel:Label{
+    static var editLabelLight:Label{
+        Label("Edit", systemImage: "pencil.circle")
+    }
+    
+    static var editLabelDark:Label{
         Label("Edit", systemImage: "pencil.circle.fill")
     }
     
@@ -34,8 +36,17 @@ extension Label where Icon == Image, Title==Text{
         Label("More Actions", systemImage: "ellipsis.circle")
     }
     
+    //MARK: -
     static var favoritesLabel:Label{
         Label("Favorites", systemImage: "heart.fill")
+    }
+    
+    static var favoritesLabelFalse:Label{
+        Label("Favorite", systemImage: "heart.fill")
+    }
+    
+    static var favoritesLabelTrue:Label{
+        Label("Favorites", systemImage: "heart")
     }
     
     static var authorsLabel:Label{
@@ -50,13 +61,13 @@ extension Label where Icon == Image, Title==Text{
         Label("Quotes", systemImage: "list.bullet")
     }
     
-    static var loveLabel:Label{
-        Label("Love", systemImage: "heart")
-    }
-    
-    static var unloveLabel:Label{
-        Label("Unlove", systemImage: "heart")
-    }
+//    static var loveLabel:Label{
+//        Label("Love", systemImage: "heart")
+//    }
+//    
+//    static var unloveLabel:Label{
+//        Label("Unlove", systemImage: "heart")
+//    }
     
     static var newTag:Label{
         Label("New Tag", systemImage: "tag.fill")

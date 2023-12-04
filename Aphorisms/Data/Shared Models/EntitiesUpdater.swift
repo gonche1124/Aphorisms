@@ -34,6 +34,8 @@ class AppModel:ObservableObject{
         }
     }
     
+    //Settings
+    @Published var showSettings:Bool = false
     
     public enum updaterType:Hashable, Identifiable{
         case quote(Quote)

@@ -41,7 +41,7 @@ extension Quote{
         author?.unwrappedName ?? ""
     }
     
-    // MARK: - Bindables
+    // MARK: - Themes
     
     //Cannot convert value of type 'Binding<NSSet?>' to expected argument type 'Binding<Set<Theme>>'
     var themesSet:Set<Theme>{
@@ -53,6 +53,16 @@ extension Quote{
         }
     }
     
+    var themesArray:[Theme]{
+        return Array(themes as? Set<Theme> ?? [])
+    }
+    
+    var sortedThemes:[Theme]{
+        return themesArray.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal}
+    }
+    
+    //MARK: - Tags
+    
     var tagSet:Set<Tag>{
         get{
             tags as? Set<Tag> ?? Set<Tag>()
@@ -62,25 +72,15 @@ extension Quote{
         }
     }
     
-//    var unwrappedTopicName:String{
-//        theme?.unwrappedName ?? ""
-//    }
-    
     var tagArray:[Tag]{
         return Array(tags as? Set<Tag> ?? [])
     }
     
-    var themesArray:[Theme]{
-        return Array(themes as? Set<Theme> ?? [])
-    }
-    
-    var sortedArray:[Tag]{
+    var sortedTags:[Tag]{
         return tagArray.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal}
     }
     
-    var sortedThemes:[Theme]{
-        return themesArray.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal}
-    }
+
     
    
     

@@ -22,7 +22,7 @@ struct TagBox: View {
             GroupBox(content: {
                 ScrollView(.horizontal){
                     HStack{
-                        ForEach(quote.sortedArray){ tag in
+                        ForEach(quote.sortedTags){ tag in
                             Text("\(tag.unwrappedNameHashtag)")
                                 .foregroundStyle(.white)
                                 .padding(.horizontal)

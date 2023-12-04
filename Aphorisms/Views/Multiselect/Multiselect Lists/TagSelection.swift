@@ -19,22 +19,14 @@ struct TagSelection: View {
     
     var body: some View {
 
-        SelectableList(config.predicate, selection: $selectedItems) {
+        SelectableList(config, selection: $selectedItems) {
             HStack{
                 Text("\(selectedItems.count) tags selected")
                     .font(.subheadline)
                     .foregroundStyle(Color.secondary)
                 Spacer()
-                Button(action: {
-                    print("to implement")
-                }, label: {
-                    Label.addNew
-                })
-                .buttonStyle(BorderlessButtonStyle())
             }
-            .padding(.horizontal)
         }
-        .listStyle(.sidebar)
         .searchable(text: $config.searchText, placement: .sidebar, prompt: "search theme")
         .navigationTitle("Select Tags")
     }

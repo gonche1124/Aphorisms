@@ -29,10 +29,7 @@ public class Theme: NSManagedObject, Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.name = try container.decode(String.self, forKey: .name).trimmingCharacters(in: .whitespacesAndNewlines)
         self.nameFuzzy = self.name?.fuzzyString
-        
-        //self.id = try container.decode(Int64.self, forKey: .id)
-        //self.label = try container.decode(String.self, forKey: .label)
-        //self.completions = try container.decode(Set<TodoCompletion>.self, forKey: .completions) as NSSet
+    
     }
     
     //encodable conformance

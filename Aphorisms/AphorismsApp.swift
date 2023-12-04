@@ -7,10 +7,6 @@
 
 import SwiftUI
 
-//TODO:
-//1 - Make settings work also in iOS
-
-
 @main
 struct AphorismsApp: App {
     

@@ -9,21 +9,14 @@ import SwiftUI
 import CoreData
 
 //TODO:
-//1 - Make sure that when no results are shown there is a message with the option to create the Author/Theme/tag
-
-//2 - iOS view remove the left and right padding
-
-//Swap order of Button and Selection Count
-
 //3 - Make sure wrappable list is sorted so it does not change
 
-
-
 struct AuthorSelection: View {
+    
     /// Binds from the parent view
     @Binding var selectedAuthor:Author?
     
-    // Custom helper to convert author into
+    // Custom helper to convert author into Binding Set
     var authorProxySet : Binding<Set<Author>> {
         Binding (
             get: {
@@ -44,19 +37,9 @@ struct AuthorSelection: View {
     }
     
     var body: some View {
-        SelectableList(config.predicate, selection: authorProxySet) {
-            HStack{
-                Spacer()
-                Button(action: {
-                    print("to implement")
-                }, label: {
-                    Label.addNew
-                })
-                .buttonStyle(BorderlessButtonStyle())
-            }
-            .padding(.horizontal)
+        SelectableList(config, selection: authorProxySet) {
+            EmptyView()
         }
-        .listStyle(.sidebar)
         .searchable(text: $config.searchText, placement: .sidebar, prompt: "filter author")
         .navigationTitle("Select Author")
     }
