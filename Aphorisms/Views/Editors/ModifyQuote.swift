@@ -9,9 +9,6 @@ import SwiftUI
 import CoreData
 //1Z9758RW7824567128
 
-//TODO:
-//1 - in iOS rewmove padding from Form and make everthng light gray (should I use material?)
-
 struct ModifyQuote: View {
     
     //Environment variables
@@ -48,8 +45,8 @@ struct ModifyQuote: View {
                         .selectionSubtitle()
                 })
             }
-            .padding()
             #if os(macOS)
+            .padding()
             .frame(width:400, height:300)
             #endif
             .navigationTitle(viewType.windowTitle)
@@ -57,7 +54,7 @@ struct ModifyQuote: View {
             .toolbar{
                 ToolbarItem(placement: .primaryAction){
                     Button(viewType.buttonTitle, action: saveOrCreate)
-                        .disabled(!quote.saveable)
+                        .disabled(!canSave)
                 }
                 ToolbarItem(placement: .cancellationAction){
                     Button("Cancel"){presentationMode.wrappedValue.dismiss()}
@@ -67,6 +64,11 @@ struct ModifyQuote: View {
                 print("bbbeing dismisss")
             }
         }
+    }
+    
+    /// Can Save or Update Quote
+    var canSave:Bool{
+        !quote.unwrappedQuoteText.isEmpty && quote.author != nil && !quote.themesArray.isEmpty
     }
     
     /// Themes Footer

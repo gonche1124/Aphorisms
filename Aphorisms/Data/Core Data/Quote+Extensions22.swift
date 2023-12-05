@@ -14,11 +14,6 @@ extension Quote{
         NSPredicate(format: "favorite == true")
     }
     
-    /// is true if the object has unsaved changes and they are not null.
-    var saveable:Bool{
-        isUpdated && author != nil  && themes != nil
-    }
-    
     var unwrappedQuoteText:String{
         quoteText ?? ""
     }
