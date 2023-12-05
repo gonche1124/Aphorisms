@@ -14,8 +14,8 @@ import CoreData
 
 struct AuthorList: View {
     
-    @Environment(\.managedObjectContext) var managedObjectContext
-    @EnvironmentObject var updatter: AppModel
+    @Environment(\.managedObjectContext) var moc
+    @EnvironmentObject var appModel: AppModel
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
     var authors:FetchedResults<Author>
@@ -53,6 +53,20 @@ struct AuthorList: View {
         #else
         .navigationSubtitle(subtitleString)
         #endif
+        .overlay{
+            //Empty results
+            if authors.isEmpty {
+                ContentUnavailableView(label: {
+                    Label("no results for \(searchString)", systemImage: "magnifyingglass")
+                }, description: {
+                    Text("Check the spelling, try a new search, or create a new Author ")
+                }, actions: {
+                    Button(action: createNewEntity, label: {
+                        Label("Create with: \(searchString)", systemImage: "plus")
+                    })
+                })
+            }
+        }
         .onChange(of: searchString, perform: updatePredicate)
         //.responsiveNavigationTitle("Themes", subtitle: subtitleString)
        
@@ -62,7 +76,7 @@ struct AuthorList: View {
     
     /// Shows the current items on screen.
     var subtitleString:String{
-        let total = managedObjectContext.totalAuthors
+        let total = moc.totalAuthors
         let totalString = total.formatted(.number)
         if total == authors.count {
             return "Showing all \(totalString)"
@@ -84,6 +98,13 @@ struct AuthorList: View {
             let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
             authors.nsPredicate = newPredicate
         }
+    }
+    
+    /// creates a new entity with the given name on the search field.
+    func createNewEntity(){
+        let newAuthor = Author(context: moc)
+        newAuthor.name = searchString
+        appModel.updateEntity = .author(newAuthor)
     }
 }
 

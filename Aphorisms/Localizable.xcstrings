@@ -121,6 +121,12 @@
     "Check the spelling, try a new search, or create a new %@ " : {
 
     },
+    "Check the spelling, try a new search, or create a new Author " : {
+
+    },
+    "Check the spelling, try a new search, or create a new Topic " : {
+
+    },
     "Confirmation.delete.AreYourSure %@" : {
       "comment" : "Confirmation dialog message for deleting entities",
       "localizations" : {

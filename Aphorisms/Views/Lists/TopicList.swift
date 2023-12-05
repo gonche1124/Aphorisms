@@ -11,8 +11,8 @@ import CoreData
 
 struct TopicList: View {
     
-    @Environment(\.managedObjectContext) var managedObjectContext
-    @EnvironmentObject var updatter: AppModel
+    @Environment(\.managedObjectContext) var moc
+    @EnvironmentObject var appModel: AppModel
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)], animation: .default)
     var topics:FetchedResults<Theme>
@@ -26,7 +26,7 @@ struct TopicList: View {
     var body: some View {
         List{
             
-            //Information View
+            //Information View with the total visible topics
             #if os(iOS)
             Text(subtitleString)
                 .font(.subheadline)
@@ -47,11 +47,22 @@ struct TopicList: View {
         .navigationTitle(title)
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
-        //.navigationBarTitleDisplayMode(.inline)
         #else
         .navigationSubtitle(subtitleString)
         #endif
-        
+        .overlay{
+            if topics.isEmpty{
+                ContentUnavailableView(label: {
+                    Label("no results for \(searchString)", systemImage: "magnifyingglass")
+                }, description: {
+                    Text("Check the spelling, try a new search, or create a new Topic ")
+                }, actions: {
+                    Button(action: createNewEntity, label: {
+                        Label("Create with: \(searchString)", systemImage: "plus")
+                    })
+                })
+            }
+        }
         .onChange(of: searchString, perform: updatePredicate)
         //.responsiveNavigationTitle("Themes", subtitle: subtitleString)
         
@@ -59,7 +70,7 @@ struct TopicList: View {
     
     /// Shows the current items on screen.
     var subtitleString:String{
-        let total = managedObjectContext.totalThemes
+        let total = moc.totalThemes
         let totalString = total.formatted(.number)
         if total == topics.count {
             return "Showing all \(totalString)"
@@ -76,6 +87,13 @@ struct TopicList: View {
             let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
             topics.nsPredicate = newPredicate
         }
+    }
+    
+    /// creates a new entity with the given name on the search field.
+    func createNewEntity(){
+        let newAuthor = Author(context: moc)
+        newAuthor.name = searchString
+        appModel.updateEntity = .author(newAuthor)
     }
     
 }

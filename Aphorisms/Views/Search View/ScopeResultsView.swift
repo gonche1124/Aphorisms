@@ -12,10 +12,18 @@ import CoreData
 
 struct ScopeResults<T:NSManagedObject, Content:View>:View{
     
+    //Environment
+    @EnvironmentObject var appModel: AppModel
+    @Environment(\.managedObjectContext) var moc:NSManagedObjectContext
+    
+    
+    //Fetch results
     private var fetchRequest:FetchRequest<T>
     private var items: FetchedResults<T>{
         fetchRequest.wrappedValue
     }
+    
+    private var searchString: String
     
     @ViewBuilder var elementView: (T)->Content
     
@@ -46,9 +54,31 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
                 .border(.yellow)
             }
             if items.count == 0 {
-                ContentUnavailableView.search
+                //Empty results
+                ContentUnavailableView(label: {
+                    Label("no results for \(searchString)", systemImage: "magnifyingglass")
+                }, description: {
+                    Text("Check the spelling, try a new search, or create a new \(T.entity().name ?? "") ")
+                }, actions: {
+                    Button(action: createNewEntity, label: {
+                        Label("Create with: \(searchString)", systemImage: "plus")
+                    })
+                })
             }
         }
+    }
+    
+    func createNewEntity(){
+        let newEntity = T.init(context: moc)
+        newEntity.setValue(searchString, forKey: "name")
+        if let author = newEntity as? Author{
+            appModel.updateEntity = .author(author)
+        }else if let topic = newEntity as? Theme {
+            appModel.updateEntity = .topic(topic)
+        }else if let tag = newEntity as? Tag {
+            appModel.updateEntity = .tag(tag)
+        }
+        
     }
 }
 
@@ -59,6 +89,7 @@ extension ScopeResults {
         fetchRequest = FetchRequest(entity: T.entity(), sortDescriptors: [], predicate: predicate)
         self.elementView = element
         self.layout = [GridItem(.adaptive(minimum: min, maximum: max))]
+        self.searchString = search
     }
 }
 

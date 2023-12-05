@@ -8,9 +8,6 @@
 import SwiftUI
 import CoreData
 
-//TODO:
-//3 - Make sure wrappable list is sorted so it does not change
-
 struct AuthorSelection: View {
     
     /// Binds from the parent view
