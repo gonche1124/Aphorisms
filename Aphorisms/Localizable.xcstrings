@@ -51,7 +51,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Story"
+            "value" : "About"
           }
         }
       }
@@ -413,6 +413,9 @@
     "Select Themes" : {
 
     },
+    "Settigns.Rules.title" : {
+
+    },
     "Settings" : {
 
     },
@@ -429,6 +432,19 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Acerca"
+          }
+        }
+      }
+    },
+    "Settings.About.emailSubject" : {
+
+    },
+    "Settings.About.story" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every Sunday in the local newspaper, there was a phrase or nugget of wisdom, or words of inspiration from a famous person. My grandmother would cut them out and keep them on a scrapbook, sharing them with me next time we saw each other.\n\nThis inspired me to create Aphorisms. An app to store, categorize, order and keep a digital record of all the sayings you come across that you want to keep or remember.\n\nThis app is to honor her."
           }
         }
       }

@@ -15,6 +15,7 @@ struct SelectableList<T:NSManagedObject & Unwrappable, Content:View>:View {
     @EnvironmentObject var appModel : AppModel
     @Environment(\.managedObjectContext) var moc
     
+    //Results
     private var fetchRequest:FetchRequest<T>
     private var items: FetchedResults<T>{
         fetchRequest.wrappedValue
@@ -82,6 +83,8 @@ struct SelectableList<T:NSManagedObject & Unwrappable, Content:View>:View {
     
     /// If  the results re empty, it will create  a new entity
     func createNewEntity(){
+        
+        
         let newEntity = T.init(context: moc)
         newEntity.setValue(config.searchText, forKey: "name")
     }

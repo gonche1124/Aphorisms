@@ -22,44 +22,82 @@ struct SettingsRules: View {
     
     @StateObject var ruleModel = DataCleanupModel()
     
+    let navTitle = String(localized: "Settigns.Rules.title")
+    
     var body: some View {
-        VStack{
-            ScrollView{
-                Form{
-                    //Authors
-                    Section("Author"){
-                        ForEach($ruleModel.authorRules){ $rule in
-                            Toggle(isOn: $rule.isActive){
-                                Text(rule.title)
-                                Text(rule.description)
-                            }
-                        }
+        
+        #if os(macOS)
+        VStack(alignment: .center){
+            ScrollView(showsIndicators:false){
+                GroupBox(label: Text("Author").font(.headline).padding(.bottom, 5)
+                         , content: {
+                    VStack(alignment: .leading){
+                        authorSegment
+                            .frame(maxWidth:.infinity, alignment:.leading)
                     }
-                    
-                    //Themes
-                    Section("Themes"){
-                        ForEach($ruleModel.themeRules){ $rule in
-                            Toggle(isOn: $rule.isActive){
-                                Text(rule.title)
-                                Text(rule.description)
-                            }
-                        }
+                   .padding(5)
+                })
+                
+                GroupBox(label: Text("Themes").font(.headline).padding(.bottom, 5)
+                         , content: {
+                    VStack(alignment: .leading){
+                        themesSegment
+                            .frame(maxWidth:.infinity, alignment:.leading)
                     }
-                }
+                    .padding(5)
+                })
+                .frame(maxWidth:.infinity)
             }
             
-            Button(action: {
-                ruleModel.processRules()
-            }, label: {
-                Text("Apply rules now")
-            })
+            applyRulesButton
         }
         .padding()
+        #else
+        VStack(alignment: .center){
+            Form{
+                Section("Author"){ authorSegment } //Authors
+
+                Section("Themes"){ themesSegment } //Themes
+            }
+            
+            applyRulesButton
+        }
+        #endif
+        
+//            .navigationTitle(navTitle)
     }
     
+    /// Array of Authors.
+    var authorSegment:some View{
+        ForEach($ruleModel.authorRules){ $rule in
+            Toggle(isOn: $rule.isActive){
+                Text(rule.title)
+                Text(rule.description)
+            }
+        }
+    }
+    
+    /// Array of rules in Theme
+    var themesSegment:some View{
+        ForEach($ruleModel.themeRules){ $rule in
+            Toggle(isOn: $rule.isActive){
+                Text(rule.title)
+                Text(rule.description)
+            }
+        }
+    }
+    
+    ///  Button to aaply rules
+    var applyRulesButton: some View {
+        Button(action: { ruleModel.processRules()}
+                               , label: { Text("Apply rules now") })
+    }
 }
 
 #Preview {
-    SettingsRules()
-        .padding()
+    NavigationStack{
+        SettingsRules()
+            //.padding()
+    }
+   
 }

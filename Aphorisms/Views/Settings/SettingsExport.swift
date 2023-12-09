@@ -78,7 +78,7 @@ struct SettingsExport: View {
     }
 }
 
-#Preview {
-    SettingsExport()
-        .padding()
-}
+//#Preview {
+//    SettingsExport()
+//        .padding()
+//}

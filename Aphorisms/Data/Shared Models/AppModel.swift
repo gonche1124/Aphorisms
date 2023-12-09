@@ -24,7 +24,7 @@ class AppModel:ObservableObject{
     @Published var updateEntity:updaterType?
     
     //Search:
-    @Published var searchString:String = ""
+    @Published var searchString:String = "a"
     @Published var scopeFilters:AphorismosScopes = .Themes
     
     //navigatoin
@@ -37,59 +37,59 @@ class AppModel:ObservableObject{
     //Settings
     @Published var showSettings:Bool = false
     
-    public enum updaterType:Hashable, Identifiable{
-        case quote(Quote)
-        case author(Author)
-        case tag(Tag)
-        case topic(Theme)
-        
-        var id:Self{
-            return self
-        }
-        
-        var description:String{
-            switch self {
-            case .quote(_):
-                 "Quote"
-            case .author(_):
-                 "Author"
-            case .tag(_):
-                 "Tag"
-            case .topic(_):
-                 "Topic"
-            }
-        }
-        
-        /// Returns the NSMAnagedObject associated in the raw value.
-        var object:NSManagedObject{
-            switch self {
-            case .quote(let quote):
-                 quote
-            case .author(let author):
-                 author
-            case .tag(let tag):
-                 tag
-            case .topic(let theme):
-                 theme
-            }
-        }
-        
-        /// Shows the corresponding view to edit
-        @ViewBuilder
-        func showUpdateView()-> some View{
-            switch self{
-            case let .author(author):
-                EntityEditor(entity: author)
-            case let .quote(quote):
-                ModifyQuote(quote)
-            case let .tag(tag):
-                EntityEditor(entity: tag)
-            case let .topic(topic):
-                EntityEditor(entity: topic)
-            }
-        }
-        
-    }
+//    public enum updaterType:Hashable, Identifiable{
+//        case quote(Quote)
+//        case author(Author)
+//        case tag(Tag)
+//        case topic(Theme)
+//        
+//        var id:Self{
+//            return self
+//        }
+//        
+//        var description:String{
+//            switch self {
+//            case .quote(_):
+//                 "Quote"
+//            case .author(_):
+//                 "Author"
+//            case .tag(_):
+//                 "Tag"
+//            case .topic(_):
+//                 "Topic"
+//            }
+//        }
+//        
+//        /// Returns the NSMAnagedObject associated in the raw value.
+//        var object:NSManagedObject{
+//            switch self {
+//            case .quote(let quote):
+//                 quote
+//            case .author(let author):
+//                 author
+//            case .tag(let tag):
+//                 tag
+//            case .topic(let theme):
+//                 theme
+//            }
+//        }
+//        
+//        /// Shows the corresponding view to edit
+//        @ViewBuilder
+//        func showUpdateView()-> some View{
+//            switch self{
+//            case let .author(author):
+//                EntityEditor(entity: author)
+//            case let .quote(quote):
+//                ModifyQuote(quote)
+//            case let .tag(tag):
+//                EntityEditor(entity: tag)
+//            case let .topic(topic):
+//                EntityEditor(entity: topic)
+//            }
+//        }
+//        
+//    }
     
     /// deletes current selected updatter
     func deleteUpdaterSelection(){

@@ -25,8 +25,6 @@ struct ModifyQuote: View {
                 Section("Quoteee"){
                     TextField("Quote", text: $quote.editableQuoteText, prompt: Text("type the quote"), axis: .vertical)
                         .lineLimit(6, reservesSpace: true)
-                        
-               
                     Toggle("Favorite", isOn: $quote.favorite)
                 }
                 
@@ -88,8 +86,8 @@ struct ModifyQuote: View {
         do{
             try viewContext.save()
             presentationMode.wrappedValue.dismiss()
-        }catch{
-            print("Could not save the changes")
+        }catch let error as NSError{
+            print("Could not save the changes: \(error.description)")
         }
     }
 }

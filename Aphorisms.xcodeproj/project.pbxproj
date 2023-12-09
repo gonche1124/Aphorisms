@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8A2BE76F2B1EF66000F544DF /* UpdaterType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2BE76E2B1EF66000F544DF /* UpdaterType.swift */; };
 		8A35E0622B03291500655E0E /* ScopeResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A35E0612B03291500655E0E /* ScopeResultsView.swift */; };
 		8A35E0642B03487100655E0E /* CardResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A35E0632B03487100655E0E /* CardResult.swift */; };
 		8A48B47529DE845600EF949F /* AphorismsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A48B47429DE845600EF949F /* AphorismsApp.swift */; };
@@ -56,6 +57,8 @@
 		8ABEA4832A1DE74300DEEBB4 /* EntityEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4822A1DE74300DEEBB4 /* EntityEditor.swift */; };
 		8ABEA4852A21ACDF00DEEBB4 /* Labels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */; };
 		8ABEA4872A21B32200DEEBB4 /* CoreData+protocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABEA4862A21B32200DEEBB4 /* CoreData+protocols.swift */; };
+		8ABF097F2B21AACA00194823 /* ScopeEnum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABF097E2B21AAC900194823 /* ScopeEnum.swift */; };
+		8ABF09812B22EBAE00194823 /* AppSettingEnum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABF09802B22EBAE00194823 /* AppSettingEnum.swift */; };
 		8AC70EEA2AFB630F005651BE /* Transferable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC70EE92AFB630F005651BE /* Transferable.swift */; };
 		8AC72FA62A40212F00893962 /* MultiEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC72FA52A40212F00893962 /* MultiEdit.swift */; };
 		8AC7C63C2B0DC6E900991E4A /* SettingsExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC7C63B2B0DC6E800991E4A /* SettingsExport.swift */; };
@@ -87,6 +90,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		8A2BE76E2B1EF66000F544DF /* UpdaterType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdaterType.swift; sourceTree = "<group>"; };
 		8A35E0612B03291500655E0E /* ScopeResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopeResultsView.swift; sourceTree = "<group>"; };
 		8A35E0632B03487100655E0E /* CardResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardResult.swift; sourceTree = "<group>"; };
 		8A48B47129DE845600EF949F /* Aphorisms.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aphorisms.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -138,6 +142,8 @@
 		8ABEA4822A1DE74300DEEBB4 /* EntityEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityEditor.swift; sourceTree = "<group>"; };
 		8ABEA4842A21ACDF00DEEBB4 /* Labels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Labels.swift; sourceTree = "<group>"; };
 		8ABEA4862A21B32200DEEBB4 /* CoreData+protocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoreData+protocols.swift"; sourceTree = "<group>"; };
+		8ABF097E2B21AAC900194823 /* ScopeEnum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopeEnum.swift; sourceTree = "<group>"; };
+		8ABF09802B22EBAE00194823 /* AppSettingEnum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingEnum.swift; sourceTree = "<group>"; };
 		8AC70EE92AFB630F005651BE /* Transferable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transferable.swift; sourceTree = "<group>"; };
 		8AC72FA52A40212F00893962 /* MultiEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiEdit.swift; sourceTree = "<group>"; };
 		8AC7C63B2B0DC6E800991E4A /* SettingsExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsExport.swift; sourceTree = "<group>"; };
@@ -451,6 +457,9 @@
 				8AD8C51E2AEEDFEE003F7804 /* MultiselectConfig.swift */,
 				8AD8C52D2AF05322003F7804 /* EditType.swift */,
 				8AC7C63F2B1468FE00991E4A /* RegexRule.swift */,
+				8A2BE76E2B1EF66000F544DF /* UpdaterType.swift */,
+				8ABF097E2B21AAC900194823 /* ScopeEnum.swift */,
+				8ABF09802B22EBAE00194823 /* AppSettingEnum.swift */,
 			);
 			path = Support;
 			sourceTree = "<group>";
@@ -550,6 +559,7 @@
 				8AD8C51F2AEEDFEE003F7804 /* MultiselectConfig.swift in Sources */,
 				8AD8C52E2AF05323003F7804 /* EditType.swift in Sources */,
 				8AC93A642AEB4E02007DE87F /* ThemePicker.swift in Sources */,
+				8ABF097F2B21AACA00194823 /* ScopeEnum.swift in Sources */,
 				8A7336332AFE0F85000DD7CD /* QuoteActions.swift in Sources */,
 				8AD502122B003AE700EC9718 /* RelationshipRow.swift in Sources */,
 				8AA070FC2A10B0EE00D6A70C /* ImporterExporter.swift in Sources */,
@@ -560,6 +570,7 @@
 				8AD8C5242AEF3B0B003F7804 /* AuthorSelection.swift in Sources */,
 				8A7336282AFB73A6000DD7CD /* Theme+CoreDataProperties.swift in Sources */,
 				8A7336292AFB73A6000DD7CD /* Author+CoreDataClass.swift in Sources */,
+				8ABF09812B22EBAE00194823 /* AppSettingEnum.swift in Sources */,
 				8AC72FA62A40212F00893962 /* MultiEdit.swift in Sources */,
 				8AC70EEA2AFB630F005651BE /* Transferable.swift in Sources */,
 				8A73362C2AFB73A6000DD7CD /* Quote+CoreDataProperties.swift in Sources */,
@@ -573,6 +584,7 @@
 				8AD8C5262AEF4EFC003F7804 /* AuthorPicker.swift in Sources */,
 				8A73362B2AFB73A6000DD7CD /* Quote+CoreDataClass.swift in Sources */,
 				8A73362A2AFB73A6000DD7CD /* Author+CoreDataProperties.swift in Sources */,
+				8A2BE76F2B1EF66000F544DF /* UpdaterType.swift in Sources */,
 				8A73362E2AFB73A6000DD7CD /* Tag+CoreDataProperties.swift in Sources */,
 				8ABE7D4E2AE5EBAC0048F2DD /* SettingsAbout.swift in Sources */,
 				8A35E0622B03291500655E0E /* ScopeResultsView.swift in Sources */,

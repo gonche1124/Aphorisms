@@ -36,9 +36,6 @@ struct StackView: View {
                         QuoteList(NSPredicate(format: "favorite == true"))
                     case .Search:
                         SearchresultsView()
-                    default:
-                        Text("")
-                        //SearchresultsView(searchString:$hotFix)
                     }
                 }
                 else{

@@ -9,36 +9,55 @@ import SwiftUI
 
 
 
-
+extension Bundle {
+    #if os(iOS)
+      var icon: UIImage? {
+        
+        if let icons = infoDictionary?["CFBundleIcons"] as? [String: Any],
+           let primary = icons["CFBundlePrimaryIcon"] as? [String: Any],
+           let files = primary["CFBundleIconFiles"] as? [String],
+           let icon = files.last
+        {
+          return UIImage(named: icon)
+        }
+        
+        return nil
+      }
+    #endif
+}
 
 
 struct SettingsAbout: View {
     
     @Environment(\.openURL) var openURL
-    private var email:String = "gonche1123@aol.com"
-    private var subject:String = "Get in Touch"
-    
     
     var navTitle:String = String(localized: "Settings.About", comment:"Title for the about settings pane")
     
-    let story:String = "Every Sunday in the local newspaper, there was a phrase or nugget of wisdom, or words of inspiration from a famous person. My grandmother would cut them out and keep them on a scrapbook, sharing them with me next time we saw each other.\n This inspired me to create Aphorisms. An app to store, categorize, order and keep a digital record of all the sayings you come accross that you want to keep or remember.\n This is to honor her."
+    let story:String = String(localized: "Settings.About.story")
     
     var body: some View {
         VStack {
             #if os(macOS)
             Image(nsImage: NSImage(named: "AppIcon") ?? NSImage())
             #elseif os(iOS)
-            Image(uiImage: UIImage(named: "AppIcon") ?? UIImage())
+            Image(uiImage: Bundle.main.icon ?? UIImage())
+                .resizable()
+                .scaledToFill()
+                .frame(width: 150, height: 150)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                
             #endif
             
             Text(story)
                 .multilineTextAlignment(.leading)
-                .font(.subheadline)
+                .lineLimit(nil)
                 .padding()
             
             Button(action: sendEmail, label: {
                 Label("Contact Me", systemImage: "envelope.circle.fill")
             })
+            .buttonStyle(.borderedProminent)
+            .padding()
             
         }
         .padding()
@@ -46,13 +65,16 @@ struct SettingsAbout: View {
         
     }
     
+    //Opens th eail ap and send it to
     func sendEmail(){
-        let urlString = "mailto:\(email)?subject=\(subject.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? "")"
+        let localizedSubject = String(localized: "Settings.About.emailSubject")
+        guard let subject = localizedSubject.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) else {return}
+        let urlString = "mailto:gonche1123@aol.com?subject=\(subject)"
         guard let url = URL(string: urlString) else {return}
         
         openURL(url){ accepted in
             if !accepted {
-                print("This device does not suppoert email")
+                print("This device does not support email")
             }
         }
     }
@@ -61,7 +83,7 @@ struct SettingsAbout: View {
 #Preview {
     NavigationStack{
         SettingsAbout()
-            .frame(width: 300, height: 300)
+            //.frame(width: 300, height: 300)
     }
     
 }

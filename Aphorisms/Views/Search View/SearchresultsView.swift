@@ -7,16 +7,12 @@
 
 import SwiftUI
 
-enum AphorismosScopes: String,CaseIterable, Identifiable, Hashable{
-    case Top, Quotes, Authors, Tags, Themes
-    var id: Self { self }
-    
-    
-}
+
+
 
 struct SearchresultsView: View {
     
-    @EnvironmentObject var updatter: AppModel
+    @EnvironmentObject var appModel: AppModel
     
     //@State private var scopeFilters:searchTypes = .Top
     
@@ -25,35 +21,34 @@ struct SearchresultsView: View {
 
     var body: some View {
         Group{
-            if updatter.searchString.isEmpty {
+            if appModel.searchString.isEmpty {
                 Text("Begin searching")
             }else{
 
-                switch updatter.scopeFilters {
+                switch appModel.scopeFilters {
                 case .Authors:
-                    
-                    ScopeResults(updatter.searchString){ (author:Author) in
+                    ScopeResults(appModel.searchString){ (author:Author) in
                         NavigationLink(value:author){
-                            CardResult(title: author.unwrappedName, total: author.total)
+                            CardResult(from: author)
                         }
                     }
-
                 case .Themes:
-                    ScopeResults(updatter.searchString){ (topic:Theme) in
+                    ScopeResults(appModel.searchString){ (topic:Theme) in
                         NavigationLink(value:topic){
-                            CardResult(title: topic.unwrappedName, total: topic.total)
+                            CardResult(from: topic)
                         }
                     }
                 case .Tags:
-                    ScopeResults(updatter.searchString){ (tag:Tag) in
+                    ScopeResults(appModel.searchString){ (tag:Tag) in
                         NavigationLink(value:tag){
-                            CardResult(title: tag.unwrappedName, total: tag.total)
+                            CardResult(from: tag)
+                            //CardResult(title: tag.unwrappedName, total: tag.total)
                         }
                     }
                 case .Quotes:
-                    ScopeResults(updatter.searchString){ (quote:Quote) in
+                    ScopeResults(appModel.searchString){ (quote:Quote) in
                         NavigationLink(value:quote){
-                            CardResult(title: quote.unwrappedQuoteText)
+                            CardResult(from: quote)
                         }
                     }
               
@@ -63,9 +58,10 @@ struct SearchresultsView: View {
             }
         }
         .buttonStyle(PlainButtonStyle())
+        .padding()
         #if os(iOS)
-        .searchable(text: $updatter.searchString)
-        .searchScopes($updatter.scopeFilters){
+        .searchable(text: $appModel.searchString)
+        .searchScopes($appModel.scopeFilters){
             ForEach(AphorismosScopes.allCases) { search in
                 Text(search.rawValue.capitalized)
             }
@@ -90,8 +86,7 @@ struct SearchresultsView: View {
                 }
             }
         }
-        .frame(width: 500, height: 500)
-       
+        .frame(width: 600, height: 500)
         .environment(\.managedObjectContext, moc)
         .environmentObject(updatter)
 }

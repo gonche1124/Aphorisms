@@ -22,13 +22,10 @@ struct SettingsAppearance: View {
                 Toggle(isOn: $showTags, label: {
                     Text("Show_Tags")
                 })
-//                .toggleStyle(.switch)
-//                .labelsHidden()
+
                
             } label: {
                 Text("m")
-                //Text("Setting_showBookMark")
-                //Text("Setting_showBookMark_Description")
             }
         }
         .padding()
@@ -38,5 +35,8 @@ struct SettingsAppearance: View {
 }
 
 #Preview {
-    SettingsAppearance()
+    NavigationStack{
+        SettingsAppearance()
+    }
+  
 }

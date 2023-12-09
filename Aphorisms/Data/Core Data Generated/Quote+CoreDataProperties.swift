@@ -17,7 +17,26 @@ extension Quote {
     }
 
     @NSManaged public var favorite: Bool
-    @NSManaged public var quoteText: String?
+    //@NSManaged public var quoteText: String?
+    
+    //Custom accessors and getters to update fuzzy logic
+    @NSManaged fileprivate var primitiveQuoteText:String?
+    @objc public var quoteText:String?{
+        get{
+            willAccessValue(forKey: #keyPath(Quote.quoteText))
+            let value = primitiveQuoteText
+            didAccessValue(forKey: #keyPath(Quote.quoteText))
+            return value
+        }
+        set{
+            willChangeValue(for: \.quoteText)
+            primitiveQuoteText = newValue
+            quoteTextFuzzy = newValue?.fuzzyString
+            didChangeValue(for: \.quoteText)
+        }
+    }
+    
+    
     @NSManaged public var quoteTextFuzzy: String?
     @NSManaged public var author: Author?
     @NSManaged public var tags: NSSet?

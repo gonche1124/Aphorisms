@@ -24,6 +24,7 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
     }
     
     private var searchString: String
+    private var viewTitle:String
     
     @ViewBuilder var elementView: (T)->Content
     
@@ -33,25 +34,18 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
         ZStack(alignment: .leading){
             
             ScrollView{
-                HStack{
-                    VStack(alignment:.leading){
-                        Text("Authors")
-                            .font(.title)
-                        Text("\(items.count) items found")
-                            .font(.subheadline)
-                    }
-                    Spacer()
-                }
-                .padding([.leading, .top], 5)
-                .opacity(items.count > 0 ? 1 : 0)
-                
+                //Title
+              resultsTitle
+                    .padding([.leading, .top], 5)
+                    .opacity(items.count > 0 ? 1 : 0)
                 
                 LazyVGrid(columns: layout){
                     ForEach(items, id:\.self){ item in
                         elementView(item)
+                            .frame(maxWidth: .infinity, minHeight: 70)
                     }
                 }
-                .border(.yellow)
+                //.border(.yellow)
             }
             if items.count == 0 {
                 //Empty results
@@ -63,22 +57,30 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
                     Button(action: createNewEntity, label: {
                         Label("Create with: \(searchString)", systemImage: "plus")
                     })
+                    .buttonStyle(.bordered)
                 })
+                .frame(maxWidth: .infinity)
             }
         }
     }
     
-    func createNewEntity(){
-        let newEntity = T.init(context: moc)
-        newEntity.setValue(searchString, forKey: "name")
-        if let author = newEntity as? Author{
-            appModel.updateEntity = .author(author)
-        }else if let topic = newEntity as? Theme {
-            appModel.updateEntity = .topic(topic)
-        }else if let tag = newEntity as? Tag {
-            appModel.updateEntity = .tag(tag)
+    //Results Title
+    var resultsTitle: some View{
+        HStack{
+            VStack(alignment:.leading){
+                Text(viewTitle)
+                    .font(.title)
+                Text("\(items.count) items found")
+                    .font(.subheadline)
+            }
+            Spacer()
         }
+    }
+    
+    func createNewEntity(){
         
+        appModel.updateEntity = updaterType(create: T.self, withValue: searchString, in: moc)
+                
     }
 }
 
@@ -88,11 +90,11 @@ extension ScopeResults {
         let predicate = NSPredicate(format: "%K CONTAINS[cd] %@", T.entity().searchKey, search)
         fetchRequest = FetchRequest(entity: T.entity(), sortDescriptors: [], predicate: predicate)
         self.elementView = element
-        self.layout = [GridItem(.adaptive(minimum: min, maximum: max))]
+        self.layout = [GridItem(.adaptive(minimum: 120, maximum: 200))]
         self.searchString = search
+        self.viewTitle = T.entity().name ?? "Nil value"
     }
 }
-
 
 
 

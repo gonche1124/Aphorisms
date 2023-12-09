@@ -19,7 +19,7 @@ struct SettingsContainer: View {
                         switch settingItem {
                         case .appeareance:
                             SettingsAppearance()
-                        case .home:
+                        case .about:
                             SettingsAbout()
                         case .utilities:
                             SettingsUtilities()
@@ -27,6 +27,7 @@ struct SettingsContainer: View {
                             SettingsRules()
                         }
                     }
+                    .padding()
                     #if os(macOS)
                     .toolbar(.hidden, for: .windowToolbar)
                     #endif
