@@ -7,48 +7,46 @@
 
 import SwiftUI
 
+extension ProgressView {
+    
+    /// Inits a Determinate progress bar based on a status struct
+    init(determined status:StatusInfo) where Label == Text , CurrentValueLabel == Text{
+        self.init(value:  status.current ?? 0, total: status.total ?? 1, label: {Text(status.title)}, currentValueLabel: {Text(status.subtitle)})
+    }
+    
+    /// Inits based on a status info an indeterminate Progress.
+    init(indeterminate status:StatusInfo) where Label == VStack<TupleView<(Text, Text)>>, CurrentValueLabel == EmptyView{
+        self.init{
+            VStack {
+                Text(status.title)
+                Text(status.subtitle)
+            }
+        }
+    }
+}
+
+
 struct ToolBarProgressStatusView:View{
     
     @Binding var status:StatusInfo
     @State private var showInfo:Bool = false
     
-    var isDetermined:Bool{
-        status.isDetermined
-    }
-    var fraction:CGFloat {
-        status.currentProgress
-    }
-    
     var body: some View{
         Button(action: {showInfo.toggle()}, label: {
-            if isDetermined{
-                CircleBar(fraction: fraction)
+            if status.isDetermined{
+                CircleBar(fraction: status.currentProgress)
             }else {
                 ProgressView()
             }
         })
         .scaleEffect(0.7, anchor: .center)
         .popover(isPresented: $showInfo, arrowEdge: .bottom){
-           
             Group{
-                isDetermined ? AnyView(determinedPopUpView) : AnyView(indeterminedPopUpView)
+                status.isDetermined ? AnyView(ProgressView(determined: status)) : AnyView(indeterminedPopUpView)
             }
             .padding()
             .frame(width:220)
-            
-            
         }
-       
-    }
-    
-    var determinedPopUpView: some View{
-        ProgressView(value: status.current ?? 0,
-                     total: status.total ?? 1,
-                     label: {
-            Text(status.title)
-        }, currentValueLabel: {
-            Text(status.subtitle)
-        })
     }
     
     var indeterminedPopUpView: some View{
@@ -70,22 +68,10 @@ struct StatusProgressView: View {
     @Binding var status:StatusInfo
 
     var body: some View {
-        
         if status.isDetermined {
-            ProgressView(value: status.current ?? 0,
-                         total: status.total ?? 1,
-                         label: {
-                Text(status.title)
-            }, currentValueLabel: {
-                Text(status.subtitle)
-            })
+            ProgressView(determined: status)
         }else {
-            ProgressView{
-                VStack {
-                    Text(status.title)
-                    Text(status.subtitle)
-                }
-            }
+            ProgressView(indeterminate: status)
         }
     }
 }
@@ -108,86 +94,6 @@ private struct CircleBar:View{
     }
 }
 
-struct ToolbarProgressStyle:ProgressViewStyle{
-    
-    var isDeterminate:Bool
-    
-    func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing:5){
-            Group{
-                if isDeterminate {
-                    CircleBar(fraction: configuration.fractionCompleted ?? 1)
-                        .scaleEffect(0.8, anchor: .center)
-                }else{
-                    ProgressView()
-                        .scaleEffect(0.7, anchor: .center)
-                }
-            }
-            .border(.blue)
-            
-            VStack(alignment: .leading){
-                configuration.label
-                configuration.currentValueLabel
-                    .font(.footnote)
-                    .foregroundColor(.secondary)
-            }
-            .border(.red)
-       
-        }
-    }
-    
-    init(_ isDeterminate: Bool) {
-        self.isDeterminate = isDeterminate
-    }
-}
-
-struct ToolbarProgressStyle2:ProgressViewStyle{
-    
-    var isDeterminate:Bool
-    
-    @State private var showInfo:Bool = false
-    
-    func makeBody(configuration: Configuration) -> some View {
-        
-        Button(action: {showInfo.toggle()}, label: {
-            Group{
-                if isDeterminate {
-                    CircleBar(fraction: configuration.fractionCompleted ?? 1, lineWidth: 5)
-                        .scaleEffect(0.7, anchor: .center)
-                        //.scaleEffect(1.5, anchor: .center)
-                }else{
-                    ProgressView()
-                        .scaleEffect(0.7, anchor: .center)
-                }
-            }
-        })
-        .popover(isPresented: $showInfo , arrowEdge: .bottom){
-            VStack(alignment: .leading){
-                configuration.label
-                configuration.currentValueLabel
-                    .font(.footnote)
-                    .foregroundColor(.secondary)
-            }
-            .border(.red)
-            Text("hello")
-                .padding()
-        }
-        
-       
-    }
-    
-    init(_ isDeterminate: Bool) {
-        self.isDeterminate = isDeterminate
-    }
-}
-
-
-extension ProgressViewStyle where Self == ToolbarProgressStyle2 {
-    static func toolBar(_ isDeterminate:Bool)-> Self{
-        return .init(isDeterminate)
-    }
-}
-
 
 
 #Preview {
@@ -203,26 +109,19 @@ extension ProgressViewStyle where Self == ToolbarProgressStyle2 {
         StatusProgressView(status: $st2)
         Divider()
         StatusProgressView(status: $st3)
-            .progressViewStyle(ToolbarProgressStyle2(st3.isDetermined))
         Divider()
         StatusProgressView(status: $st4)
-            .progressViewStyle(.toolBar(true))
-            //.progressViewStyle(ToolbarProgressStyle2(st4.isDetermined))
 
     }
     .padding()
     .frame(width: 650, height: 350)
     .toolbar{
         
-        ToolBarProgressStatusView(status: $st1)
+        ToolBarProgressStatusView(status: $st1) //these is in the toolbar of the main app.
         ToolBarProgressStatusView(status: $st3)
         
         StatusProgressView(status: $st1)
-            .progressViewStyle(.toolBar(false))
         StatusProgressView(status: $st1)
-            .progressViewStyle(.toolBar(true))
-            //.progressViewStyle(ToolbarProgressStyle(st1.isDetermined))
-            //.frame(width: 50)
     }
     
 }

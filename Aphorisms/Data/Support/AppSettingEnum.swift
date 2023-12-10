@@ -32,10 +32,10 @@ extension AppSettingsType{
     
     var systemImageString:String{
         switch self {
-        case .about: "list.and.film"
-        case .appeareance: "list.and.film"
-        case .utilities: "list.and.film"
-        case .rules: "list.and.film"
+        case .about: "book.pages.fill"
+        case .appeareance: "eye"
+        case .utilities: "wrench.and.screwdriver.fill"
+        case .rules: "bolt.circle.fill"
         }
     }
 }

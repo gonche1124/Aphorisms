@@ -37,7 +37,6 @@ struct SettingsExport: View {
         .overlay{
             if importer.isExportingQuotes {
                 Text("aaaa")
-                //StatusProgressView(status: $importer.progressStatus)
             }
         }
        

@@ -70,7 +70,7 @@ struct TopicList: View {
     
     /// Shows the current items on screen.
     var subtitleString:String{
-        let total = moc.totalThemes
+        let total = Theme.totalElements(in: moc)//moc.totalThemes
         let totalString = total.formatted(.number)
         if total == topics.count {
             return "Showing all \(totalString)"

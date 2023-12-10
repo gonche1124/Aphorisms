@@ -192,9 +192,6 @@
     "filter theme" : {
 
     },
-    "hello" : {
-
-    },
     "Import" : {
 
     },
@@ -491,7 +488,7 @@
         }
       }
     },
-    "SettingsSideBar" : {
+    "SettingsSideBar.title" : {
 
     },
     "SettingsUtilities.Import1000" : {

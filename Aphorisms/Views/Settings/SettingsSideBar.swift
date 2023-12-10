@@ -18,7 +18,7 @@ struct SettingsSideBar: View {
                 }
             }
         }
-        .navigationTitle("SettingsSideBar")
+        .navigationTitle("SettingsSideBar.title")
     }
 }
 

@@ -11,10 +11,15 @@ import Swift
 import OSLog
 import NaturalLanguage
 
-
+//@MainActor
 class DataCleanupModel:ObservableObject{
     
     let bgMOC = PersistenceController.shared.container.newBackgroundContext()
+    
+    //State
+    @Published var isCleaningData:Bool = false
+    @Published var progressStatus:StatusInfo = StatusInfo()
+    
     
     //Author Rules
     @Published var authorRules:[RegexRule] = 
@@ -36,48 +41,94 @@ class DataCleanupModel:ObservableObject{
     //MARK: -
     
     func processRules(){
+        
+        //get the total rules to process
+        let totalRules = (authorRules.filter{$0.isActive}.count, themeRules.filter{$0.isActive}.count)
+        self.progressStatus.title = "Processing rules"
+        self.progressStatus.total = Double(totalRules.0 + totalRules.1)
+        self.progressStatus.subtitle = "Processing \(self.progressStatus.total ?? 0) rules"
+        self.isCleaningData = true
+
         Task{
-            //creates imprter for merging
-            let importer = Importer(context: bgMOC)
-            
+            defer {
+                Task { @MainActor in
+                    self.isCleaningData = false
+                }
+            }
+  
             // process Author rules
             let authorRulesToApply = authorRules.filter{$0.isActive == true}
-            for rule in authorRulesToApply{
-                Logger.ruleLogger.info("==Applying \(rule.title) to author with regex: \(rule.pattern)")
-                if let regexPattern = try? Regex(rule.pattern) {
-                    let tot = self.applyRegex(regexPattern, for: Author.self, updating: \.name, in: bgMOC)
-                    Logger.ruleLogger.info("==Changed: \(tot)")
+            await  bgMOC.perform {
+                for (i,rule) in authorRulesToApply.enumerated(){
+                    
+                    //Logging & UI
+                    Logger.ruleLogger.info("==Applying \(rule.title) to author with regex: \(rule.pattern)")
+                    self.updateprogress(current: Double(i) ,subtitle: "Processing rule \(i) out of \(self.progressStatus.total ?? 0)")
+                    
+                    //process
+                    if let regexPattern = try? Regex(rule.pattern) {
+                        let tot = self.applyRegex(regexPattern, for: Author.self, updating: \.name, in: self.bgMOC)
+                        Logger.ruleLogger.info("==Changed: \(tot)")
+                        
+                        //Saves changes
+                        do{
+                            try self.bgMOC.save()//bgMOC.saveIfNeeded()
+                        }catch let error as NSError{
+                            print(error.localizedDescription)
+                            print("")
+                        }
+                    }
                 }
-                
-                //Saves changes
-                try? bgMOC.saveIfNeeded()
             }
             
             // Process Theme Rules
             let themesRulesToApply = themeRules.filter{$0.isActive == true}
-            for item in themesRulesToApply{
-                
-                switch item.rule {
-                case .regex(let string):
-                    print("")
-                case .nlp(let tagger):
-                    Logger.ruleLogger.info("==Applying \(item.title) to theme using Tagger: \(tagger.rawValue)")
-                    let tot = applyLexicalRules(for: Theme.self, updating: \.name, in: bgMOC)
-                    Logger.ruleLogger.info("==Changed: \(tot) themes")
-                case .split(let splitWord):
-                    Logger.ruleLogger.info("==Applying \(item.title) to theme using splitWord: \(splitWord)")
-                    let (tot, totNew) = splitElements(by: splitWord, for: Theme.self, updating: \.name, in: bgMOC)
-                    Logger.ruleLogger.info("==Changed: \(tot) and added: \(totNew)")
+            await bgMOC.perform{ [self] in
+                for (j,item) in themesRulesToApply.enumerated(){
+                    //UI ipdates
+                    updateprogress(current: Double(totalRules.0+j), subtitle: "Processing rule \(totalRules.0+j) out of \(self.progressStatus.total ?? 0)")
+                                    
+                    switch item.rule {
+                    case .regex(let string):
+                        print("")
+                    case .nlp(let tagger):
+                        Logger.ruleLogger.info("==Applying \(item.title) to theme using Tagger: \(tagger.rawValue)")
+                        let tot = applyLexicalRules(for: Theme.self, updating: \.name, in: bgMOC)
+                        Logger.ruleLogger.info("==Changed: \(tot) themes")
+                    case .split(let splitWord):
+                        Logger.ruleLogger.info("==Applying \(item.title) to theme using splitWord: \(splitWord)")
+                        let (tot, totNew) = splitElements(by: splitWord, for: Theme.self, updating: \.name, in: bgMOC)
+                        Logger.ruleLogger.info("==Changed: \(tot) and added: \(totNew)")
+                    }
+                    
+                    //Saves changes
+                    do{
+                        try bgMOC.saveIfNeeded()
+                    }catch let error as NSError{
+                        print(error.localizedDescription)
+                        print("")
+                    }
                 }
-                
-                //Saves changes
-                try? bgMOC.saveIfNeeded()
             }
             
             
-            try? bgMOC.saveIfNeeded()
-            await importer.mergeDuplicates([.authors], in: bgMOC)
-            try? bgMOC.saveIfNeeded()
+            await bgMOC.perform{ [self] in
+                let importer = Importer(context: bgMOC)
+                importer.mergeDuplicatesSync(in: bgMOC)
+                
+                do{
+                    try bgMOC.save()
+                }catch let error as NSError{
+                    print(error.localizedDescription)
+                    print("")
+                }
+                //importer.mergeDuplicatesSync(in: bgMOC)
+            }
+            
+            
+            //try? bgMOC.saveIfNeeded()
+            //await importer.mergeDuplicates([.authors, .themes], in: bgMOC)
+            //try? bgMOC.saveIfNeeded()
         }
     }
     
@@ -85,18 +136,11 @@ class DataCleanupModel:ObservableObject{
     func applyRegex<T>(_ regex:Regex<AnyRegexOutput>, for managedObjectType:T.Type,updating:WritableKeyPath<T, String?>, in moc:NSManagedObjectContext) -> Int
     where T:NSManagedObject{
         
-        guard let entityName = T.entity().name else {
-            print("no entity name")
+        guard let entities = getEntitiesToApplyRule(for: managedObjectType, in: moc) else {
+            print("no matches in entities")
             return 0
         }
-        let request = NSFetchRequest<T>(entityName: entityName)
-        request.predicate = NSPredicate(value:true)
         
-        //check for values.... unnecesary??
-        guard let entities = try? moc.fetch(request), !entities.isEmpty else {
-            print ("No match")
-            return 0
-        }
         
         //update values
         var counter = 0
@@ -115,17 +159,8 @@ class DataCleanupModel:ObservableObject{
     func splitElements<T>(by splitString:String, for managedObjectType:T.Type, updating:WritableKeyPath<T, String?>, in moc:NSManagedObjectContext) -> (Int, Int)
     where T:NSManagedObject{
         
-        guard let entityName = T.entity().name else {
-            print("no entity name")
-            return (0, 0)
-        }
-        let request = NSFetchRequest<T>(entityName: entityName)
-        request.predicate = NSPredicate(value:true)
-        
-        //check for values.... unnecesary??
-        guard let entities = try? moc.fetch(request), !entities.isEmpty else {
-            print ("No match")
-            return (0, 0)
+        guard let entities = getEntitiesToApplyRule(for: managedObjectType, in: moc), !entities.isEmpty else {
+            return (0,0)
         }
         
         //Iterate over entities and split them up
@@ -159,16 +194,7 @@ class DataCleanupModel:ObservableObject{
     func applyLexicalRules<T>(for managedObjectType:T.Type, updating:WritableKeyPath<T, String?>,in moc:NSManagedObjectContext)->Int
     where T:NSManagedObject{
         
-        guard let entityName = T.entity().name else {
-            print("no entity name")
-            return 0
-        }
-        let request = NSFetchRequest<T>(entityName: entityName)
-        request.predicate = NSPredicate(value:true)
-        
-        //check for values.... unnecesary??
-        guard let entities = try? moc.fetch(request), !entities.isEmpty else {
-            print ("No match")
+        guard let entities = getEntitiesToApplyRule(for: managedObjectType, in: moc) else {
             return 0
         }
         
@@ -231,23 +257,39 @@ class DataCleanupModel:ObservableObject{
         //Verb+Noun=Not clear
     }
     
+    /// Coninience method to update status object in the Main Actor
+    private func updateprogress(current:Double? = nil, subtitle:String?){
+        Task { @MainActor in
+            if let current {
+                self.progressStatus.current = current
+            }
+            if let subtitle{
+                self.progressStatus.subtitle = subtitle
+            }
+        }
+  
+    }
     
-    private func getEntitiesToApplyRule<T>(for managedObjectType:T.Type, in moc:NSManagedObjectContext )->[T] where T:NSManagedObject{
+    /// returns a list of entities which will be used to process the rles.
+    private func getEntitiesToApplyRule<T>(for managedObjectType:T.Type, in moc:NSManagedObjectContext, withPredicate:NSPredicate = NSPredicate(value: true) )->[T]? where T:NSManagedObject{
         
         guard let entityName = T.entity().name else {
             print("no entity name")
-            return []
+            return nil
         }
         let request = NSFetchRequest<T>(entityName: entityName)
-        request.predicate = NSPredicate(value:true)
+        request.predicate = withPredicate
         
         //check for values.... unnecesary??
-        guard let entities = try? moc.fetch(request), !entities.isEmpty else {
+        guard let entities = try? moc.fetch(request) else {
             print ("No match")
-            return []
+            return nil
+        }
+        
+        guard !entities.isEmpty else {
+            print("No entities")
+            return nil
         }
         return entities
-        
     }
-
 }

@@ -24,13 +24,13 @@ struct SidebarView: View {
         List(selection:$currentSelection){
             Section("Library"){
                 
-                SidebarRow( NavItem.AllQuotes, totalF: countContext.totalQuotes)
+                SidebarRow( NavItem.AllQuotes, totalF: Quote.totalElements(in: countContext))
                 
-                SidebarRow( NavItem.Authors, totalF: countContext.totalAuthors)
+                SidebarRow( NavItem.Authors, totalF: Author.totalElements(in: countContext))
                 
-                SidebarRow( NavItem.Themes, totalF: countContext.totalThemes)
+                SidebarRow( NavItem.Themes, totalF: Theme.totalElements(in: countContext))
                 
-                SidebarRow( NavItem.Favorites, totalF: countContext.totalFavorites)
+                SidebarRow( NavItem.Favorites, totalF: Quote.totalElements(in: countContext, withPredicate: NSPredicate(format: "favorite == true")))
                 
                 #if os(iOS)
                 SidebarRow( NavItem.Search, totalF: 0)

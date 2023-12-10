@@ -27,7 +27,7 @@ struct SettingsContainer: View {
                             SettingsRules()
                         }
                     }
-                    .padding()
+                    //.padding()
                     #if os(macOS)
                     .toolbar(.hidden, for: .windowToolbar)
                     #endif

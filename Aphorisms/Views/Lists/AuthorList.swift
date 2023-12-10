@@ -76,7 +76,7 @@ struct AuthorList: View {
     
     /// Shows the current items on screen.
     var subtitleString:String{
-        let total = moc.totalAuthors
+        let total =  Author.totalElements(in: moc)  //moc.totalAuthors
         let totalString = total.formatted(.number)
         if total == authors.count {
             return "Showing all \(totalString)"

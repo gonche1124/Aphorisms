@@ -68,7 +68,7 @@
 		8AC93A672AEC8FEE007DE87F /* ModifyQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A662AEC8FEE007DE87F /* ModifyQuote.swift */; };
 		8AC93A6A2AECBBFF007DE87F /* LabelStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A692AECBBFF007DE87F /* LabelStyles.swift */; };
 		8AD1D18E2AF1BC6F00A7A28C /* SettingsRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D18D2AF1BC6F00A7A28C /* SettingsRules.swift */; };
-		8AD1D1912AF237C300A7A28C /* ModelRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D1902AF237C300A7A28C /* ModelRules.swift */; };
+		8AD1D1912AF237C300A7A28C /* DataCleanupModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D1902AF237C300A7A28C /* DataCleanupModel.swift */; };
 		8AD1D1932AF457F200A7A28C /* Loggers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D1922AF457F200A7A28C /* Loggers.swift */; };
 		8AD502122B003AE700EC9718 /* RelationshipRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD502112B003AE700EC9718 /* RelationshipRow.swift */; };
 		8AD8C51F2AEEDFEE003F7804 /* MultiselectConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD8C51E2AEEDFEE003F7804 /* MultiselectConfig.swift */; };
@@ -153,7 +153,7 @@
 		8AC93A662AEC8FEE007DE87F /* ModifyQuote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifyQuote.swift; sourceTree = "<group>"; };
 		8AC93A692AECBBFF007DE87F /* LabelStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelStyles.swift; sourceTree = "<group>"; };
 		8AD1D18D2AF1BC6F00A7A28C /* SettingsRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsRules.swift; sourceTree = "<group>"; };
-		8AD1D1902AF237C300A7A28C /* ModelRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelRules.swift; sourceTree = "<group>"; };
+		8AD1D1902AF237C300A7A28C /* DataCleanupModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataCleanupModel.swift; sourceTree = "<group>"; };
 		8AD1D1922AF457F200A7A28C /* Loggers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Loggers.swift; sourceTree = "<group>"; };
 		8AD502112B003AE700EC9718 /* RelationshipRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelationshipRow.swift; sourceTree = "<group>"; };
 		8AD8C51E2AEEDFEE003F7804 /* MultiselectConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiselectConfig.swift; sourceTree = "<group>"; };
@@ -424,7 +424,7 @@
 			children = (
 				8AF94FF52AF71AE800B8E82A /* AppModel.swift */,
 				8AA070FB2A10B0EE00D6A70C /* ImporterExporter.swift */,
-				8AD1D1902AF237C300A7A28C /* ModelRules.swift */,
+				8AD1D1902AF237C300A7A28C /* DataCleanupModel.swift */,
 				8AC7C63D2B0DEFA800991E4A /* ExportWrappers.swift */,
 			);
 			path = "Shared Models";
@@ -618,7 +618,7 @@
 				8AC93A6A2AECBBFF007DE87F /* LabelStyles.swift in Sources */,
 				8AD8C5362AF0D242003F7804 /* QuoteAuthorLabel.swift in Sources */,
 				8AC93A672AEC8FEE007DE87F /* ModifyQuote.swift in Sources */,
-				8AD1D1912AF237C300A7A28C /* ModelRules.swift in Sources */,
+				8AD1D1912AF237C300A7A28C /* DataCleanupModel.swift in Sources */,
 				8ABE7D5E2AE8967B0048F2DD /* SelectionRow.swift in Sources */,
 				8AD1D1932AF457F200A7A28C /* Loggers.swift in Sources */,
 				8AD8C5322AF06ACD003F7804 /* ListWrapper.swift in Sources */,

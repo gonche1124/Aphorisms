@@ -48,13 +48,16 @@ struct AphorismsApp: App {
         let io = Importer(context: backgroundContext)
         Task{
             do{
+                
                 try await io.importLocalJSON("AZQuotes100", using: backgroundContext)
                 try await io.importLocalJSON("WSQuotes100", using: backgroundContext)
                 
                 //io.mergeDuplicates(in: backgroundContext)
-                
-                try backgroundContext.save()
-                print("Saved loadDEMOQuotes using \(backgroundContext.userInfo)")
+                try backgroundContext.performAndWait{
+                    try backgroundContext.save()
+                    print("Saved loadDEMOQuotes using \(backgroundContext.userInfo)")
+                }
+               
             }catch let error as NSError{
                 print("did not save DEMO:\(error), \(error.userInfo)")
                

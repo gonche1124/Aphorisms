@@ -50,16 +50,15 @@ struct SettingsRules: View {
             }
             
             applyRulesButton
+                
         }
         .padding()
         #else
         VStack(alignment: .center){
             Form{
                 Section("Author"){ authorSegment } //Authors
-
                 Section("Themes"){ themesSegment } //Themes
             }
-            
             applyRulesButton
         }
         #endif
@@ -89,15 +88,26 @@ struct SettingsRules: View {
     
     ///  Button to aaply rules
     var applyRulesButton: some View {
-        Button(action: { ruleModel.processRules()}
-                               , label: { Text("Apply rules now") })
+        HStack{
+            Spacer()
+            Button(action: { ruleModel.processRules()}
+                                   , label: { Text("Apply rules now") })
+            Spacer()
+        }
+        .padding()
+        .disabled(ruleModel.isCleaningData)
+        .opacity(ruleModel.isCleaningData ? 0 : 1)
+        .overlay{
+            if ruleModel.isCleaningData {
+                //Text("processing")
+                StatusProgressView(status: $ruleModel.progressStatus)
+            }
+        }
     }
 }
 
 #Preview {
     NavigationStack{
         SettingsRules()
-            //.padding()
     }
-   
 }

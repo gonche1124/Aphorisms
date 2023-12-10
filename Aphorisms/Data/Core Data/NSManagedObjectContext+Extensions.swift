@@ -9,6 +9,39 @@ import Foundation
 import CoreData
 import SwiftUI
 
+//TODO: MOVE INTO ITS OWN Extensions
+
+//extension Quote{
+//    
+//    /// Counts the total number of quotes
+//    static func totalEntities(in moc:NSManagedObjectContext)->Int{
+//        let fr = Quote.fetchRequest()
+//        guard let total = try? moc.count(for: fr) else {
+//            return 0
+//        }
+//        return total
+//    }
+//}
+
+extension NSManagedObject{
+    
+    static func totalElements(in moc:NSManagedObjectContext, withPredicate:NSPredicate? = nil)->Int{
+        let fr = Self.fetchRequest()
+        fr.predicate = withPredicate
+        let out = moc.performAndWait{
+            guard let total = try? moc.count(for: fr) else {
+                return 0
+            }
+            return total
+        }
+        return out
+    }
+    
+    
+}
+
+
+
 extension NSManagedObjectContext{
     
     
@@ -27,26 +60,26 @@ extension NSManagedObjectContext{
     }
     
     /// Returns the total objects of a given entity
-    var totalAuthors:Int{
-        guard let total = try? self.count(for: Author.fetchRequest()) else {
-            return 0
-        }
-        return total
-    }
+//    var totalAuthors:Int{
+//        guard let total = try? self.count(for: Author.fetchRequest()) else {
+//            return 0
+//        }
+//        return total
+//    }
     
-    var totalQuotes:Int {
-        guard let total = try? self.count(for: Quote.fetchRequest()) else {
-            return 0
-        }
-        return total
-    }
+//    var totalQuotes:Int {
+//        guard let total = try? self.count(for: Quote.fetchRequest()) else {
+//            return 0
+//        }
+//        return total
+//    }
     
-    var totalThemes:Int {
-        guard let total = try? self.count(for: Theme.fetchRequest()) else {
-            return 0
-        }
-        return total
-    }
+//    var totalThemes:Int {
+//        guard let total = try? self.count(for: Theme.fetchRequest()) else {
+//            return 0
+//        }
+//        return total
+//    }
     
     /// totat quotes that are favorite
     var totalFavorites:Int {

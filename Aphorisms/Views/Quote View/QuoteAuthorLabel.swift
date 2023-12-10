@@ -21,6 +21,7 @@ struct QuoteAuthorLabel: View {
             .foregroundColor(.secondary)
             .font(.title3)
             .frame(maxWidth:.infinity,alignment: Alignment.init(horizontal: .leadingTwoThirds, vertical: .center))
+            .padding(.top, 2)
     }
 }
 
