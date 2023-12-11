@@ -75,7 +75,6 @@ class DataCleanupModel:ObservableObject{
                             try self.bgMOC.save()//bgMOC.saveIfNeeded()
                         }catch let error as NSError{
                             print(error.localizedDescription)
-                            print("")
                         }
                     }
                 }
@@ -106,7 +105,6 @@ class DataCleanupModel:ObservableObject{
                         try bgMOC.saveIfNeeded()
                     }catch let error as NSError{
                         print(error.localizedDescription)
-                        print("")
                     }
                 }
             }
@@ -120,15 +118,8 @@ class DataCleanupModel:ObservableObject{
                     try bgMOC.save()
                 }catch let error as NSError{
                     print(error.localizedDescription)
-                    print("")
                 }
-                //importer.mergeDuplicatesSync(in: bgMOC)
             }
-            
-            
-            //try? bgMOC.saveIfNeeded()
-            //await importer.mergeDuplicates([.authors, .themes], in: bgMOC)
-            //try? bgMOC.saveIfNeeded()
         }
     }
     
@@ -228,19 +219,44 @@ class DataCleanupModel:ObservableObject{
     // Apply individual rules depending on the structure.
     private func resolve(lexicalTagArray list:[(String, NLTag)])->String?{
         
-        //FinaL
-        //Adjective--Noun --> Noun
+        //2 elements in list.
         if list.count == 2, let firstElement = list.first, let secondElement = list.second {
             
             switch (firstElement.1, secondElement.1){
-            case (.adjective, .noun):
+            case (.adjective, .noun), (.adjective, .verb), (.adjective, .adjective), (.adjective, .preposition):
                 Logger.ruleLogger.info("Fixing name: (\(list.map{$0.0+":"+$0.1.rawValue}.joined(separator: "-"))) into \(secondElement.0)")
                 return secondElement.0
+//            case (.adjective, .verb):
+//                Logger.ruleLogger.info("Fixing name: (\(list.map{$0.0+":"+$0.1.rawValue}.joined(separator: "-"))) into \(secondElement.0)")
+//                return secondElement.0
+            case (.adjective, .adverb):
+                Logger.ruleLogger.info("Fixing name: (\(list.map{$0.0+":"+$0.1.rawValue}.joined(separator: "-"))) into \(firstElement.0)")
+                return firstElement.0
+            
+            case (.verb, .noun), (.verb, .adjective): //TODO: more research into this case?
+                Logger.ruleLogger.info("Fixing name: (\(list.map{$0.0+":"+$0.1.rawValue}.joined(separator: "-"))) into \(secondElement.0)")
+                return secondElement.0
+            case (.verb, .pronoun), (.verb, .preposition):
+                Logger.ruleLogger.info("Fixing name: (\(list.map{$0.0+":"+$0.1.rawValue}.joined(separator: "-"))) into \(firstElement.0)")
+                return firstElement.0
+                
+            case (.determiner, .noun), (.determiner, .adjective), (.determiner, .adverb):
+                Logger.ruleLogger.info("Fixing name: (\(list.map{$0.0+":"+$0.1.rawValue}.joined(separator: "-"))) into \(secondElement.0)")
+                return secondElement.0
+            
+            case (.pronoun, .verb):
+                Logger.ruleLogger.info("Fixing name: (\(list.map{$0.0+":"+$0.1.rawValue}.joined(separator: "-"))) into \(secondElement.0)")
+                return secondElement.0
+           
             default:
-                print("No matches yet")
+                print("No matches yet for: ")
+                //allthrough
             }
             
         }
+        
+        //(noun--preposition--noun) ---> Drop the preposition and split the word.
+        
         Logger.ruleLogger.info("Tagging name: \(list.map{$0.0}.joined(separator: " ")) ----> (\(list.map{$0.1.rawValue}.joined(separator: "--")))")
         return list.map{$0.0}.joined(separator: " ")
         

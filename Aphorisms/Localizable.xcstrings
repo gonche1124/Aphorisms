@@ -81,6 +81,9 @@
     "Author" : {
 
     },
+    "Author Sort" : {
+
+    },
     "AuthorList.searchPrompt" : {
       "comment" : "prompt to for the search bar in the Author list",
       "localizations" : {
@@ -542,6 +545,9 @@
     "Tag" : {
 
     },
+    "Tag Sort" : {
+
+    },
     "TagBox.TotalTags: %lld" : {
       "comment" : "Title of the tag box with the number of total tags",
       "localizations" : {
@@ -599,6 +605,9 @@
 
     },
     "Theme" : {
+
+    },
+    "Theme Sort" : {
 
     },
     "Themes" : {

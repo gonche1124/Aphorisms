@@ -67,77 +67,137 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "DDE45A40-8511-44A9-906B-21BFD7BBC2FE"
+            uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "Aphorisms/Data/Shared Models/DataCleanupModel.swift"
+            filePath = "Aphorisms/Data/Shared Models/ImporterExporter.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "78"
-            endingLineNumber = "78"
-            landmarkName = "processRules()"
+            startingLineNumber = "322"
+            endingLineNumber = "322"
+            landmarkName = "deleteObjectIDS(list:in:)"
             landmarkType = "7">
             <Locations>
                <Location
-                  uuid = "DDE45A40-8511-44A9-906B-21BFD7BBC2FE - ea2bc3297a308768"
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00aa6"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for closure #3 @Sendable () async -&gt; () in Aphorisms.DataCleanupModel.processRules() -&gt; ()"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
                   moduleName = "Aphorisms"
                   usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/DataCleanupModel.swift"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "79"
-                  endingLineNumber = "79"
-                  offsetFromSymbolStart = "22768">
+                  startingLineNumber = "307"
+                  endingLineNumber = "307"
+                  offsetFromSymbolStart = "2095">
                </Location>
                <Location
-                  uuid = "DDE45A40-8511-44A9-906B-21BFD7BBC2FE - ea2bc3297a308726"
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00b47"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for closure #3 @Sendable () async -&gt; () in Aphorisms.DataCleanupModel.processRules() -&gt; ()"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
                   moduleName = "Aphorisms"
                   usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/DataCleanupModel.swift"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "81"
-                  endingLineNumber = "81"
-                  offsetFromSymbolStart = "21830">
+                  startingLineNumber = "308"
+                  endingLineNumber = "308"
+                  offsetFromSymbolStart = "2095">
                </Location>
                <Location
-                  uuid = "DDE45A40-8511-44A9-906B-21BFD7BBC2FE - 2055e249ac3e2a4d"
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00bec"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
-                  symbolName = "closure #2 () -&gt; () in closure #3 @Sendable () async -&gt; () in Aphorisms.DataCleanupModel.processRules() -&gt; ()"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
                   moduleName = "Aphorisms"
                   usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/DataCleanupModel.swift"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "82"
-                  endingLineNumber = "82"
-                  offsetFromSymbolStart = "6602">
+                  startingLineNumber = "313"
+                  endingLineNumber = "313"
+                  offsetFromSymbolStart = "2095">
                </Location>
                <Location
-                  uuid = "DDE45A40-8511-44A9-906B-21BFD7BBC2FE - 2055e249ac3e2bc1"
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00868"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
-                  symbolName = "closure #2 () -&gt; () in closure #3 @Sendable () async -&gt; () in Aphorisms.DataCleanupModel.processRules() -&gt; ()"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
                   moduleName = "Aphorisms"
                   usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/DataCleanupModel.swift"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "78"
-                  endingLineNumber = "78"
-                  offsetFromSymbolStart = "6602">
+                  startingLineNumber = "317"
+                  endingLineNumber = "317"
+                  offsetFromSymbolStart = "2095">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc008cb"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "320"
+                  endingLineNumber = "320"
+                  offsetFromSymbolStart = "2218">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc008f4"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "321"
+                  endingLineNumber = "321"
+                  offsetFromSymbolStart = "2218">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00895"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "322"
+                  endingLineNumber = "322"
+                  offsetFromSymbolStart = "2356">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00895"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "322"
+                  endingLineNumber = "322"
+                  offsetFromSymbolStart = "2325">
                </Location>
             </Locations>
          </BreakpointContent>

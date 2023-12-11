@@ -69,6 +69,8 @@ class Importer:ObservableObject{
             for quote in quoteArray{
                 _ = Quote(fromStruct: quote, in: context)
             }
+            
+            try context.save()
             mergeDuplicatesSync(in: context)
             print("finished importing local")
         }
@@ -133,6 +135,7 @@ class Importer:ObservableObject{
                     _ = Quote(fromStruct: quote, in: context)
                 }
                 
+                try context.save()
                 self.mergeDuplicatesSync(in: context, withUpdates: true)
                 
                 try context.save()
@@ -170,107 +173,59 @@ class Importer:ObservableObject{
     
     
     //MARK: - Duplicates
-    
-    func mergeDuplicates(_ forTypes: [mergeType] = mergeType.allCases, in context: NSManagedObjectContext, withUpdates:Bool = false) async{
-        
-        //Author
-        if forTypes.contains(.authors){
-            if withUpdates{
-                await MainActor.run{
-                    self.progressStatus.subtitle = "Looking for Author duplicates"
-                }
-            }
-            
-            duplicates(for: Author.self, keypath: \.unwrappedFuzzy, in: context)
-                .forEach{ mergeAuthors(withName: $0, context: context)}
-        }
-        
-        //Remove Duplicated Themes, mergining its quotes
-        if forTypes.contains(.themes){
-            if withUpdates{
-                await MainActor.run{
-                    self.progressStatus.subtitle = "Looking for Theme Duplicates"
-                }
-            }
-            duplicates(for: Theme.self, keypath: \.unwrappedFuzzy, in: context)
-                .forEach{ mergeTheme(withName: $0, context: context)}
-        }
        
-        //Remove Duplicate Tags, merging its quotes
-        if forTypes.contains(.tags){
-            if withUpdates{
-                await MainActor.run{
-                    self.progressStatus.subtitle = "Looking for Tag Duplicates"
-                }
-            }
-            duplicates(for: Tag.self, keypath: \.unwrappedFuzzy, in: context)
-                .forEach{mergeTag(withName: $0, context: context)}
-        }
-        
-        //Remove Duplicated Quotes
-        if forTypes.contains(.quotes){
-            if withUpdates{
-                await MainActor.run{
-                    self.progressStatus.subtitle = "Looking for Quote Duplicates"
-                }
-            }
-            duplicates(for: Quote.self, keypath: \.unwrappedFuzzy, in: context)
-                .forEach{safeMergeQuotes(withText: $0, context: context)}
-        }
-    }
-    
     func mergeDuplicatesSync(_ forTypes: [mergeType] = mergeType.allCases, in context: NSManagedObjectContext, withUpdates:Bool = false){
         
         //Author
         if forTypes.contains(.authors){
             if withUpdates{
-                Task{ await MainActor.run{
-                    self.progressStatus.subtitle = "Looking for Author duplicates"
-                    }
-                }
+                self.updateStatus(substring: "Looking for Author duplicates")
             }
             
-            duplicates(for: Author.self, keypath: \.unwrappedFuzzy, in: context)
-                .forEach{ mergeAuthors(withName: $0, context: context)}
+            var authorsToDelete = [NSManagedObjectID]()
+            duplicates(for: Author.self, key:"nameFuzzy", in: context)
+                .forEach{ mergeAuthors(withName: $0, context: context, &authorsToDelete)}
+            try? context.save()
+            deleteObjectIDS(list: authorsToDelete, in: context)
+            context.reset()
         }
         
         //Remove Duplicated Themes, mergining its quotes
         if forTypes.contains(.themes){
             if withUpdates{
-                Task{
-                   await MainActor.run{
-                       self.progressStatus.subtitle = "Looking for Theme Duplicates"
-                   }
-                }
+                self.updateStatus(substring: "Looking for Theme Duplicates")
             }
-            duplicates(for: Theme.self, keypath: \.unwrappedFuzzy, in: context)
-                .forEach{ mergeTheme(withName: $0, context: context)}
+            
+            var themesToDelete = [NSManagedObjectID]()
+            duplicates(for: Theme.self, key:"nameFuzzy", in: context)
+                .forEach{ mergeTheme(withName: $0, context: context, &themesToDelete)}
+            try? context.save()
+            deleteObjectIDS(list: themesToDelete, in: context)
+            context.reset()
         }
        
         //Remove Duplicate Tags, merging its quotes
         if forTypes.contains(.tags){
             if withUpdates{
-                Task{
-                    await MainActor.run{
-                        self.progressStatus.subtitle = "Looking for Tag Duplicates"
-                    }
-                }
+                self.updateStatus(substring: "Looking for Tag Duplicates")
             }
-            duplicates(for: Tag.self, keypath: \.unwrappedFuzzy, in: context)
-                .forEach{mergeTag(withName: $0, context: context)}
+            
+            var tagsToDelete = [NSManagedObjectID]()
+            duplicates(for: Tag.self, key: "nameFuzzy", in: context)
+                .forEach{mergeTag(withName: $0, context: context, &tagsToDelete)}
+            
+            try? context.save()
+            deleteObjectIDS(list: tagsToDelete, in: context)
+            context.reset()
         }
         
         //Remove Duplicated Quotes
         if forTypes.contains(.quotes){
+            
             if withUpdates{
-                Task{
-                    await MainActor.run{
-                        self.progressStatus.subtitle = "Looking for Quote Duplicates"
-                    }
-                }
-               
+                self.updateStatus(substring:  "Looking for Quote Duplicates")
             }
-            duplicates(for: Quote.self, keypath: \.unwrappedFuzzy, in: context)
+            duplicates(for: Quote.self, key:"quoteTextFuzzy", in: context)
                 .forEach{safeMergeQuotes(withText: $0, context: context)}
         }
     }
@@ -281,25 +236,33 @@ class Importer:ObservableObject{
     ///   - keypath: keypath to use to determine if there are duplcates.
     ///   - context: managed object context used to perform the search of the dulicate entities
     /// - Returns: Array of strings that represent the unique keys from the keypath passed that are duplicated
-    private func duplicates<T>(for: T.Type, keypath:KeyPath<T, String>, in context:NSManagedObjectContext)->[String] where T:NSManagedObject {
-        Logger.importLogger.debug("Looking for \(T.Type.self) duplicates using:\(keypath.debugDescription)")
+    private func duplicates<T>(for: T.Type, key:String, in context:NSManagedObjectContext)->[String] where T:NSManagedObject {
+        
+        Logger.importLogger.debug("Looking for \(T.Type.self) duplicates using:\(key)")
         //Check that the entity name is not empty
         guard let entityName = T.entity().name else {
             return []
         }
+        
         //Check that the results of the fetch request is not empty in case the user has not added a single quote.
-        let request = NSFetchRequest<T>(entityName: entityName)
-        guard let  results = try? context.fetch(request) else {
+        let request = NSFetchRequest<NSFetchRequestResult>(entityName: entityName)
+        request.resultType = .dictionaryResultType
+        request.propertiesToGroupBy = [key]
+        
+        //Do group[ by at the store level as a dictinoary.
+        let expD = NSExpressionDescription()
+        expD.expressionResultType = .integer64AttributeType
+        expD.name = "count"
+        expD.expression = NSExpression(format:"count:(\(key))")
+        
+        request.propertiesToFetch = [key, expD]
+        request.havingPredicate = NSPredicate(format:"%@ > 1", NSExpression(forVariable: "count"))
+        
+        guard let  results = try? context.fetch(request) as? [[String:AnyObject]] else {
             return []
         }
         
-        // Filters the list for duplicates
-        let grouppedArray = Dictionary(results.map{($0[keyPath: keypath], 1)}, uniquingKeysWith: +)
-        let duplicateValues = grouppedArray.filter{$1 > 1}.keys
-        
-        Logger.importLogger.debug("Did find \(duplicateValues.count) duplicates for \(T.Type.self) using:\(keypath.debugDescription)")
-        return Array(duplicateValues)
-        
+        return  results.compactMap{$0[key] as? String}
     }
     
     
@@ -308,7 +271,7 @@ class Importer:ObservableObject{
     ///   - searchString: <#searchString description#>
     ///   - key: <#key description#>
     ///   - context: managed object context used to perform the search of the dulicate entities
-    ///   - for: <#for description#>
+    ///   - for: NSmangedObject type to look for
     /// - Returns: Array of entites that satisfy the key, value prediate. if the array only has one item it will return nil
     private func nonDuplicateEntities<T>(_ for: T.Type, with searchString:String, key:String = "nameFuzzy", in context:NSManagedObjectContext)->[T] where T:NSManagedObject{
         
@@ -316,14 +279,54 @@ class Importer:ObservableObject{
         
         let fr = NSFetchRequest<T>(entityName:name)
         fr.predicate = NSPredicate(format: "%K == [cd] %@", key, searchString)
+        
+        //Set the relationships
+        fr.returnsObjectsAsFaults = false
+        fr.propertiesToFetch = [key]
+
         guard let duplicateEntities = try? context.fetch(fr), duplicateEntities.count > 1 else {
             return []
         }
         return duplicateEntities
     }
     
+    //REGEX:::::::::::::::::
+//    let query = "??bert*"
+//    let request: NSFetchRequest<Person> = Person.fetchRequest()
+//    request.predicate = NSPredicate(format: "name MATCHES %@", query)
+    
+    //Batch delete an array of ObjectIDS for a given type
+    func deleteObjectIDS(list:[NSManagedObjectID], in context:NSManagedObjectContext){
+        
+        guard !list.isEmpty else { return }
+        
+        let deleteRequest = NSBatchDeleteRequest(objectIDs: list)
+        deleteRequest.resultType = .resultTypeObjectIDs
+        do {
+            // Execute the request.
+            let deleteResult = try context.execute(deleteRequest) as? NSBatchDeleteResult
+            
+            // Extract the IDs of the deleted managed objectss from the request's result.
+            if let objectIDs = deleteResult?.result as? [NSManagedObjectID] {
+                
+                // Merge the deletions into the app's managed object context.
+                let mainContext = PersistenceController.shared.container.viewContext
+                NSManagedObjectContext.mergeChanges(
+                    fromRemoteContextSave: [NSDeletedObjectsKey: objectIDs],
+                    into: [context]
+                )
+            }
+        } catch let error as NSError{
+            // Handle any thrown errors.
+            print(error.localizedDescription)
+            print("")
+            
+        }
+        
+    }
+    
     //Merge N Authors
-    private func mergeAuthors(withName:String, context:NSManagedObjectContext){
+    private func mergeAuthors(withName:String, context:NSManagedObjectContext, _ deleteArray: inout [NSManagedObjectID]){
         //Checks it is still a duplicate
         Logger.mergingLogger.info("Will merge author with name: \(withName)")
         var duplicateAuthors = nonDuplicateEntities(Author.self, with: withName, in: context)
@@ -341,15 +344,17 @@ class Importer:ObservableObject{
             for item in quotes {
                 item.author = winner
             }
-            context.delete(author)
+            deleteArray.append(author.objectID)
+            //context.delete(author)
         }
         Logger.mergingLogger.info("Did merge author with name: \(withName) and \(duplicateAuthors.count) duplicates")
     }
     
     
     //Merge N Themes
-    private func mergeTheme(withName:String, context:NSManagedObjectContext){
+    private func mergeTheme(withName:String, context:NSManagedObjectContext, _ listToDelete: inout [NSManagedObjectID]){
         //Checks it is still a duplicate
+        Logger.mergingLogger.info("Will merge theme with name: \(withName)")
         var duplicateThemes = nonDuplicateEntities(Theme.self, with: withName, in: context)
         guard !duplicateThemes.isEmpty else { return }
         
@@ -362,13 +367,16 @@ class Importer:ObservableObject{
             for quote in quotes{
                 quote.addToThemes(winner)
             }
-            context.delete(topic)
+            //context.delete(topic)
+            listToDelete.append(topic.objectID)
         }
+        Logger.mergingLogger.info("Did merge theme with name: \(withName) and \(duplicateThemes.count) duplicates")
     }
     
     //Merge N Tags
-    private func mergeTag(withName:String, context:NSManagedObjectContext){
+    private func mergeTag(withName:String, context:NSManagedObjectContext, _ listToDelete: inout [NSManagedObjectID]){
         //Checks it is still a duplicate
+        Logger.mergingLogger.info("Will merge tag with name: \(withName)")
         var duplicateTags = nonDuplicateEntities(Tag.self, with: withName, in: context)
         guard !duplicateTags.isEmpty else { return }
         
@@ -380,13 +388,16 @@ class Importer:ObservableObject{
             for quote in quotes{
                 quote.addToTags(winner)
             }
-            context.delete(tag)
+            listToDelete.append(tag.objectID)
+            //context.delete(tag)
         }
+        Logger.mergingLogger.info("Did merge tag with name: \(withName) and \(duplicateTags.count) duplicates")
     }
     
     //Merge N Quotes with a given Name if theyhave the same Author and Topic
     private func safeMergeQuotes(withText:String, context:NSManagedObjectContext){
         //Checks it is still a duplicate
+        Logger.mergingLogger.info("Will merge quote with name: \(withText)")
         let fr = NSFetchRequest<Quote>(entityName: "Quote")
         fr.predicate = NSPredicate(format: "quoteTextFuzzy == %@", withText)
         guard var duplicateQuotes = try? context.fetch(fr), duplicateQuotes.count > 1 else {
@@ -416,10 +427,21 @@ class Importer:ObservableObject{
             
             context.delete(quote)
         }
+        Logger.mergingLogger.info("Did merge quote with name: \(withText) and \(duplicateQuotes.count) duplicates")
+        
     }
     
-    //MARK: - Rules
-    
+    //MARK: - Support
+    func updateStatus(substring:String? = nil, currentValue:Int? = nil){
+        Task{ await MainActor.run{
+            //Update subtitle
+            if let substring{
+                self.progressStatus.subtitle = substring
+            }
+            
+            }
+        }
+    }
     
     //MARK: - Export
     func encodeQuotes(predicate:NSPredicate = NSPredicate(value: true))->Data?{

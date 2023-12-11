@@ -52,7 +52,6 @@ struct AphorismsApp: App {
                 try await io.importLocalJSON("AZQuotes100", using: backgroundContext)
                 try await io.importLocalJSON("WSQuotes100", using: backgroundContext)
                 
-                //io.mergeDuplicates(in: backgroundContext)
                 try backgroundContext.performAndWait{
                     try backgroundContext.save()
                     print("Saved loadDEMOQuotes using \(backgroundContext.userInfo)")

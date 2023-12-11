@@ -14,6 +14,9 @@ struct SidebarView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.countMOC) private var countContext
     @EnvironmentObject var updatter: AppModel
+    @EnvironmentObject var importer:Importer
+    
+    @State private var refreshingID = UUID()
     
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
@@ -49,6 +52,8 @@ struct SidebarView: View {
                         }
                 }
             }
+            
+           
             #if os(macOS)
             .collapsible(false)
             #endif
@@ -63,6 +68,16 @@ struct SidebarView: View {
                 #endif
             }
         }
+        .onChange(of: importer.isImportingQuotes, perform: { value in
+            //TODO: Updaet and clean up
+            print("\(value)")
+            if !value{
+                tags.nsPredicate = NSPredicate(value: false)
+                viewContext.refreshAllObjects()
+                self.refreshingID = UUID()
+                tags.nsPredicate = NSPredicate(value: true)
+            }
+        })
     }
 }
 

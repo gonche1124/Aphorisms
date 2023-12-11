@@ -24,7 +24,7 @@ class AppModel:ObservableObject{
     @Published var updateEntity:updaterType?
     
     //Search:
-    @Published var searchString:String = "a"
+    @Published var searchString:String = ""
     @Published var scopeFilters:AphorismosScopes = .Themes
     
     //navigatoin

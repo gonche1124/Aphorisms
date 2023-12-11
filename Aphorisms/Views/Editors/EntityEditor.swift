@@ -102,7 +102,9 @@ extension EntityEditor{
             
             //merge duplicates and save
             Task{
-               await  importer.mergeDuplicates(in: countContext)
+                countContext.perform{
+                    importer.mergeDuplicatesSync(in: countContext)
+                }
             }
             
             

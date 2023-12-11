@@ -22,8 +22,8 @@ struct AuthorList: View {
     
     @State private var searchString = ""
 
-    private var title:String = String(localized:"AuthorList.Title", comment: "Title for the author list")
-    private var searchPrompt:String = String(localized:"AuthorList.searchPrompt",comment: "prompt to for the search bar in the Author list")
+    private var title:String = String(localized:"AuthorList.Title")
+    private var searchPrompt:String = String(localized:"AuthorList.searchPrompt")
     
     var body: some View {
         List{
@@ -92,6 +92,7 @@ struct AuthorList: View {
     
     /// Returns the mixed Predicate or the base depending on the search string
     func updatePredicate(_ searchString:String){
+        
         if searchString.isEmpty {
             authors.nsPredicate = NSPredicate(value: true)
         }else{
