@@ -68,6 +68,17 @@ struct TopicList: View {
         
     }
     
+    /// initialier to format the predciate
+    init(){
+        let request = Theme.fetchRequest()
+        request.propertiesToFetch = ["name", "totalQuotes"]
+        request.relationshipKeyPathsForPrefetching = ["quotes.authors"]
+        request.sortDescriptors = [NSSortDescriptor(keyPath: \Theme.name, ascending: true)]
+        request.fetchBatchSize = 50
+        let fr = FetchRequest(fetchRequest: request, animation: .default)
+        self._topics = fr
+    }
+    
     /// Shows the current items on screen.
     var subtitleString:String{
         let total = Theme.totalElements(in: moc)//moc.totalThemes

@@ -74,6 +74,18 @@ struct AuthorList: View {
 
     }
     
+    /// initialier to format the predciate
+    init(){
+        let request = Author.fetchRequest()
+        request.propertiesToFetch = ["name", "totalQuotes"]
+        request.relationshipKeyPathsForPrefetching = ["quotes.themes"]
+        request.sortDescriptors = [NSSortDescriptor(keyPath: \Author.name, ascending: false)]
+        request.fetchBatchSize = 50
+        let fr = FetchRequest(fetchRequest: request, animation: .default)
+        self._authors = fr
+    }
+    
+    
     /// Shows the current items on screen.
     var subtitleString:String{
         let total =  Author.totalElements(in: moc)  //moc.totalAuthors

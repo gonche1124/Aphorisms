@@ -2,7 +2,7 @@
 //  Quote+CoreDataProperties.swift
 //  Aphorisms
 //
-//  Created by Andres Gonzalez Casabianca on 11/7/23.
+//  Created by Andres Gonzalez Casabianca on 12/11/23.
 //
 //
 
@@ -18,7 +18,6 @@ extension Quote {
 
     @NSManaged public var favorite: Bool
     //@NSManaged public var quoteText: String?
-    
     //Custom accessors and getters to update fuzzy logic
     @NSManaged fileprivate var primitiveQuoteText:String?
     @objc public var quoteText:String?{
@@ -35,9 +34,8 @@ extension Quote {
             didChangeValue(for: \.quoteText)
         }
     }
-    
-    
     @NSManaged public var quoteTextFuzzy: String?
+    @NSManaged public var authorName: String?
     @NSManaged public var author: Author?
     @NSManaged public var tags: NSSet?
     @NSManaged public var themes: NSSet?
@@ -81,4 +79,3 @@ extension Quote {
 extension Quote : Identifiable {
 
 }
-

@@ -96,8 +96,15 @@ extension QuoteList{
     
     /// initialier based on a predicate. and a title
     init(_ predicate:NSPredicate = NSPredicate(value: true), title:String? = nil){
+        
+        ///Custom fetch request to optimize the UI and dont fetch unnecesary queries
         let sort = SortDescriptor(\Quote.quoteText)
-        let fr = FetchRequest(sortDescriptors: [sort], predicate: predicate, animation: .default)
+        let request = Quote.fetchRequest()
+        request.propertiesToFetch = ["quoteText", "favorite", "authorName"]
+        request.sortDescriptors = [NSSortDescriptor(sort)]
+        request.fetchBatchSize = 50
+        let fr = FetchRequest(fetchRequest: request, animation: .default)
+        
         self.basePredicate = predicate
         self._quotes = fr
         if let title = title {

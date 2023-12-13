@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22225" systemVersion="23B74" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22225" systemVersion="23B92" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
     <entity name="Author" representedClassName=".Author" syncable="YES" codeGenerationType="category">
         <attribute name="name" attributeType="String"/>
         <attribute name="nameFuzzy" attributeType="String" defaultValueString=""/>
@@ -7,6 +7,7 @@
         <relationship name="quotes" toMany="YES" deletionRule="Cascade" destinationEntity="Quote" inverseName="author" inverseEntity="Quote"/>
     </entity>
     <entity name="Quote" representedClassName=".Quote" syncable="YES" codeGenerationType="category">
+        <attribute name="authorName" optional="YES" attributeType="String" derived="YES" derivationExpression="author.name"/>
         <attribute name="favorite" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
         <attribute name="quoteText" attributeType="String"/>
         <attribute name="quoteTextFuzzy" attributeType="String"/>

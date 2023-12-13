@@ -33,7 +33,8 @@ extension Quote{
     }
     
     var unwrappedAuthorName:String{
-        author?.unwrappedName ?? ""
+        self.authorName ?? ""
+        //author?.unwrappedName ?? ""
     }
     
     // MARK: - Themes

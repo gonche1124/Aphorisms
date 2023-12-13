@@ -104,7 +104,7 @@ class Importer:ObservableObject{
         let quoteArray = try decodeQuotesFrom(file)
         
         //Chunks & Batches
-        let batchSize = 700//256
+        let batchSize = 256
         let total = quoteArray.count
         let numBatches = (total / batchSize) + ((total / batchSize) % batchSize > 0 ? 1 : 0)
         
@@ -136,10 +136,14 @@ class Importer:ObservableObject{
                 }
                 
                 try context.save()
-                self.mergeDuplicatesSync(in: context, withUpdates: true)
+//                self.mergeDuplicatesSync(in: context, withUpdates: true)
                 
                 try context.save()
                 context.reset()
+            }
+            
+            await context.perform{
+                self.mergeDuplicatesSync(in: context, withUpdates: true)
             }
         }
     }
@@ -281,6 +285,10 @@ class Importer:ObservableObject{
         fr.predicate = NSPredicate(format: "%K == [cd] %@", key, searchString)
         
         //Set the relationships
+        if (T.entity().relationshipsByName.map{$0.0}.contains(["quotes"])){
+            print("Is a relationshp type")
+        }
+        //fr.relationshipKeyPathsForPrefetching = []
         fr.returnsObjectsAsFaults = false
         fr.propertiesToFetch = [key]
 
