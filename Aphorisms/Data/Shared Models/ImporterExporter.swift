@@ -71,7 +71,7 @@ class Importer:ObservableObject{
             }
             
             try context.save()
-            mergeDuplicatesSync(in: context)
+            //mergeDuplicatesSync(in: context)
             print("finished importing local")
         }
     }
@@ -136,15 +136,18 @@ class Importer:ObservableObject{
                 }
                 
                 try context.save()
-//                self.mergeDuplicatesSync(in: context, withUpdates: true)
-                
-                try context.save()
                 context.reset()
             }
             
-            await context.perform{
-                self.mergeDuplicatesSync(in: context, withUpdates: true)
-            }
+//            //Quicker to push the merging to the end.
+//            await context.perform{
+//                self.mergeDuplicatesSync(in: context, withUpdates: true)
+//            }
+        }
+        
+        //Quicker to push the merging to the end.
+        await context.perform{
+            self.mergeDuplicatesSync(in: context, withUpdates: true)
         }
     }
     
@@ -180,16 +183,35 @@ class Importer:ObservableObject{
        
     func mergeDuplicatesSync(_ forTypes: [mergeType] = mergeType.allCases, in context: NSManagedObjectContext, withUpdates:Bool = false){
         
+        //SSets up progress
+        self.updateStatus(title:"Clean Up", total: Double(forTypes.count * 3))
+        
         //Author
         if forTypes.contains(.authors){
-            if withUpdates{
-                self.updateStatus(substring: "Looking for Author duplicates")
-            }
+            
+            self.updateStatus(substring: "Looking for Author duplicates", currentValue: 0)
+            
+            //Testing
+//            var authorsToDelete = [NSManagedObjectID]()
+//            
+//            let aa = duplicates(for: Author.self, key:"nameFuzzy", in: context)
+//            self.updateStatus(substring: "\(aa.count) duplicate authors found", currentValue: 1)
+//            if let bb = duplicatedObjectsArray(Author.self, listOfDuplicates: aa, in: context){
+//                
+//                mergeAuthorsEfficiently(dictionaryOfAuthors: bb, in: context, &authorsToDelete)
+//            }
+            
+            
+           
+            //
+            
             
             var authorsToDelete = [NSManagedObjectID]()
             duplicates(for: Author.self, key:"nameFuzzy", in: context)
                 .forEach{ mergeAuthors(withName: $0, context: context, &authorsToDelete)}
+            
             try? context.save()
+            self.updateStatus(substring: "Deleting \(authorsToDelete.count) duplicates", currentValue: 3)
             deleteObjectIDS(list: authorsToDelete, in: context)
             context.reset()
         }
@@ -231,6 +253,7 @@ class Importer:ObservableObject{
             }
             duplicates(for: Quote.self, key:"quoteTextFuzzy", in: context)
                 .forEach{safeMergeQuotes(withText: $0, context: context)}
+            try? context.save()
         }
     }
     
@@ -286,7 +309,7 @@ class Importer:ObservableObject{
         
         //Set the relationships
         if (T.entity().relationshipsByName.map{$0.0}.contains(["quotes"])){
-            print("Is a relationshp type")
+            fr.relationshipKeyPathsForPrefetching = ["quotes"]
         }
         //fr.relationshipKeyPathsForPrefetching = []
         fr.returnsObjectsAsFaults = false
@@ -303,7 +326,7 @@ class Importer:ObservableObject{
 //    let request: NSFetchRequest<Person> = Person.fetchRequest()
 //    request.predicate = NSPredicate(format: "name MATCHES %@", query)
     
-    //Batch delete an array of ObjectIDS for a given type
+    /// Batch delete an array of ObjectIDS for a given type
     func deleteObjectIDS(list:[NSManagedObjectID], in context:NSManagedObjectContext){
         
         guard !list.isEmpty else { return }
@@ -330,6 +353,109 @@ class Importer:ObservableObject{
             print("")
             
         }
+        
+    }
+    
+ 
+    
+    
+    private func duplicatedObjectsArray<T>(_ for:T.Type, listOfDuplicates:[String], in context:NSManagedObjectContext)-> [String:[T]]?
+    where T:NSManagedObject{
+        
+        /// get list fo objects that satisfy a given value
+        guard let name = T.entity().name else { return nil }
+        
+        let fr = NSFetchRequest<T>(entityName:name)
+        fr.returnsObjectsAsFaults = false
+        fr.predicate = NSPredicate(format: "nameFuzzy IN %@", listOfDuplicates)
+        
+        
+        /// Check if it contains a relationship called "quotes" to pre-fetch
+        if (T.entity().relationshipsByName.map{$0.0}.contains(["quotes"])){
+            fr.relationshipKeyPathsForPrefetching = ["quotes"]
+            fr.propertiesToFetch = ["name", "nameFuzzy"]
+        }else if T.entity().name == "quote" {
+            fr.relationshipKeyPathsForPrefetching = ["author", "tags", "themes"]
+        }
+        
+        /// Cnvert to array of Array based  on key-value
+        guard let duplicateEntities = try? context.fetch(fr), duplicateEntities.count > 1 else {
+            return nil
+        }
+        
+        //Convert to array of Arrays
+        let output = duplicateEntities.grouped(by: { item in
+            guard let key = item.value(forKey: "nameFuzzy") as? String else{
+                return "error"
+            }
+            return key
+        })
+        
+        return output
+    }
+    
+    //TODO: Implement
+    private func genericMergeEfficiently<T>(dictionaryObjects:[String:[T]], in context:NSManagedObjectContext, _ deleteArray: inout [NSManagedObjectID]) where T:NSManagedObject {
+        
+        /// Get to many and to one keys.
+        let toMany = T.toManyRelationshipKeys()
+        let toOne = T.toOneRelationshipKeys()
+        
+       //Iterate through the group items to merge.
+        for index in dictionaryObjects.indices {
+            
+            //Set winner and delete from list
+            let winner = dictionaryObjects[index].value.first!
+            
+            for (n, item) in dictionaryObjects[index].value.enumerated() where n > 0{
+                
+                // Merges the to-many relatinships.
+                for toManyKey in toMany {
+                    if let destinationItems = item.value(forKey: toManyKey) as? [Any]{
+                        winner.mutableSetValue(forKey: toManyKey).addObjects(from: destinationItems)
+                    }
+                }
+                
+                /// To many
+             
+                
+                /// To One.
+               
+                
+                //Add to delete lits
+                deleteArray.append(item.objectID)
+            }
+        }
+    }
+    
+    
+    /// Attempt to merge data efficiently.
+    private func mergeAuthorsEfficiently(dictionaryOfAuthors:[String:[Author]], in context:NSManagedObjectContext, _ deleteArray: inout [NSManagedObjectID]){
+        
+        /// test dictionary type with a later extraction
+        ///        //Checks it is still a duplicate
+        //Logger.mergingLogger.info("Will merge author with name: \(withName)")
+    
+        self.updateStatus(substring: "Merging \(dictionaryOfAuthors.map{$0.value.count}.reduce(0,+))  authors ", currentValue: 2)
+        //Define winner and loosers
+        for var authorArray in dictionaryOfAuthors.values{
+            
+            let winner = authorArray.first!
+            authorArray.removeFirst()
+            
+            authorArray.forEach { author in
+                guard let elements = author.quotes, let quotes = elements as? Set<Quote> else {return}
+                for item in quotes {
+                    item.author = winner
+                }
+                deleteArray.append(author.objectID)
+                //context.delete(author)
+            }
+        }
+        
+
+       // Logger.mergingLogger.info("Did merge author with name: \(withName) and \(duplicateAuthors.count) duplicates")
+        ///
         
     }
     
@@ -440,12 +566,16 @@ class Importer:ObservableObject{
     }
     
     //MARK: - Support
-    func updateStatus(substring:String? = nil, currentValue:Int? = nil){
+    func updateStatus(substring:String? = nil, currentValue:Double? = nil, title:String?=nil, total:Double? = nil){
         Task{ await MainActor.run{
             //Update subtitle
-            if let substring{
-                self.progressStatus.subtitle = substring
-            }
+            if let substring{ self.progressStatus.subtitle = substring}
+            
+            if let title{ self.progressStatus.title = title }
+            
+            if let currentValue { self.progressStatus.current = currentValue }
+            
+            if let total { self.progressStatus.total = total }
             
             }
         }
@@ -454,16 +584,23 @@ class Importer:ObservableObject{
     //MARK: - Export
     func encodeQuotes(predicate:NSPredicate = NSPredicate(value: true))->Data?{
         
+        //Update teh status
+        self.updateStatus(substring: "Export Quotes", title: "Fetching quotes")
+        
+        
         let allQuotes = self.allQuotes(predicate: predicate)
         var structsQuotes = allQuotes.map{$0.quoteStruct}
         structsQuotes = structsQuotes.sorted{$0.authorName > $1.authorName}
         Logger.importLogger.info("Converted \(structsQuotes.count) quotes to structs")
+        
+        self.updateStatus(substring: "Export Quotes", title: "Enconding quotes")
 
         let encoder = JSONEncoder()
         encoder.outputFormatting = .prettyPrinted
         do {
             let quoteData = try encoder.encode(structsQuotes)
             Logger.importLogger.info("Encoded the data to export")
+            self.updateStatus(substring: "Encoded quotes", title: "Exporting Quotes")
             return quoteData
         }catch{
             Logger.importLogger.error("Error enconding the quotes")

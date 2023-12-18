@@ -74,7 +74,7 @@ struct TopicList: View {
         request.propertiesToFetch = ["name", "totalQuotes"]
         request.relationshipKeyPathsForPrefetching = ["quotes.authors"]
         request.sortDescriptors = [NSSortDescriptor(keyPath: \Theme.name, ascending: true)]
-        request.fetchBatchSize = 50
+        request.fetchBatchSize = 100
         let fr = FetchRequest(fetchRequest: request, animation: .default)
         self._topics = fr
     }

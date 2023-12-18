@@ -75,6 +75,7 @@ struct QuoteList: View {
         
     }
     
+    //TODO: make it a count fo total quotes from attribte?
     /// Shows the current items on screen.
     var subtitleString:String{
         let nsfr = NSFetchRequest<NSFetchRequestResult>(entityName: "Quote")
@@ -100,16 +101,14 @@ extension QuoteList{
         ///Custom fetch request to optimize the UI and dont fetch unnecesary queries
         let sort = SortDescriptor(\Quote.quoteText)
         let request = Quote.fetchRequest()
+        request.predicate = predicate
         request.propertiesToFetch = ["quoteText", "favorite", "authorName"]
         request.sortDescriptors = [NSSortDescriptor(sort)]
-        request.fetchBatchSize = 50
+        request.fetchBatchSize = 100
         let fr = FetchRequest(fetchRequest: request, animation: .default)
         
         self.basePredicate = predicate
         self._quotes = fr
-        if let title = title {
-           // self.title = "Quotes for " + title
-        }
     }
     
     /// Returns the mixed Predicate or the base depending on the search string

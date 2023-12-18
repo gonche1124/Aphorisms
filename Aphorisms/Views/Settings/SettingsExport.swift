@@ -10,37 +10,41 @@ import OSLog
 import UniformTypeIdentifiers
 
 
-
-
-
 struct SettingsExport: View {
     
     @EnvironmentObject var importer: Importer
     
+    /// Export
     @State var exportDocument:JSONDocument?
     @State private var showExport:Bool = false
     
     var body: some View {
         
         GroupBox("Export"){ //ControlGroup????
-            
+            //VStack{
+                       
             Button(action: {exportQuotes()}, label: {
-                Label("Export All Quotes", systemImage: "square.and.arrow.up.on.square")
+                    Label("Export All Quotes", systemImage: "square.and.arrow.up.on.square")
             })
+           
+ 
+                
+                Button(action: {exportQuotes(Quote.favoritePredicate)}, label: {
+                    Label("Export Favorite Quotes", systemImage: "square.and.arrow.up.on.square")
+                })
+           // }
             
-            Button(action: {exportQuotes(Quote.favoritePredicate)}, label: {
-                Label("Export Favorite Quotes", systemImage: "square.and.arrow.up.on.square")
-            })
             
         }
         .disabled(importer.isExportingQuotes)
+        .opacity(importer.isExportingQuotes ? 0 : 1)
         .overlay{
             if importer.isExportingQuotes {
-                Text("aaaa")
+                StatusProgressView(status: $importer.progressStatus)
             }
         }
        
-        
+        //Export File
         .fileExporter(isPresented: $showExport, document: exportDocument, contentType: .json, defaultFilename: defaultName){ result in
             switch result {
                     case .success(let url):
@@ -48,6 +52,7 @@ struct SettingsExport: View {
                     case .failure(let error):
                         print(error.localizedDescription)
                     }
+                    
         }
     }
     
@@ -59,11 +64,11 @@ struct SettingsExport: View {
     func exportQuotes(_ filtered:NSPredicate = NSPredicate(value: true)){
         importer.isExportingQuotes = true
         
-        defer{
-            importer.isExportingQuotes = false
-        }
+//        defer{
+//            importer.isExportingQuotes = false
+//        }
         
-        importer.progressStatus = StatusInfo(title: "Exporting quotes")
+        importer.progressStatus = StatusInfo(title: "Starting the export process")
         sleep(5)
         Task{
             
@@ -71,13 +76,19 @@ struct SettingsExport: View {
                 let myDocument = JSONDocument(data: quotesData)
                 exportDocument = myDocument
                 showExport = true
+                importer.isExportingQuotes = false
             }
         }
 
     }
 }
 
-//#Preview {
-//    SettingsExport()
-//        .padding()
-//}
+#Preview {
+    
+    @StateObject var importer = Importer(context: PersistenceController.shared.importerContext)
+    
+    
+    return SettingsExport()
+        .padding()
+        .environmentObject(importer)
+}

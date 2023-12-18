@@ -62,8 +62,6 @@ struct SettingsRules: View {
             applyRulesButton
         }
         #endif
-        
-//            .navigationTitle(navTitle)
     }
     
     /// Array of Authors.
@@ -107,7 +105,9 @@ struct SettingsRules: View {
 }
 
 #Preview {
-    NavigationStack{
+    let moc = PersistenceController.preview.container.viewContext
+    return NavigationStack{
         SettingsRules()
     }
+    .environment(\.managedObjectContext, moc)
 }

@@ -15,6 +15,15 @@ import UIKit
 struct PersistenceController {
     static let shared = PersistenceController()
     
+    /// Custom background thread for the importer
+    var importerContext:NSManagedObjectContext{
+        let localContext = PersistenceController.shared.container.newBackgroundContext()
+        localContext.undoManager = nil
+        localContext.transactionAuthor = "Import Agent"
+        localContext.retainsRegisteredObjects = false
+        return localContext
+    }
+    
     ///Quote Array for testing
     static let previewQuotes:[Quote] = {
         
@@ -54,6 +63,7 @@ struct PersistenceController {
         
         let result = PersistenceController(inMemory: true)
         let viewContext = result.container.newBackgroundContext()
+        viewContext.undoManager = nil //For speed purposes
         
         
         //Load Dummy dataset from AZQuotes100
@@ -94,7 +104,7 @@ struct PersistenceController {
 
     let container: NSPersistentContainer
 
-    init(inMemory: Bool = true) { //TODO: set to false to preserve changes
+    init(inMemory: Bool = false) { //TODO: set to false to preserve changes
         container = NSPersistentContainer(name: "Model")
         
         if inMemory {
@@ -117,6 +127,7 @@ struct PersistenceController {
             }
         })
         container.viewContext.automaticallyMergesChangesFromParent = true
+        container.viewContext.undoManager = nil //For speed purposes.
         
         // Merge Policy -NEW-
         container.viewContext.mergePolicy = NSMergePolicy.mergeByPropertyStoreTrump

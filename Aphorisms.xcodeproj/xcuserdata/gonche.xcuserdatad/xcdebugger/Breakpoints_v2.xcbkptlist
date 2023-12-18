@@ -5,22 +5,6 @@
    version = "2.0">
    <Breakpoints>
       <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "FC43D8A6-062E-4CC4-BAEA-E1087D2B99C6"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Aphorisms/Data/Core Data/NSManagedObjectContext+Extensions.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "162"
-            endingLineNumber = "162"
-            landmarkName = "searchKey"
-            landmarkType = "24">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.SymbolicBreakpoint">
          <BreakpointContent
             uuid = "660B85B0-5E32-41F6-9E81-34448B330034"
@@ -74,8 +58,8 @@
             filePath = "Aphorisms/Data/Shared Models/ImporterExporter.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "330"
-            endingLineNumber = "330"
+            startingLineNumber = "353"
+            endingLineNumber = "353"
             landmarkName = "deleteObjectIDS(list:in:)"
             landmarkType = "7">
             <Locations>
@@ -227,6 +211,111 @@
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "330"
                   endingLineNumber = "330"
+                  offsetFromSymbolStart = "2325">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00619"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "334"
+                  endingLineNumber = "334"
+                  offsetFromSymbolStart = "2325">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc0063a"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "335"
+                  endingLineNumber = "335"
+                  offsetFromSymbolStart = "2325">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00767"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "340"
+                  endingLineNumber = "340"
+                  offsetFromSymbolStart = "2325">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc0078c"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "345"
+                  endingLineNumber = "345"
+                  offsetFromSymbolStart = "2325">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc004ca"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "351"
+                  endingLineNumber = "351"
+                  offsetFromSymbolStart = "2325">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc004eb"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "352"
+                  endingLineNumber = "352"
+                  offsetFromSymbolStart = "2325">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00494"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "353"
+                  endingLineNumber = "353"
                   offsetFromSymbolStart = "2325">
                </Location>
             </Locations>

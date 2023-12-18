@@ -13,7 +13,7 @@ struct AphorismsApp: App {
     //TODO: Add App VIEW Model
     
     @StateObject var updatter:AppModel = AppModel()
-    @StateObject var importer:Importer = Importer(context: PersistenceController.shared.container.newBackgroundContext())
+    @StateObject var importer:Importer = Importer(context: PersistenceController.shared.importerContext)
     
     let persistenceController = PersistenceController.shared
     
@@ -33,7 +33,6 @@ struct AphorismsApp: App {
         #if os(macOS)
         Settings{
             SettingsContainer()
-                //.frame(width: 500, height: 300)
                 .frame(minWidth: 500, idealWidth: 500, minHeight: 300, idealHeight: 300)
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
                 .environmentObject(updatter)
@@ -45,21 +44,25 @@ struct AphorismsApp: App {
     func loadDemoQuotes(){
         //background context
         let backgroundContext = persistenceController.container.newBackgroundContext()
+        backgroundContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
         let io = Importer(context: backgroundContext)
         Task{
             do{
-                
+                //Quotes: 161, Author: 87, Themes: 168, tags 152
+                //A. A. Gil-> 16, A-trak-> 12, A triube called quest -> 1
                 try await io.importLocalJSON("AZQuotes100", using: backgroundContext)
                 try await io.importLocalJSON("WSQuotes100", using: backgroundContext)
                 
                 try backgroundContext.performAndWait{
+                    //io.mergeDuplicatesSync([.quotes], in: backgroundContext)
+                    io.mergeDuplicatesSync(in: backgroundContext)
                     try backgroundContext.save()
                     print("Saved loadDEMOQuotes using \(backgroundContext.userInfo)")
                 }
                
             }catch let error as NSError{
                 print("did not save DEMO:\(error), \(error.userInfo)")
-               
+               print("test 2")
             }
         }
     }

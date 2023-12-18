@@ -40,11 +40,8 @@ struct SidebarView: View {
                 #endif
                 
             }
-            #if os(macOS)
-            .collapsible(false)
-            #endif
     
-            Section("Tags"){
+            Section("Tags (\(tags.count))"){
                 ForEach(tags) { tag in
                     SidebarRow(from: tag)
                         .contextMenu{
@@ -53,10 +50,6 @@ struct SidebarView: View {
                 }
             }
             
-           
-            #if os(macOS)
-            .collapsible(false)
-            #endif
         }
         .listStyle(.sidebar)
         .toolbar{
@@ -68,16 +61,28 @@ struct SidebarView: View {
                 #endif
             }
         }
-        .onChange(of: importer.isImportingQuotes, perform: { value in
+        .onChange(of: importer.isImportingQuotes) { oldValue, newValue in
             //TODO: Updaet and clean up
-            print("\(value)")
-            if !value{
+            print(" onChange called for sidebar with: \(oldValue) - \(newValue)")
+            if !newValue{
                 tags.nsPredicate = NSPredicate(value: false)
                 viewContext.refreshAllObjects()
                 self.refreshingID = UUID()
                 tags.nsPredicate = NSPredicate(value: true)
             }
-        })
+        }
+    }
+    
+    
+    /// Cusotm init to speed things up in Core Data
+    init(currentSelection: Binding<NavItem?>) {
+        self._currentSelection = currentSelection
+        let fr = Tag.fetchRequest()
+        fr.fetchBatchSize = 20
+        fr.propertiesToFetch = ["name", "totalQuotes"]
+        fr.sortDescriptors = [NSSortDescriptor(keyPath: \Tag.name, ascending: true)]
+        let request = FetchRequest(fetchRequest: fr, animation: .default)
+        self._tags = request
     }
 }
 

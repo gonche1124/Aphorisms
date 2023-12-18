@@ -80,7 +80,7 @@ struct AuthorList: View {
         request.propertiesToFetch = ["name", "totalQuotes"]
         request.relationshipKeyPathsForPrefetching = ["quotes.themes"]
         request.sortDescriptors = [NSSortDescriptor(keyPath: \Author.name, ascending: false)]
-        request.fetchBatchSize = 50
+        request.fetchBatchSize = 100
         let fr = FetchRequest(fetchRequest: request, animation: .default)
         self._authors = fr
     }
