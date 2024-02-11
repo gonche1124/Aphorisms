@@ -24,6 +24,8 @@ struct RuleWrapper:Identifiable{
             nLTagScheme.rawValue
         case .split(let item):
             item
+        case .other(let otherString):
+            otherString
         }
     }
     
@@ -45,10 +47,16 @@ struct RuleWrapper:Identifiable{
         self.description = description
         self.rule = .nlp(tagger)
     }
+    
+    init(titleForDistance:String, descriuption:String){
+        self.title = titleForDistance
+        self.description = descriuption
+        self.rule = .other("testing")
+    }
 }
 
 enum RuleEnum{
-    case regex(String), nlp(NLTagScheme), split(String)
+    case regex(String), nlp(NLTagScheme), split(String), other(String)
 }
 
 /// Enum that holds regex and NPLS rules to apply
@@ -67,6 +75,8 @@ enum Rules: Hashable, Identifiable{
             nLPRule.title
         case .split(let splitRule):
             splitRule.title
+//        case .other(let otherRule):
+//            otherRule
         }
     }
     
@@ -84,11 +94,11 @@ enum Rules: Hashable, Identifiable{
     var isActive:Bool{
         get{
             switch self {
-            case .regex(var regexRule):
+            case .regex(let regexRule):
                 regexRule.isActive
-            case .nlp(var nLPRule):
+            case .nlp(let nLPRule):
                 nLPRule.isActive
-            case .split(var splitRule):
+            case .split(let splitRule):
                 splitRule.isActive
             }
         }

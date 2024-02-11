@@ -28,13 +28,24 @@ extension NSManagedObject{
     static func totalElements(in moc:NSManagedObjectContext, withPredicate:NSPredicate? = nil)->Int{
         let fr = Self.fetchRequest()
         fr.predicate = withPredicate
-        let out = moc.performAndWait{
-            guard let total = try? moc.count(for: fr) else {
-                return 0
-            }
-            return total
+        do{
+            let count = try moc.count(for: fr)
+            return count
         }
-        return out
+        catch{
+            return 0
+        }
+//        let out = moc.performAndWait{
+//          
+//            guard let total = try? moc.count(for: fr) else {
+//                print("Results are really zero")
+//                return 0
+//            }
+//            print("Results are instead \(total)")
+//            return total
+//        }
+//        print("The resuts are \(out)")
+//        return out
     }
 }
 

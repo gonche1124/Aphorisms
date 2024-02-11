@@ -63,7 +63,9 @@ struct TopicList: View {
                 })
             }
         }
-        .onChange(of: searchString, perform: updatePredicate)
+        .onChange(of: searchString){
+            updatePredicate()
+        }
         //.responsiveNavigationTitle("Themes", subtitle: subtitleString)
         
     }
@@ -91,7 +93,7 @@ struct TopicList: View {
     }
     
     /// Returns the mixed Predicate or the base depending on the search string
-    func updatePredicate(_ searchString:String){
+    func updatePredicate(){
         if searchString.isEmpty {
             topics.nsPredicate = NSPredicate(value: true)
         }else{

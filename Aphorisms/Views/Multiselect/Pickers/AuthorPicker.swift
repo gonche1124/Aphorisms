@@ -65,7 +65,7 @@ struct AuthorPicker: View {
 #Preview {
     let quote = PersistenceController.previewQuotes.first!
     let moc = PersistenceController.preview.container.viewContext
-    var quote2 = PersistenceController.previewQuotes[2]
+    let quote2 = PersistenceController.previewQuotes[2]
     quote2.author = nil
     return Form{
         AuthorPicker(quote: quote)

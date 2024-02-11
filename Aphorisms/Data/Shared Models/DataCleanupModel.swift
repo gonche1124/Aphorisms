@@ -32,7 +32,8 @@ class DataCleanupModel:ObservableObject{
     //Theme Rules
     @Published var themeRules:[RuleWrapper] =
     [RuleWrapper("Multiple Themes", splitWord: " and ", description: "Splits themes that are combined by the AND connector"),
-     RuleWrapper("Lexical Reduction", tagger: .lexicalClass, description: "Uses lexical classes to identify the words e.g. Noun, Adverb, Adjetive and then simplifies the theme")
+     RuleWrapper("Lexical Reduction", tagger: .lexicalClass, description: "Uses lexical classes to identify the words e.g. Noun, Adverb, Adjetive and then simplifies the theme"),
+     RuleWrapper(titleForDistance: "testing distance fixing", descriuption: "njwe bew hjb fjdf m")
      ]
         
 //        Rules.split(SplitRule(title: "Multiple Themes", splitWord: " and ", description: "Splits themes that are combined by the AND connector")),
@@ -89,7 +90,7 @@ class DataCleanupModel:ObservableObject{
                                     
                     switch item.rule {
                     case .regex(let string):
-                        print("")
+                        print("\(string)")
                     case .nlp(let tagger):
                         Logger.ruleLogger.info("==Applying \(item.title) to theme using Tagger: \(tagger.rawValue)")
                         let tot = applyLexicalRules(for: Theme.self, updating: \.name, in: bgMOC)
@@ -98,6 +99,8 @@ class DataCleanupModel:ObservableObject{
                         Logger.ruleLogger.info("==Applying \(item.title) to theme using splitWord: \(splitWord)")
                         let (tot, totNew) = splitElements(by: splitWord, for: Theme.self, updating: \.name, in: bgMOC)
                         Logger.ruleLogger.info("==Changed: \(tot) and added: \(totNew)")
+                    case .other(_):
+                        self.testing(in: bgMOC)
                     }
                     
                     //Saves changes
@@ -127,6 +130,7 @@ class DataCleanupModel:ObservableObject{
     func applyRegex<T>(_ regex:Regex<AnyRegexOutput>, for managedObjectType:T.Type,updating:WritableKeyPath<T, String?>, in moc:NSManagedObjectContext) -> Int
     where T:NSManagedObject{
         
+        //Check something matches
         guard let entities = getEntitiesToApplyRule(for: managedObjectType, in: moc) else {
             print("no matches in entities")
             return 0
@@ -168,7 +172,7 @@ class DataCleanupModel:ObservableObject{
                         //CReate new entity and add the relatiionships.
                         let newEntity = managedObjectType.init(context: moc)
                         newEntity.setValue(newName.capitalized, forKey: "name")
-                        newEntity.setValue(newName.fuzzyString, forKey: "nameFuzzy")
+                        //newEntity.setValue(newName.fuzzyString, forKey: "nameFuzzy")
                         if let quoteArray = entity.value(forKey: "quotes") as? Set<Quote>{
                             newEntity.setValue(quoteArray, forKey: "quotes")
                         }
@@ -308,4 +312,52 @@ class DataCleanupModel:ObservableObject{
         }
         return entities
     }
+    
+    /// used for testing purposes.
+    private func testing(in moc:NSManagedObjectContext){
+        print("function called")
+        
+        let fr = NSFetchRequest<NSDictionary>(entityName: "Theme")
+        fr.propertiesToFetch = ["nameFuzzy"]
+        fr.resultType = .dictionaryResultType
+        fr.fetchLimit = 20
+        
+        guard let results = try? moc.fetch(fr) as? [[String:String]] else {
+            print("testing")
+            return
+        }
+        
+        var distanceArray = [DistanceData]()
+        results.map{$0["nameFuzzy"]}.combinations(ofCount: 2).forEach{ item in
+            if let stringA = item[0], let stringB = item[1] {
+                let d1 = stringA.distanceJaroWinkler(between: stringB)
+                let d2 = stringA.distanceDamerauLevenshtein(between: stringB)
+                let d3 = stringA.hammingDistance(to: stringB)
+                distanceArray.append(DistanceData(a: stringA, b: stringB, jwDistance: d1, dlDistance: d2, hamming: d3))
+                //print(">>: \(stringA)-->\(stringB): \(d1)#\(d2)#\(d3)")
+            }
+        }
+        
+        //Sort array to
+        distanceArray.sort(by: { a, b in
+            a.jwDistance > b.jwDistance
+        })
+        distanceArray.forEach{print($0)}
+        print("ss")
+    
+    }
+}
+
+struct DistanceData:CustomStringConvertible{
+    let a:String
+    let b:String
+    
+    let jwDistance:Double
+    let dlDistance:Int
+    let hamming:Int?
+    
+    var description: String{
+        "\(a)-->\(b): \(jwDistance)#\(dlDistance)#\(String(describing: hamming))"
+    }
+    
 }

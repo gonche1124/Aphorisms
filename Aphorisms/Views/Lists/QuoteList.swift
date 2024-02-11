@@ -20,7 +20,7 @@ struct QuoteList: View {
     @FetchRequest(sortDescriptors: [SortDescriptor(\.quoteText)], animation: .default)
     var quotes:FetchedResults<Quote>
     
-    @State private var searchText = ""
+    @State private var searchString = ""
     
     
     @AppStorage("showMetadata") var showMetadata: Bool = true
@@ -64,15 +64,15 @@ struct QuoteList: View {
         .listStyle(.plain)
         .navigationTitle(title)
         #if os(iOS)
-        .searchable(text: $searchText, placement: .navigationBarDrawer, prompt: searchPrompt)
+        .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         //.navigationBarTitleDisplayMode(.inline)
         #else
         .navigationSubtitle(subtitleString)
         #endif
         //.searchable(text: $searchText, prompt: "Search for Quotes")
-        .onChange(of: searchText, perform: updatePredicate)
-        //.responsiveNavigationTitle(title, subtitle: subtitleString)
-        
+        .onChange(of: searchString){
+            updatePredicate()
+        }
     }
     
     //TODO: make it a count fo total quotes from attribte?
@@ -112,7 +112,7 @@ extension QuoteList{
     }
     
     /// Returns the mixed Predicate or the base depending on the search string
-    func updatePredicate(_ searchString:String){
+    func updatePredicate(){
         if searchString.isEmpty {
             quotes.nsPredicate = basePredicate
         }else{
@@ -128,6 +128,6 @@ extension QuoteList{
     
     return QuoteList()
             .environment(\.managedObjectContext, moc)
-            .frame(width: 600, height: 500)
+            //.frame(width: 600, height: 500)
     
 }

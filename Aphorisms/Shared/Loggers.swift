@@ -33,7 +33,14 @@ extension Logger {
     /// used for when a rule is applied to a core data entitie
     static let ruleLogger : Logger = {
         var logger = OSLog(subsystem: subsystem, category: "rule operation")
-        logger = .disabled
+        //logger = .disabled
+        return Logger(logger)
+    }()
+    
+    /// used for testing
+    static let testingLogger : Logger = {
+        var logger = OSLog(subsystem: subsystem, category: "testing")
+        //logger = .disabled
         return Logger(logger)
     }()
     

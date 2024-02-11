@@ -11,7 +11,7 @@ import CoreData
 
 enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     
-    case AllQuotes, Favorites, Authors, Themes, tag(Tag), FilteredQuotes(NSPredicate), Search
+    case AllQuotes, Favorites, Authors, Themes, tag(Tag), FilteredQuotes(NSPredicate), Search, Tags
     
     /// CustomStringConvertible conformance
     var description: String {
@@ -22,6 +22,7 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
         case .Favorites:  String(localized:"NavItem.Favorites", comment:"name of the library of favorites")
         case .tag: String(localized:"NavItem.Tags", comment: "name of the library of tags")
         case .Search: String(localized:"NavItem.Search", comment: "name of the library for search")
+        case .Tags: String(localized: "NavItem.Tags", comment: "name of the library of Tags")
         default:
             String("NavItem.TBD")
         }
@@ -34,19 +35,19 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     var image: String {
         switch self {
         case .AllQuotes:
-             "quote.opening"//"list.bullet.circle.fill"
+            "quote.opening"//"list.bullet.circle.fill"
         case .Favorites:
-             "heart.fill"
+            "heart.fill"
         case .Authors:
-             "person.2.fill"//"person.2"
+            "person.2.fill"//"person.2"
         case .Themes:
-             "theatermasks.fill"//"pencil.tip"
-        case .tag:
-             "tag.fill"
+            "theatermasks.fill"//"pencil.tip"
+        case .tag, .Tags:
+            "tag.fill"
         case .FilteredQuotes(_):
-             "transmission"
+            "transmission"
         case .Search:
-             "magnifyingglass"//"magnifyingglass"
+            "magnifyingglass"//"magnifyingglass"
         }
     }
     

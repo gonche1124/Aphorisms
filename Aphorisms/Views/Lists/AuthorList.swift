@@ -67,11 +67,9 @@ struct AuthorList: View {
                 })
             }
         }
-        .onChange(of: searchString, perform: updatePredicate)
-        //.responsiveNavigationTitle("Themes", subtitle: subtitleString)
-       
-
-
+        .onChange(of:searchString){
+            updatePredicate()
+        }
     }
     
     /// initialier to format the predciate
@@ -103,7 +101,7 @@ struct AuthorList: View {
     }
     
     /// Returns the mixed Predicate or the base depending on the search string
-    func updatePredicate(_ searchString:String){
+    func updatePredicate(){
         
         if searchString.isEmpty {
             authors.nsPredicate = NSPredicate(value: true)

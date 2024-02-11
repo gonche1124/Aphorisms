@@ -9,9 +9,13 @@ import Foundation
 import SwiftUI
 
 /// Enum used to determine the type of scope to search
-enum AphorismosScopes: String,CaseIterable, Identifiable, Hashable{
+enum AphorismosScopes: String, Identifiable, Hashable{
     case Top, Quotes, Authors, Tags, Themes
     var id: Self { self }
+    
+    static var allCases:[AphorismosScopes] {
+        [.Quotes, .Authors, .Themes, .Top]
+    }
 }
 
 /// Extensions to help draw the Card

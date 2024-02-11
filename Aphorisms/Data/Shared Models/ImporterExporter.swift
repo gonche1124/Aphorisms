@@ -341,7 +341,7 @@ class Importer:ObservableObject{
             if let objectIDs = deleteResult?.result as? [NSManagedObjectID] {
                 
                 // Merge the deletions into the app's managed object context.
-                let mainContext = PersistenceController.shared.container.viewContext
+                //let mainContext = PersistenceController.shared.container.viewContext
                 NSManagedObjectContext.mergeChanges(
                     fromRemoteContextSave: [NSDeletedObjectsKey: objectIDs],
                     into: [context]
@@ -398,8 +398,9 @@ class Importer:ObservableObject{
     private func genericMergeEfficiently<T>(dictionaryObjects:[String:[T]], in context:NSManagedObjectContext, _ deleteArray: inout [NSManagedObjectID]) where T:NSManagedObject {
         
         /// Get to many and to one keys.
-        let toMany = T.toManyRelationshipKeys()
-        let toOne = T.toOneRelationshipKeys()
+        
+        let toMany : [String] = T.entity().relationshipsByName.filter{$1.isToMany}.map{$0.key} //T.toManyRelationshipKeys()
+        //let toOne : [String] = T.entity().relationshipsByName.filter{!$1.isToMany}.map{$0.key} //T.toOneRelationshipKeys()
         
        //Iterate through the group items to merge.
         for index in dictionaryObjects.indices {
@@ -541,7 +542,7 @@ class Importer:ObservableObject{
         //Check that they have the same authors
         let uniqueAuthors = duplicateQuotes.compactMap{$0.author?.nameFuzzy}.uniqued().map{$0}
         guard uniqueAuthors.count == 1 else {
-            print("More than one authors for: \(withText)")
+            print("More than one authors for: \(withText)\nwith Authors: \(uniqueAuthors.joined(separator: "\n"))")
             print("==")
             return
         }

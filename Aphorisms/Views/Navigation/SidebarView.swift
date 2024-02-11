@@ -12,11 +12,11 @@ struct SidebarView: View {
     
     @Binding var currentSelection:NavItem?
     @Environment(\.managedObjectContext) private var viewContext
-    @Environment(\.countMOC) private var countContext
+    //@Environment(\.countMOC) private var countContext
     @EnvironmentObject var updatter: AppModel
     @EnvironmentObject var importer:Importer
     
-    @State private var refreshingID = UUID()
+    //@State private var refreshingID = UUID()
     
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
@@ -27,13 +27,13 @@ struct SidebarView: View {
         List(selection:$currentSelection){
             Section("Library"){
                 
-                SidebarRow( NavItem.AllQuotes, totalF: Quote.totalElements(in: countContext))
+                SidebarRow( NavItem.AllQuotes, totalF: Quote.totalElements(in: viewContext))
                 
-                SidebarRow( NavItem.Authors, totalF: Author.totalElements(in: countContext))
+                SidebarRow( NavItem.Authors, totalF: Author.totalElements(in: viewContext))
                 
-                SidebarRow( NavItem.Themes, totalF: Theme.totalElements(in: countContext))
+                SidebarRow( NavItem.Themes, totalF: Theme.totalElements(in: viewContext))
                 
-                SidebarRow( NavItem.Favorites, totalF: Quote.totalElements(in: countContext, withPredicate: NSPredicate(format: "favorite == true")))
+                SidebarRow( NavItem.Favorites, totalF: Quote.totalElements(in: viewContext, withPredicate: NSPredicate(format: "favorite == true")))
                 
                 #if os(iOS)
                 SidebarRow( NavItem.Search, totalF: 0)
@@ -61,16 +61,16 @@ struct SidebarView: View {
                 #endif
             }
         }
-        .onChange(of: importer.isImportingQuotes) { oldValue, newValue in
-            //TODO: Updaet and clean up
-            print(" onChange called for sidebar with: \(oldValue) - \(newValue)")
-            if !newValue{
-                tags.nsPredicate = NSPredicate(value: false)
-                viewContext.refreshAllObjects()
-                self.refreshingID = UUID()
-                tags.nsPredicate = NSPredicate(value: true)
-            }
-        }
+//        .onChange(of: importer.isImportingQuotes) { oldValue, newValue in
+//            //TODO: Updaet and clean up
+//            print(" onChange called for sidebar with: \(oldValue) - \(newValue)")
+//            if !newValue{
+//                tags.nsPredicate = NSPredicate(value: false)
+//                viewContext.refreshAllObjects()
+//                self.refreshingID = UUID()
+//                tags.nsPredicate = NSPredicate(value: true)
+//            }
+//        }
     }
     
     
@@ -90,12 +90,12 @@ struct SidebarView: View {
 #Preview {
     
     let moc = PersistenceController.preview.container.viewContext
-    let moc2 = PersistenceController.preview.container.viewContext
+   // let moc2 = PersistenceController.preview.container.viewContext
     
     return NavigationStack{
                 SidebarView(currentSelection: .constant(.AllQuotes))
             .listStyle(.sidebar)
             }
             .environment(\.managedObjectContext, moc)
-            .environment(\.countMOC, moc2)
+            //.environment(\.countMOC, moc2)
 }

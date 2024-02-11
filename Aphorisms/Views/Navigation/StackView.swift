@@ -36,7 +36,10 @@ struct StackView: View {
                         QuoteList(NSPredicate(format: "favorite == true"))
                     case .Search:
                         SearchresultsView()
+                    case .Tags:
+                        Text("Tags view")
                     }
+                    
                 }
                 else{
                     Text("Select an item from the left")

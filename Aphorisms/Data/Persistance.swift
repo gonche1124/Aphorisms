@@ -28,11 +28,11 @@ struct PersistenceController {
     static let previewQuotes:[Quote] = {
         
         let moc = PersistenceController.preview.container.viewContext
-        print("did create shared context in preview")
         let frq = Quote.fetchRequest()
         
         do {
             let objects = try moc.fetch(frq)
+            print("Preview Authors total: \(objects.count)")
             return objects
         }catch {
             print("no quotes available in simulator")
@@ -44,14 +44,14 @@ struct PersistenceController {
     static let previewAuthors:[Author] = {
         
         let moc = PersistenceController.preview.container.viewContext
-        print("did create shared context in preview")
         let frq = Author.fetchRequest()
         
         do {
             let objects = try moc.fetch(frq)
+            print("Preview Authors total: \(objects.count)")
             return objects
         }catch {
-            print("no quotes available in simulator")
+            print("no authors available in simulator")
             return []
         }
         
@@ -62,7 +62,7 @@ struct PersistenceController {
     static var preview: PersistenceController = {
         
         let result = PersistenceController(inMemory: true)
-        let viewContext = result.container.newBackgroundContext()
+        let viewContext = result.container.viewContext//result.container.newBackgroundContext()
         viewContext.undoManager = nil //For speed purposes
         
         
@@ -71,16 +71,16 @@ struct PersistenceController {
           for quote in Azquotes100{
               _ = Quote(fromStruct: quote, in: viewContext)
           }
-          
-          //Load dummyquotes from WSQuotes100
-        let Wsquotes100 = Importer(context: viewContext).decodeLocalQuotesTEST("WSQuotes100Preview")
-          for quote in Wsquotes100{
-              _ = Quote(fromStruct: quote, in: viewContext)
-          }
+//          
+//          //Load dummyquotes from WSQuotes100
+//        let Wsquotes100 = Importer(context: viewContext).decodeLocalQuotesTEST("WSQuotes100Preview")
+//          for quote in Wsquotes100{
+//              _ = Quote(fromStruct: quote, in: viewContext)
+//          }
         
         do{
             try viewContext.save()
-            print("did save")
+            print("did save demo quotes")
         }catch {
             let nsError = error as NSError
             print("will error: \(nsError.userInfo) \n \(nsError.localizedDescription)")

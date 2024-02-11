@@ -43,4 +43,5 @@ extension SidebarRow{
     SidebarRow(NavItem.AllQuotes, totalF: 40)
         .padding()
         .frame(width: 300)
+        //.border(.blue)
 }

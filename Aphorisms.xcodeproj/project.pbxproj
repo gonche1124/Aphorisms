@@ -67,6 +67,7 @@
 		8AC93A642AEB4E02007DE87F /* ThemePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A632AEB4E02007DE87F /* ThemePicker.swift */; };
 		8AC93A672AEC8FEE007DE87F /* ModifyQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A662AEC8FEE007DE87F /* ModifyQuote.swift */; };
 		8AC93A6A2AECBBFF007DE87F /* LabelStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC93A692AECBBFF007DE87F /* LabelStyles.swift */; };
+		8AC9A44E2B2FE5D100E4E367 /* Distance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC9A44D2B2FE5D100E4E367 /* Distance.swift */; };
 		8AD1D18E2AF1BC6F00A7A28C /* SettingsRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D18D2AF1BC6F00A7A28C /* SettingsRules.swift */; };
 		8AD1D1912AF237C300A7A28C /* DataCleanupModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D1902AF237C300A7A28C /* DataCleanupModel.swift */; };
 		8AD1D1932AF457F200A7A28C /* Loggers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD1D1922AF457F200A7A28C /* Loggers.swift */; };
@@ -87,6 +88,7 @@
 		8AF94FF62AF71AE800B8E82A /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF52AF71AE800B8E82A /* AppModel.swift */; };
 		8AF94FF82AF76E3000B8E82A /* StatusInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF72AF76E2F00B8E82A /* StatusInfo.swift */; };
 		8AF94FFA2AF7708700B8E82A /* StatusProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AF94FF92AF7708700B8E82A /* StatusProgressView.swift */; };
+		8AFD408E2B7855AB007B9B1F /* TabBarNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AFD408D2B7855AB007B9B1F /* TabBarNavigationView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -152,6 +154,7 @@
 		8AC93A632AEB4E02007DE87F /* ThemePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemePicker.swift; sourceTree = "<group>"; };
 		8AC93A662AEC8FEE007DE87F /* ModifyQuote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifyQuote.swift; sourceTree = "<group>"; };
 		8AC93A692AECBBFF007DE87F /* LabelStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelStyles.swift; sourceTree = "<group>"; };
+		8AC9A44D2B2FE5D100E4E367 /* Distance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Distance.swift; sourceTree = "<group>"; };
 		8AD1D18D2AF1BC6F00A7A28C /* SettingsRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsRules.swift; sourceTree = "<group>"; };
 		8AD1D1902AF237C300A7A28C /* DataCleanupModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataCleanupModel.swift; sourceTree = "<group>"; };
 		8AD1D1922AF457F200A7A28C /* Loggers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Loggers.swift; sourceTree = "<group>"; };
@@ -172,6 +175,7 @@
 		8AF94FF52AF71AE800B8E82A /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		8AF94FF72AF76E2F00B8E82A /* StatusInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusInfo.swift; sourceTree = "<group>"; };
 		8AF94FF92AF7708700B8E82A /* StatusProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusProgressView.swift; sourceTree = "<group>"; };
+		8AFD408D2B7855AB007B9B1F /* TabBarNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarNavigationView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -288,6 +292,7 @@
 				8A48B48329DE863A00EF949F /* SidebarView.swift */,
 				8A48B47629DE845600EF949F /* SplitView.swift */,
 				8A48B48529DE88EB00EF949F /* StackView.swift */,
+				8AFD408D2B7855AB007B9B1F /* TabBarNavigationView.swift */,
 			);
 			path = Navigation;
 			sourceTree = "<group>";
@@ -470,6 +475,7 @@
 				8AAC4F2E29FDFC82000D172A /* Utilities.swift */,
 				8AD8C5312AF06ACD003F7804 /* ListWrapper.swift */,
 				8AD1D1922AF457F200A7A28C /* Loggers.swift */,
+				8AC9A44D2B2FE5D100E4E367 /* Distance.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -622,6 +628,8 @@
 				8ABE7D5E2AE8967B0048F2DD /* SelectionRow.swift in Sources */,
 				8AD1D1932AF457F200A7A28C /* Loggers.swift in Sources */,
 				8AD8C5322AF06ACD003F7804 /* ListWrapper.swift in Sources */,
+				8AC9A44E2B2FE5D100E4E367 /* Distance.swift in Sources */,
+				8AFD408E2B7855AB007B9B1F /* TabBarNavigationView.swift in Sources */,
 				8AD1D18E2AF1BC6F00A7A28C /* SettingsRules.swift in Sources */,
 				8A8F7FF62B01BE7000B8DDBA /* SidebarRow.swift in Sources */,
 				8ABE7D462AE4B9E10048F2DD /* SettingsSideBar.swift in Sources */,

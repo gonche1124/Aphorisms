@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import CoreData
 
 @main
 struct AphorismsApp: App {
@@ -23,7 +24,7 @@ struct AphorismsApp: App {
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
                 .environment(\.countMOC, persistenceController.container.newBackgroundContext())
                 .onAppear(){
-                    loadDemoQuotes()
+                    //loadDemoQuotes()
                 }
         }
         .environmentObject(updatter)
@@ -62,7 +63,7 @@ struct AphorismsApp: App {
                
             }catch let error as NSError{
                 print("did not save DEMO:\(error), \(error.userInfo)")
-               print("test 2")
+                print("test 2")
             }
         }
     }

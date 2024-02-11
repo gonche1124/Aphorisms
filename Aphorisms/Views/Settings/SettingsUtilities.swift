@@ -80,7 +80,7 @@ struct SettingsUtilities: View {
                 }catch let error as NSError{
                     fatalError("Unresolved error \(error), \(error.userInfo)")
                 }
-                selectedPath.startAccessingSecurityScopedResource()
+                let result = selectedPath.startAccessingSecurityScopedResource()
             }
         }else {
             Logger.importLogger.debug("No Acces to file: \(selectedPath.relativePath)")
