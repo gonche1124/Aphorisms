@@ -49,16 +49,17 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
             }
             if items.count == 0 {
                 //Empty results
-                ContentUnavailableView(label: {
-                    Label("no results for \(searchString)", systemImage: "magnifyingglass")
-                }, description: {
-                    Text("Check the spelling, try a new search, or create a new \(T.entity().name ?? "") ")
-                }, actions: {
-                    Button(action: createNewEntity, label: {
-                        Label("Create with: \(searchString)", systemImage: "plus")
-                    })
-                    .buttonStyle(.bordered)
-                })
+                NoContentView<T>(searchString:searchString)
+//                ContentUnavailableView(label: {
+//                    Label("no results for \(searchString)", systemImage: "magnifyingglass")
+//                }, description: {
+//                    Text("Check the spelling, try a new search, or create a new \(T.entity().name ?? "") ")
+//                }, actions: {
+//                    Button(action: createNewEntity, label: {
+//                        Label("Create with: \(searchString)", systemImage: "plus")
+//                    })
+//                    .buttonStyle(.bordered)
+//                })
                 .frame(maxWidth: .infinity)
             }
         }

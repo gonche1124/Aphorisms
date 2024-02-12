@@ -9,20 +9,6 @@ import Foundation
 import CoreData
 import SwiftUI
 
-//TODO: MOVE INTO ITS OWN Extensions
-
-//extension Quote{
-//    
-//    /// Counts the total number of quotes
-//    static func totalEntities(in moc:NSManagedObjectContext)->Int{
-//        let fr = Quote.fetchRequest()
-//        guard let total = try? moc.count(for: fr) else {
-//            return 0
-//        }
-//        return total
-//    }
-//}
-
 extension NSManagedObject{
     
     static func totalElements(in moc:NSManagedObjectContext, withPredicate:NSPredicate? = nil)->Int{
@@ -35,17 +21,34 @@ extension NSManagedObject{
         catch{
             return 0
         }
-//        let out = moc.performAndWait{
-//          
-//            guard let total = try? moc.count(for: fr) else {
-//                print("Results are really zero")
-//                return 0
-//            }
-//            print("Results are instead \(total)")
-//            return total
-//        }
-//        print("The resuts are \(out)")
-//        return out
+    }
+    
+    /// Shows a string that represents the elements in the array out of the total
+    ///
+    static func countOfTotal(in moc:NSManagedObjectContext, entityList:any Collection, preFiltered:NSPredicate? = nil)->String{
+        let total =  Self.totalElements(in: moc, withPredicate: preFiltered)  //moc.totalAuthors
+        let totalString = total.formatted(.number)
+        if total == entityList.count {
+            return "Showing all \(totalString)"
+        }else{
+            return "Showing \(entityList.count.formatted(.number)) out of \(totalString)"
+        }
+    }
+    
+    /// Displays a localized name of the entity.
+    static var title:String{
+        switch Self.entity().name! {
+        case "Tag":
+            String(localized: "Tag.Title", comment: "Static entity title")
+        case "Theme":
+            String(localized: "Theme.Title",comment: "Static entity title")
+        case "Author":
+            String(localized: "Author.Title", comment: "Static entity title")
+        case "Quote":
+            String(localized: "Quote.Title", comment: "Static entity title")
+        default:
+            "TBD"
+        }
     }
 }
 

@@ -11,7 +11,7 @@ import CoreData
 struct QuoteList: View {
     
     /// Environment Variables
-    @Environment(\.managedObjectContext) var managedObjectContext
+    @Environment(\.managedObjectContext) var moc
     
     // env objects
     @EnvironmentObject var updatter: AppModel
@@ -21,7 +21,6 @@ struct QuoteList: View {
     var quotes:FetchedResults<Quote>
     
     @State private var searchString = ""
-    
     
     @AppStorage("showMetadata") var showMetadata: Bool = true
     
@@ -35,7 +34,7 @@ struct QuoteList: View {
             
             //Information View
             #if os(iOS)
-            Text(subtitleString)
+            Text(Quote.countOfTotal(in: moc, entityList: quotes, preFiltered: basePredicate))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
                 .listRowSeparator(.hidden)
@@ -67,27 +66,14 @@ struct QuoteList: View {
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         //.navigationBarTitleDisplayMode(.inline)
         #else
-        .navigationSubtitle(subtitleString)
+        .navigationSubtitle(Quote.countOfTotal(in: moc, entityList: quotes, preFiltered: basePredicate))
         #endif
         //.searchable(text: $searchText, prompt: "Search for Quotes")
         .onChange(of: searchString){
             updatePredicate()
         }
-    }
-    
-    //TODO: make it a count fo total quotes from attribte?
-    /// Shows the current items on screen.
-    var subtitleString:String{
-        let nsfr = NSFetchRequest<NSFetchRequestResult>(entityName: "Quote")
-        nsfr.predicate = basePredicate
-        guard let total = try? managedObjectContext.count(for: nsfr) else {
-            return "error"
-        }
-        let totalString = total.formatted(.number)
-        if total == quotes.count {
-            return "Showing all \(totalString)"
-        }else{
-            return "Showing \(quotes.count.formatted(.number)) out of \(totalString)"
+        .navigationDestination(for: Quote.self){ quote in
+            QuoteView(quote: quote)
         }
     }
 }
@@ -125,7 +111,6 @@ extension QuoteList{
 #Preview{
     
     let moc = PersistenceController.preview.container.viewContext
-    
     return QuoteList()
             .environment(\.managedObjectContext, moc)
             //.frame(width: 600, height: 500)

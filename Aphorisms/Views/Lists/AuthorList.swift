@@ -30,7 +30,7 @@ struct AuthorList: View {
             
             //Information View
             #if os(iOS)
-            Text(subtitleString)
+            Text(Author.countOfTotal(in: moc, entityList: authors))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
                 .listRowSeparator(.hidden)
@@ -51,24 +51,19 @@ struct AuthorList: View {
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         #else
-        .navigationSubtitle(subtitleString)
+        .navigationSubtitle(Author.countOfTotal(in: moc, entityList: authors))
         #endif
         .overlay{
             //Empty results
             if authors.isEmpty {
-                ContentUnavailableView(label: {
-                    Label("no results for \(searchString)", systemImage: "magnifyingglass")
-                }, description: {
-                    Text("Check the spelling, try a new search, or create a new Author ")
-                }, actions: {
-                    Button(action: createNewEntity, label: {
-                        Label("Create with: \(searchString)", systemImage: "plus")
-                    })
-                })
+                NoContentView(searchString: searchString)
             }
         }
         .onChange(of:searchString){
             updatePredicate()
+        }
+        .navigationDestination(for: Author.self){ author in
+            QuoteList(author.quotePredicate, title:author.unwrappedName)
         }
     }
     
@@ -82,40 +77,15 @@ struct AuthorList: View {
         let fr = FetchRequest(fetchRequest: request, animation: .default)
         self._authors = fr
     }
-    
-    
-    /// Shows the current items on screen.
-    var subtitleString:String{
-        let total =  Author.totalElements(in: moc)  //moc.totalAuthors
-        let totalString = total.formatted(.number)
-        if total == authors.count {
-            return "Showing all \(totalString)"
-        }else{
-            return "Showing \(authors.count.formatted(.number)) out of \(totalString)"
-        }
-    }
-    
-    /// Total quotes formated with commas
-    var totalQuotesString:String{
-        authors.count.formatted(.number)
-    }
-    
+        
     /// Returns the mixed Predicate or the base depending on the search string
     func updatePredicate(){
-        
         if searchString.isEmpty {
             authors.nsPredicate = NSPredicate(value: true)
         }else{
             let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
             authors.nsPredicate = newPredicate
         }
-    }
-    
-    /// creates a new entity with the given name on the search field.
-    func createNewEntity(){
-        let newAuthor = Author(context: moc)
-        newAuthor.name = searchString
-        appModel.updateEntity = .author(newAuthor)
     }
 }
 

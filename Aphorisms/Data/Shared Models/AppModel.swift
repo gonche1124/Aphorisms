@@ -91,6 +91,19 @@ class AppModel:ObservableObject{
 //        
 //    }
     
+    /// Creates a new Entity of the given type
+    public func createsNew(name:String? = nil, in moc:NSManagedObjectContext){
+        let newEntity = updaterType(create: Tag.self, withValue: name ?? "", in: moc)
+        //self.updateEntity = newEntity
+//        let newAuthor = Author(context: moc)
+//        newAuthor.name = searchString
+//        appModel.updateEntity = .author(newAuthor)
+        
+        
+    }
+    
+    
+    
     /// deletes current selected updatter
     func deleteUpdaterSelection(){
         

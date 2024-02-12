@@ -28,7 +28,7 @@ struct TopicList: View {
             
             //Information View with the total visible topics
             #if os(iOS)
-            Text(subtitleString)
+            Text(Theme.countOfTotal(in: moc, entityList: topics))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
                 .listRowSeparator(.hidden)
@@ -48,26 +48,19 @@ struct TopicList: View {
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         #else
-        .navigationSubtitle(subtitleString)
+        .navigationSubtitle(Theme.countOfTotal(in: moc, entityList: topics))
         #endif
         .overlay{
             if topics.isEmpty{
-                ContentUnavailableView(label: {
-                    Label("no results for \(searchString)", systemImage: "magnifyingglass")
-                }, description: {
-                    Text("Check the spelling, try a new search, or create a new Topic ")
-                }, actions: {
-                    Button(action: createNewEntity, label: {
-                        Label("Create with: \(searchString)", systemImage: "plus")
-                    })
-                })
+                NoContentView(searchString: searchString)
             }
         }
         .onChange(of: searchString){
             updatePredicate()
         }
-        //.responsiveNavigationTitle("Themes", subtitle: subtitleString)
-        
+        .navigationDestination(for: Theme.self){ topic in
+            QuoteList(topic.quotePredicate, title: topic.unwrappedName)
+        }
     }
     
     /// initialier to format the predciate
@@ -81,17 +74,6 @@ struct TopicList: View {
         self._topics = fr
     }
     
-    /// Shows the current items on screen.
-    var subtitleString:String{
-        let total = Theme.totalElements(in: moc)//moc.totalThemes
-        let totalString = total.formatted(.number)
-        if total == topics.count {
-            return "Showing all \(totalString)"
-        }else{
-            return "Showing \(topics.count.formatted(.number)) out of \(totalString)"
-        }
-    }
-    
     /// Returns the mixed Predicate or the base depending on the search string
     func updatePredicate(){
         if searchString.isEmpty {
@@ -101,14 +83,6 @@ struct TopicList: View {
             topics.nsPredicate = newPredicate
         }
     }
-    
-    /// creates a new entity with the given name on the search field.
-    func createNewEntity(){
-        let newAuthor = Author(context: moc)
-        newAuthor.name = searchString
-        appModel.updateEntity = .author(newAuthor)
-    }
-    
 }
 
 

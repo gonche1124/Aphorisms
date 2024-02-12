@@ -8,7 +8,7 @@
          BreakpointExtensionID = "Xcode.Breakpoint.SymbolicBreakpoint">
          <BreakpointContent
             uuid = "660B85B0-5E32-41F6-9E81-34448B330034"
-            shouldBeEnabled = "Yes"
+            shouldBeEnabled = "No"
             nameForDebugger = "Symbolic"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
@@ -38,7 +38,7 @@
          BreakpointExtensionID = "Xcode.Breakpoint.SymbolicBreakpoint">
          <BreakpointContent
             uuid = "81D8FF45-FC07-40E8-9439-8E86E8FFFAD3"
-            shouldBeEnabled = "Yes"
+            shouldBeEnabled = "No"
             nameForDebugger = "CGPostError"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
@@ -52,7 +52,7 @@
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
             uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183"
-            shouldBeEnabled = "Yes"
+            shouldBeEnabled = "No"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "Aphorisms/Data/Shared Models/ImporterExporter.swift"
@@ -332,6 +332,36 @@
                   startingLineNumber = "353"
                   endingLineNumber = "353"
                   offsetFromSymbolStart = "1784">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00494"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "353"
+                  endingLineNumber = "353"
+                  offsetFromSymbolStart = "2218">
+               </Location>
+               <Location
+                  uuid = "7304FF09-7982-4CE5-AD7F-BE6ECECEB183 - 62ebb8465cc00494"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Aphorisms.Importer.deleteObjectIDS(list: Swift.Array&lt;__C.NSManagedObjectID&gt;, in: __C.NSManagedObjectContext) -&gt; ()"
+                  moduleName = "Aphorisms"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/gonche/Documents/xCode%20Projects/Aphorisms/Aphorisms/Data/Shared%20Models/ImporterExporter.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "353"
+                  endingLineNumber = "353"
+                  offsetFromSymbolStart = "1712">
                </Location>
             </Locations>
          </BreakpointContent>

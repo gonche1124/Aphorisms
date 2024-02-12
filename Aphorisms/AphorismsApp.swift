@@ -20,13 +20,20 @@ struct AphorismsApp: App {
     
     var body: some Scene {
         WindowGroup {
-            SplitView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
-                .environment(\.countMOC, persistenceController.container.newBackgroundContext())
-                .onAppear(){
-                    //loadDemoQuotes()
-                }
+            #if os(iOS)
+                TabBarNavigationView()
+            #else
+                SplitView()
+            #endif
+//                    .onAppear(){
+//                        //loadDemoQuotes()
+//                    }
         }
+        .environment(\.managedObjectContext, persistenceController.container.viewContext)
+        .environment(\.countMOC, persistenceController.container.newBackgroundContext())
+//        .onAppear(){
+//            //loadDemoQuotes()
+//        }
         .environmentObject(updatter)
         .environmentObject(importer)
         

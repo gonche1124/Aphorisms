@@ -45,15 +45,15 @@ struct StackView: View {
                     Text("Select an item from the left")
                 }
             }
-            .navigationDestination(for: Theme.self){ topic in
-                QuoteList(topic.quotePredicate, title: topic.unwrappedName)
-            }
-            .navigationDestination(for: Author.self){ author in
-                QuoteList(author.quotePredicate, title:author.unwrappedName)
-            }
-            .navigationDestination(for: Quote.self){ quote in
-                QuoteView(quote: quote)
-            }
+//            .navigationDestination(for: Theme.self){ topic in
+//                QuoteList(topic.quotePredicate, title: topic.unwrappedName)
+//            }
+//            .navigationDestination(for: Author.self){ author in
+//                QuoteList(author.quotePredicate, title:author.unwrappedName)
+//            }
+//            .navigationDestination(for: Quote.self){ quote in
+//                QuoteView(quote: quote)
+//            }
         }
         .toolbar{
             ToolbarItem(placement: .primaryAction){

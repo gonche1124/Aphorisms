@@ -76,10 +76,13 @@
       }
     },
     "Author" : {
-
+      "comment" : "Static entity title"
     },
     "Author Sort" : {
 
+    },
+    "Author.Title" : {
+      "comment" : "Static entity title"
     },
     "AuthorList.searchPrompt" : {
       "comment" : "prompt to for the search bar in the Author list",
@@ -118,10 +121,10 @@
     "Cancel" : {
 
     },
-    "Check the spelling, try a new search, or create a new %@ " : {
+    "Check the spelling, try a new search, or create a new %@" : {
 
     },
-    "Check the spelling, try a new search, or create a new Author " : {
+    "Check the spelling, try a new search, or create a new %@ " : {
 
     },
     "Check the spelling, try a new search, or create a new Topic " : {
@@ -353,7 +356,10 @@
 
     },
     "Quote" : {
-
+      "comment" : "Static entity title"
+    },
+    "Quote.Title" : {
+      "comment" : "Static entity title"
     },
     "Quoteee" : {
 
@@ -551,6 +557,9 @@
     "Tag Sort" : {
 
     },
+    "Tag.Title" : {
+      "comment" : "Static entity title"
+    },
     "TagBox.TotalTags: %lld" : {
       "comment" : "Title of the tag box with the number of total tags",
       "localizations" : {
@@ -604,6 +613,12 @@
         }
       }
     },
+    "TagList.searchPrompt" : {
+      "comment" : "prompt to for the search bar in the Tag list"
+    },
+    "TagList.Title" : {
+      "comment" : "Title for the tag list"
+    },
     "Tags" : {
 
     },
@@ -614,10 +629,13 @@
 
     },
     "Theme" : {
-
+      "comment" : "Static entity title"
     },
     "Theme Sort" : {
 
+    },
+    "Theme.Title" : {
+      "comment" : "Static entity title"
     },
     "Themes" : {
 
