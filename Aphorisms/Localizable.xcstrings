@@ -127,9 +127,6 @@
     "Check the spelling, try a new search, or create a new %@ " : {
 
     },
-    "Check the spelling, try a new search, or create a new Topic " : {
-
-    },
     "Confirmation.delete.AreYourSure %@" : {
       "comment" : "Confirmation dialog message for deleting entities",
       "localizations" : {
@@ -313,7 +310,7 @@
       }
     },
     "NavItem.Tags" : {
-      "comment" : "name of the library of tags",
+      "comment" : "name of the library of Tags\nname of the library of tags",
       "localizations" : {
         "en" : {
           "stringUnit" : {
