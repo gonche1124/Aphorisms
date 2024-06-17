@@ -20,7 +20,7 @@ struct SettingsRules: View {
     
     @Environment(\.managedObjectContext) var context
     
-    @StateObject var ruleModel = DataCleanupModel()
+    @State var ruleModel = DataCleanupModel()
     
     let navTitle = String(localized: "Settigns.Rules.title")
     

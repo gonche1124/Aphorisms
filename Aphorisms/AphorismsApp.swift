@@ -7,28 +7,30 @@
 
 import SwiftUI
 import CoreData
+import SwiftData
 
 @main
 struct AphorismsApp: App {
     
     //TODO: Add App VIEW Model
     
-    @StateObject var updatter:AppModel = AppModel()
-    @StateObject var importer:Importer = Importer(context: PersistenceController.shared.importerContext)
-    
-    let persistenceController = PersistenceController.shared
-    
+    @State var updatter:AppModel = AppModel()
+    @State var importer:Importer = Importer(context: PersistenceController.shared.importerContext)
+        
     var body: some Scene {
         WindowGroup {
             #if os(iOS)
                 TabBarNavigationView()
+                    .modelContainer(for: Quote.self)
             #else
                 SplitView()
+                    .modelContainer(for: Quote.self)
             #endif
 //                    .onAppear(){
 //                        //loadDemoQuotes()
 //                    }
         }
+        
         .environment(\.managedObjectContext, persistenceController.container.viewContext)
         .environment(\.countMOC, persistenceController.container.newBackgroundContext())
 //        .onAppear(){

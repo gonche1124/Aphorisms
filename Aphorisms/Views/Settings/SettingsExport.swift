@@ -85,7 +85,7 @@ struct SettingsExport: View {
 
 #Preview {
     
-    @StateObject var importer = Importer(context: PersistenceController.shared.importerContext)
+    @State var importer = Importer(context: PersistenceController.shared.importerContext)
     
     
     return SettingsExport()

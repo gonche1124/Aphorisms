@@ -86,8 +86,8 @@ struct SplitView: View {
 #Preview {
     
     let moc = PersistenceController.preview.container.viewContext
-    @StateObject var importer = Importer(context:PersistenceController.preview.container.newBackgroundContext())
-    @StateObject var updater = AppModel()
+    @State var importer = Importer(context:PersistenceController.preview.container.newBackgroundContext())
+    @State var updater = AppModel()
     //@State var path:NavItem? = .AllQuotes
     
     return //WindowGroup{

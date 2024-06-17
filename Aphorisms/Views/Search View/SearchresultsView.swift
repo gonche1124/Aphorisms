@@ -74,7 +74,7 @@ struct SearchresultsView: View {
 
 #Preview {
     
-    @StateObject var updatter:AppModel = AppModel()
+    @State var updatter:AppModel = AppModel()
     let moc = PersistenceController.preview.container.viewContext
     
     return NavigationStack{
