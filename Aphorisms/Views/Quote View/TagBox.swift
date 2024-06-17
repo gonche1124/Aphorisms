@@ -42,11 +42,12 @@ struct TagBox: View {
     }
 }
 
-#Preview {
-    let quote = PersistenceController.previewQuotes[4]
-    return VStack{
-                TagBox(quote: quote)
-                    .padding()
-            }
-            .frame(width: 350, height: 300)
-}
+#warning("Fix preview")
+//#Preview {
+//    let quote = PersistenceController.previewQuotes[4]
+//    return VStack{
+//                TagBox(quote: quote)
+//                    .padding()
+//            }
+//            .frame(width: 350, height: 300)
+//}

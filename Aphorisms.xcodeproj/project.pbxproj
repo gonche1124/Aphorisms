@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		8A2BE76F2B1EF66000F544DF /* UpdaterType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2BE76E2B1EF66000F544DF /* UpdaterType.swift */; };
-		8A35DDE22B29779800AF5A3E /* Quote+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A35DDE12B29779800AF5A3E /* Quote+CoreDataProperties.swift */; };
 		8A35E0622B03291500655E0E /* ScopeResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A35E0612B03291500655E0E /* ScopeResultsView.swift */; };
 		8A35E0642B03487100655E0E /* CardResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A35E0632B03487100655E0E /* CardResult.swift */; };
 		8A45CCC72C1FD5C300B3C8A6 /* Author.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A45CCC32C1FD5C300B3C8A6 /* Author.swift */; };
@@ -28,13 +27,6 @@
 		8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */; };
 		8A5C60322AFA13F900AFB602 /* EntityContextMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5C60312AFA13F900AFB602 /* EntityContextMenu.swift */; };
 		8A5FC98B2A0E12BA006F5E24 /* PersistanceToDelete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5FC98A2A0E12BA006F5E24 /* PersistanceToDelete.swift */; };
-		8A7336272AFB73A6000DD7CD /* Theme+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A73361F2AFB73A6000DD7CD /* Theme+CoreDataClass.swift */; };
-		8A7336282AFB73A6000DD7CD /* Theme+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7336202AFB73A6000DD7CD /* Theme+CoreDataProperties.swift */; };
-		8A7336292AFB73A6000DD7CD /* Author+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7336212AFB73A6000DD7CD /* Author+CoreDataClass.swift */; };
-		8A73362A2AFB73A6000DD7CD /* Author+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7336222AFB73A6000DD7CD /* Author+CoreDataProperties.swift */; };
-		8A73362B2AFB73A6000DD7CD /* Quote+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7336232AFB73A6000DD7CD /* Quote+CoreDataClass.swift */; };
-		8A73362D2AFB73A6000DD7CD /* Tag+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7336252AFB73A6000DD7CD /* Tag+CoreDataClass.swift */; };
-		8A73362E2AFB73A6000DD7CD /* Tag+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7336262AFB73A6000DD7CD /* Tag+CoreDataProperties.swift */; };
 		8A7336332AFE0F85000DD7CD /* QuoteActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7336322AFE0F85000DD7CD /* QuoteActions.swift */; };
 		8A8F7FF22B0177D400B8DDBA /* SearchresultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A8F7FF12B0177D400B8DDBA /* SearchresultsView.swift */; };
 		8A8F7FF42B018D4900B8DDBA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8A8F7FF32B018D4900B8DDBA /* Localizable.xcstrings */; };
@@ -98,7 +90,6 @@
 
 /* Begin PBXFileReference section */
 		8A2BE76E2B1EF66000F544DF /* UpdaterType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdaterType.swift; sourceTree = "<group>"; };
-		8A35DDE12B29779800AF5A3E /* Quote+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Quote+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		8A35E0612B03291500655E0E /* ScopeResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopeResultsView.swift; sourceTree = "<group>"; };
 		8A35E0632B03487100655E0E /* CardResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardResult.swift; sourceTree = "<group>"; };
 		8A45CCC32C1FD5C300B3C8A6 /* Author.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Author.swift; path = Aphorisms/Author.swift; sourceTree = "<group>"; };
@@ -120,13 +111,6 @@
 		8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationTwoLineTitle.swift; sourceTree = "<group>"; };
 		8A5C60312AFA13F900AFB602 /* EntityContextMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityContextMenu.swift; sourceTree = "<group>"; };
 		8A5FC98A2A0E12BA006F5E24 /* PersistanceToDelete.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistanceToDelete.swift; sourceTree = "<group>"; };
-		8A73361F2AFB73A6000DD7CD /* Theme+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme+CoreDataClass.swift"; sourceTree = "<group>"; };
-		8A7336202AFB73A6000DD7CD /* Theme+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		8A7336212AFB73A6000DD7CD /* Author+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Author+CoreDataClass.swift"; sourceTree = "<group>"; };
-		8A7336222AFB73A6000DD7CD /* Author+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Author+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		8A7336232AFB73A6000DD7CD /* Quote+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Quote+CoreDataClass.swift"; sourceTree = "<group>"; };
-		8A7336252AFB73A6000DD7CD /* Tag+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tag+CoreDataClass.swift"; sourceTree = "<group>"; };
-		8A7336262AFB73A6000DD7CD /* Tag+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tag+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		8A7336312AFCB3E5000DD7CD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8A7336322AFE0F85000DD7CD /* QuoteActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteActions.swift; sourceTree = "<group>"; };
 		8A8F7FF12B0177D400B8DDBA /* SearchresultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchresultsView.swift; sourceTree = "<group>"; };
@@ -287,7 +271,6 @@
 		8ABE7D532AE6FF9C0048F2DD /* Data */ = {
 			isa = PBXGroup;
 			children = (
-				8AC70EFB2AFB7062005651BE /* Core Data Generated Classes */,
 				8AD1D18F2AF2379400A7A28C /* Shared Models */,
 				8AD8C52F2AF05352003F7804 /* Support */,
 				8A5FC98A2A0E12BA006F5E24 /* PersistanceToDelete.swift */,
@@ -392,21 +375,6 @@
 				8AFD408F2B796D93007B9B1F /* TagList.swift */,
 			);
 			path = Lists;
-			sourceTree = "<group>";
-		};
-		8AC70EFB2AFB7062005651BE /* Core Data Generated Classes */ = {
-			isa = PBXGroup;
-			children = (
-				8A73361F2AFB73A6000DD7CD /* Theme+CoreDataClass.swift */,
-				8A7336202AFB73A6000DD7CD /* Theme+CoreDataProperties.swift */,
-				8A7336212AFB73A6000DD7CD /* Author+CoreDataClass.swift */,
-				8A7336222AFB73A6000DD7CD /* Author+CoreDataProperties.swift */,
-				8A35DDE12B29779800AF5A3E /* Quote+CoreDataProperties.swift */,
-				8A7336232AFB73A6000DD7CD /* Quote+CoreDataClass.swift */,
-				8A7336252AFB73A6000DD7CD /* Tag+CoreDataClass.swift */,
-				8A7336262AFB73A6000DD7CD /* Tag+CoreDataProperties.swift */,
-			);
-			path = "Core Data Generated Classes";
 			sourceTree = "<group>";
 		};
 		8AC93A622AEB4DE1007DE87F /* Pickers */ = {
@@ -574,7 +542,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8A35DDE22B29779800AF5A3E /* Quote+CoreDataProperties.swift in Sources */,
 				8A48B48829DE8D6D00EF949F /* QuoteList.swift in Sources */,
 				8AD8C5222AEEE81F003F7804 /* SelectableList.swift in Sources */,
 				8AD8C51F2AEEDFEE003F7804 /* MultiselectConfig.swift in Sources */,
@@ -589,8 +556,6 @@
 				8A48B47529DE845600EF949F /* AphorismsApp.swift in Sources */,
 				8ABE7D602AE9B1EE0048F2DD /* ThemeSelection.swift in Sources */,
 				8AD8C5242AEF3B0B003F7804 /* AuthorSelection.swift in Sources */,
-				8A7336282AFB73A6000DD7CD /* Theme+CoreDataProperties.swift in Sources */,
-				8A7336292AFB73A6000DD7CD /* Author+CoreDataClass.swift in Sources */,
 				8ABF09812B22EBAE00194823 /* AppSettingEnum.swift in Sources */,
 				8AC72FA62A40212F00893962 /* MultiEdit.swift in Sources */,
 				8AC70EEA2AFB630F005651BE /* Transferable.swift in Sources */,
@@ -606,11 +571,8 @@
 				8AF94FF42AF4BDA400B8E82A /* QuoteActionToolbar.swift in Sources */,
 				8ABEA47C2A184F6900DEEBB4 /* Theme+Extensions22.swift in Sources */,
 				8AD8C5262AEF4EFC003F7804 /* AuthorPicker.swift in Sources */,
-				8A73362B2AFB73A6000DD7CD /* Quote+CoreDataClass.swift in Sources */,
 				8AFD40922B799968007B9B1F /* NoContentView.swift in Sources */,
-				8A73362A2AFB73A6000DD7CD /* Author+CoreDataProperties.swift in Sources */,
 				8A2BE76F2B1EF66000F544DF /* UpdaterType.swift in Sources */,
-				8A73362E2AFB73A6000DD7CD /* Tag+CoreDataProperties.swift in Sources */,
 				8ABE7D4E2AE5EBAC0048F2DD /* SettingsAbout.swift in Sources */,
 				8A35E0622B03291500655E0E /* ScopeResultsView.swift in Sources */,
 				8ABE7D4C2AE5E48F0048F2DD /* SettingsContainer.swift in Sources */,
@@ -622,7 +584,6 @@
 				8AF94FF82AF76E3000B8E82A /* StatusInfo.swift in Sources */,
 				8AD8C5382AF0D5E8003F7804 /* Alignments.swift in Sources */,
 				8AAC4F3129FEFF6D000D172A /* EntitiesStruct.swift in Sources */,
-				8A7336272AFB73A6000DD7CD /* Theme+CoreDataClass.swift in Sources */,
 				8ABEA4852A21ACDF00DEEBB4 /* Labels.swift in Sources */,
 				8A5C189E2A04D32A004DE634 /* NavigationTwoLineTitle.swift in Sources */,
 				8AD8C5342AF0C7E8003F7804 /* TagBox.swift in Sources */,
@@ -639,7 +600,6 @@
 				8A48B48C29DE99ED00EF949F /* TopicList.swift in Sources */,
 				8A5C60322AFA13F900AFB602 /* EntityContextMenu.swift in Sources */,
 				8AA6A2F829F8F04A00CF20A0 /* AddToolBar.swift in Sources */,
-				8A73362D2AFB73A6000DD7CD /* Tag+CoreDataClass.swift in Sources */,
 				8AC93A6A2AECBBFF007DE87F /* LabelStyles.swift in Sources */,
 				8AD8C5362AF0D242003F7804 /* QuoteAuthorLabel.swift in Sources */,
 				8AC93A672AEC8FEE007DE87F /* ModifyQuote.swift in Sources */,

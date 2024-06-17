@@ -71,12 +71,13 @@ struct TagList: View {
     }
 }
 
-#Preview {
-    let moc = PersistenceController.preview.container.viewContext
-    
-    return NavigationStack{
-        TagList()
-            .environment(\.managedObjectContext, moc)
-    }
-    
-}
+#warning("Fix preview")
+//#Preview {
+//    let moc = PersistenceController.preview.container.viewContext
+//    
+//    return NavigationStack{
+//        TagList()
+//            .environment(\.managedObjectContext, moc)
+//    }
+//    
+//}

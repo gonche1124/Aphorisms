@@ -60,17 +60,18 @@ struct ThemePicker: View {
     }
 }
 
-#Preview {
-    
-    let moc = PersistenceController.preview.container.viewContext
-    let singleQuote = PersistenceController.previewQuotes.first!
-    
-    return Form{
-        ThemePicker(quote: singleQuote)
-        }
-    //.padding()
-    .environment(\.managedObjectContext, moc)
-    .frame(width:400, height:200)
-}
+#warning("Fix Preview")
+//#Preview {
+//    
+//    let moc = PersistenceController.preview.container.viewContext
+//    let singleQuote = PersistenceController.previewQuotes.first!
+//    
+//    return Form{
+//        ThemePicker(quote: singleQuote)
+//        }
+//    //.padding()
+//    .environment(\.managedObjectContext, moc)
+//    .frame(width:400, height:200)
+//}
 
 

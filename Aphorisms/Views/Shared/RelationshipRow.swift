@@ -7,6 +7,7 @@
 
 import SwiftUI
 import CoreData
+import SwiftData
 
 struct RelationshipRow<T: NSManagedObject & Related & Unwrappable>: View {
         
@@ -22,10 +23,19 @@ struct RelationshipRow<T: NSManagedObject & Related & Unwrappable>: View {
     }
 }
 
-#Preview {
-    
-    let au = PersistenceController.previewQuotes[0].author!
-    
-    return RelationshipRow(coreEntity: au)
-}
+#warning("Update preview with right code")
+//#Preview {
+//    
+//    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+//    let container = try! ModelContainer(for: Author.self, configurations: config)
+//    
+//    for i in 1..<10 {
+//        let author = Author(name: "Example user \(i)")
+//        container.mainContext.insert(author)
+//    }
+//    
+//    let au = PersistenceController.previewQuotes[0].author!
+//    
+//    RelationshipRow(coreEntity: au)
+//}
 

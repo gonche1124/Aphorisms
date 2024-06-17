@@ -15,9 +15,9 @@ import SwiftData
     var nameFuzzy: String
     var totalQuotes: Int64?
     var quotes: [Quote]?
-    public init(name: String, nameFuzzy: String) {
+    public init(name: String) {
         self.name = name
-        self.nameFuzzy = nameFuzzy
+        self.nameFuzzy = name.trimmingCharacters(in: .whitespacesAndNewlines)
 
     }
     

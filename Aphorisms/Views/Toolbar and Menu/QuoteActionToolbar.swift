@@ -57,16 +57,17 @@ struct QuoteActionToolbar: ToolbarContent {
 
 }
 
-#Preview {
-    
-    let qq = PersistenceController.previewQuotes[0]
-    
-    return NavigationStack{
-        Text("aa")
-            .padding()
-    }
-    .frame(width:450, height: 200)
-    .toolbar{
-        QuoteActionToolbar(quote:qq)
-    }
-}
+#warning("Fix preview")
+//#Preview {
+//    
+//    let qq = PersistenceController.previewQuotes[0]
+//    
+//    return NavigationStack{
+//        Text("aa")
+//            .padding()
+//    }
+//    .frame(width:450, height: 200)
+//    .toolbar{
+//        QuoteActionToolbar(quote:qq)
+//    }
+//}

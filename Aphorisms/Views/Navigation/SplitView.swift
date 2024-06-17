@@ -83,21 +83,22 @@ struct SplitView: View {
 
 
 // MARK: - Preview
-#Preview {
-    
-    let moc = PersistenceController.preview.container.viewContext
-    @State var importer = Importer(context:PersistenceController.preview.container.newBackgroundContext())
-    @State var updater = AppModel()
-    //@State var path:NavItem? = .AllQuotes
-    
-    return //WindowGroup{
-            SplitView()
-            //}
-            
-                .environment(\.managedObjectContext, moc)
-                .environmentObject(updater)
-                .environmentObject(importer)
-                
-}
+#warning("Fix Preview")
+//#Preview {
+//    
+//    let moc = PersistenceController.preview.container.viewContext
+//    @State var importer = Importer(context:PersistenceController.preview.container.newBackgroundContext())
+//    @State var updater = AppModel()
+//    //@State var path:NavItem? = .AllQuotes
+//    
+//    return //WindowGroup{
+//            SplitView()
+//            //}
+//            
+//                .environment(\.managedObjectContext, moc)
+//                .environmentObject(updater)
+//                .environmentObject(importer)
+//                
+//}
 
 

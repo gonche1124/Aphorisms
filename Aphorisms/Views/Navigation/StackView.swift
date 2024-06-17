@@ -72,11 +72,12 @@ struct StackView: View {
 }
 
 //MARK: - Preview
-#Preview {
-    @State var path:NavItem? = .AllQuotes
-    let moc = PersistenceController.preview.container.viewContext
-    
-    return StackView(selectedSideItem: $path)
-                .environment(\.managedObjectContext, moc)
-}
+#warning("Fix preview")
+//#Preview {
+//    @State var path:NavItem? = .AllQuotes
+//    let moc = PersistenceController.preview.container.viewContext
+//    
+//    return StackView(selectedSideItem: $path)
+//                .environment(\.managedObjectContext, moc)
+//}
 

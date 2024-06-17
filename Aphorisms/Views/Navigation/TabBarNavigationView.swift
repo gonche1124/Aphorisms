@@ -68,9 +68,10 @@ struct TabBarNavigationView:View{
     }
 }
 
-#Preview {
-    let moc = PersistenceController.preview.container.viewContext
-    let vv = TabBarNavigationView().environment(\.managedObjectContext, moc)
-    
-    return vv
-}
+#warning("Fix preview")
+//#Preview {
+//    let moc = PersistenceController.preview.container.viewContext
+//    let vv = TabBarNavigationView().environment(\.managedObjectContext, moc)
+//    
+//    return vv
+//}

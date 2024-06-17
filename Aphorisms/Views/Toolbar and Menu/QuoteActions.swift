@@ -46,8 +46,8 @@ struct QuoteActions: View {
     }
 }
 
-
-#Preview {
-    let qq = PersistenceController.previewQuotes[0]
-    return QuoteActions(quote: qq)
-}
+#warning("Fix preview")
+//#Preview {
+//    let qq = PersistenceController.previewQuotes[0]
+//    return QuoteActions(quote: qq)
+//}

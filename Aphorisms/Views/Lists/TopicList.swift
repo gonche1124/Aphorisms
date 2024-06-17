@@ -87,15 +87,16 @@ struct TopicList: View {
 
 
 //MARK: - Preview
-#Preview {
-    
-    let moc = PersistenceController.preview.container.viewContext
-    
-    return NavigationStack{
-        TopicList()
-            .environment(\.managedObjectContext, moc)
-    }
-    
-}
+#warning("Fix Preview")
+//#Preview {
+//
+//    let moc = PersistenceController.preview.container.viewContext
+//    
+//    return NavigationStack{
+//        TopicList()
+//            .environment(\.managedObjectContext, moc)
+//    }
+//    
+//}
 
 

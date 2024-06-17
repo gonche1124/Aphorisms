@@ -108,11 +108,12 @@ extension QuoteList{
     }
 }
 
-#Preview{
-    
-    let moc = PersistenceController.preview.container.viewContext
-    return QuoteList()
-            .environment(\.managedObjectContext, moc)
-            //.frame(width: 600, height: 500)
-    
-}
+#warning("Fix preview")
+//#Preview{
+//    
+//    let moc = PersistenceController.preview.container.viewContext
+//    return QuoteList()
+//            .environment(\.managedObjectContext, moc)
+//            //.frame(width: 600, height: 500)
+//    
+//}

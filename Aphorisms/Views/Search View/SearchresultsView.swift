@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 
 
@@ -75,9 +76,10 @@ struct SearchresultsView: View {
 #Preview {
     
     @State var updatter:AppModel = AppModel()
-    let moc = PersistenceController.preview.container.viewContext
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: Quote.self, configurations: config)
     
-    return NavigationStack{
+    NavigationStack{
             SearchresultsView()
             .searchable(text: $updatter.searchString)
             .searchScopes($updatter.scopeFilters){
@@ -87,7 +89,7 @@ struct SearchresultsView: View {
             }
         }
         .frame(width: 600, height: 500)
-        .environment(\.managedObjectContext, moc)
+        .modelContainer(container)
         .environmentObject(updatter)
 }
 

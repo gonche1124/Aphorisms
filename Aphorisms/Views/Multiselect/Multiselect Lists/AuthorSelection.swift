@@ -42,10 +42,11 @@ struct AuthorSelection: View {
     }
 }
 
-#Preview {
-    @State var qq = PersistenceController.previewQuotes.first!
-    return NavigationStack{
-        AuthorSelection(selectedAuthor: $qq.author)
-            .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
-    }
-}
+#warning("Fix Preview")
+//#Preview {
+//    @State var qq = PersistenceController.previewQuotes.first!
+//    return NavigationStack{
+//        AuthorSelection(selectedAuthor: $qq.author)
+//            .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
+//    }
+//}

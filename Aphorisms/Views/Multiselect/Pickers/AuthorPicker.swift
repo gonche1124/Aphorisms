@@ -62,16 +62,17 @@ struct AuthorPicker: View {
     }
 }
 
-#Preview {
-    let quote = PersistenceController.previewQuotes.first!
-    let moc = PersistenceController.preview.container.viewContext
-    let quote2 = PersistenceController.previewQuotes[2]
-    quote2.author = nil
-    return Form{
-        AuthorPicker(quote: quote)
-        AuthorPicker(quote: quote2)
-    }
-    .padding(.horizontal)
-    .environment(\.managedObjectContext,moc )
-    
-}
+#warning("Fix preview")
+//#Preview {
+//    let quote = PersistenceController.previewQuotes.first!
+//    let moc = PersistenceController.preview.container.viewContext
+//    let quote2 = PersistenceController.previewQuotes[2]
+//    quote2.author = nil
+//    return Form{
+//        AuthorPicker(quote: quote)
+//        AuthorPicker(quote: quote2)
+//    }
+//    .padding(.horizontal)
+//    .environment(\.managedObjectContext,moc )
+//    
+//}

@@ -104,12 +104,13 @@ struct SettingsUtilities: View {
     }
 }
 
-#Preview {
-    
-    let container = PersistenceController.preview.container
-    @State var importer = Importer(context: container.newBackgroundContext())
-    
-    return SettingsUtilities()
-        .frame(minWidth: 300, minHeight: 400)
-        .environmentObject(importer)
-}
+#warning("Fix preview")
+//#Preview {
+//    
+//    let container = PersistenceController.preview.container
+//    @State var importer = Importer(context: container.newBackgroundContext())
+//    
+//    return SettingsUtilities()
+//        .frame(minWidth: 300, minHeight: 400)
+//        .environmentObject(importer)
+//}

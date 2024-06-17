@@ -10,13 +10,16 @@ import Foundation
 import SwiftData
 
 
-@Model public class Author {
+@Model final public class Author {
     var name: String
-    var nameFuzzy: String = ""
+    var nameFuzzy: String
     var totalQuotes: Int32?
     @Relationship(deleteRule: .cascade, inverse: \Quote.author) var quotes: [Quote]?
+    
+    #warning("implement nameFUzzy")
     public init(name: String) {
         self.name = name
+        self.nameFuzzy = name.trimmingCharacters(in: .whitespacesAndNewlines)
 
     }
     

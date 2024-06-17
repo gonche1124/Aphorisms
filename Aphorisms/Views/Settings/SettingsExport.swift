@@ -83,12 +83,13 @@ struct SettingsExport: View {
     }
 }
 
-#Preview {
-    
-    @State var importer = Importer(context: PersistenceController.shared.importerContext)
-    
-    
-    return SettingsExport()
-        .padding()
-        .environmentObject(importer)
-}
+#warning("Fix preview")
+//#Preview {
+//    
+//    @State var importer = Importer(context: PersistenceController.shared.importerContext)
+//    
+//    
+//    return SettingsExport()
+//        .padding()
+//        .environmentObject(importer)
+//}

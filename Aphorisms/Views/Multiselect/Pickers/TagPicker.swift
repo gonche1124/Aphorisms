@@ -57,10 +57,11 @@ struct TagPicker: View {
     }
 }
 
-#Preview {
-    let moc = PersistenceController.preview.container.viewContext
-    let quote = PersistenceController.previewQuotes.first!
-    return Form{
-        TagPicker(quote: quote)
-    }.environment(\.managedObjectContext, moc)
-}
+#warning("Fix preview")
+//#Preview {
+//    let moc = PersistenceController.preview.container.viewContext
+//    let quote = PersistenceController.previewQuotes.first!
+//    return Form{
+//        TagPicker(quote: quote)
+//    }.environment(\.managedObjectContext, moc)
+//}

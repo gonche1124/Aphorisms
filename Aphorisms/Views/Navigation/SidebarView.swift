@@ -87,15 +87,16 @@ struct SidebarView: View {
 }
 
 
-#Preview {
-    
-    let moc = PersistenceController.preview.container.viewContext
-   // let moc2 = PersistenceController.preview.container.viewContext
-    
-    return NavigationStack{
-                SidebarView(currentSelection: .constant(.AllQuotes))
-            .listStyle(.sidebar)
-            }
-            .environment(\.managedObjectContext, moc)
-            //.environment(\.countMOC, moc2)
-}
+#warning("Fix preview")
+//#Preview {
+//    
+//    let moc = PersistenceController.preview.container.viewContext
+//   // let moc2 = PersistenceController.preview.container.viewContext
+//    
+//    return NavigationStack{
+//                SidebarView(currentSelection: .constant(.AllQuotes))
+//            .listStyle(.sidebar)
+//            }
+//            .environment(\.managedObjectContext, moc)
+//            //.environment(\.countMOC, moc2)
+//}

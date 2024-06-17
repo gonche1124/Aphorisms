@@ -25,11 +25,11 @@ struct QuoteAuthorLabel: View {
     }
 }
 
-#Preview {
-    let quote = PersistenceController.previewQuotes[2]
-    return 
-        VStack {
-            QuoteAuthorLabel(quote: quote)
-        }
-        .padding()
-}
+//#Preview {
+//    let quote = PersistenceController.previewQuotes[2]
+//    return 
+//        VStack {
+//            QuoteAuthorLabel(quote: quote)
+//        }
+//        .padding()
+//}

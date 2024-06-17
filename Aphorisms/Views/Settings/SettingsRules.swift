@@ -7,6 +7,7 @@
 
 import SwiftUI
 import CoreData
+import SwiftData
 
 //struct RegexRule:Identifiable{
 //    var id:String
@@ -105,9 +106,12 @@ struct SettingsRules: View {
 }
 
 #Preview {
-    let moc = PersistenceController.preview.container.viewContext
-    return NavigationStack{
+    
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: Quote.self, configurations: config)
+    
+    NavigationStack{
         SettingsRules()
     }
-    .environment(\.managedObjectContext, moc)
+    .modelContainer(container)
 }

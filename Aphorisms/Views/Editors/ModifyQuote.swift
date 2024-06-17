@@ -100,9 +100,9 @@ extension ModifyQuote{
     }
 }
 
-
-#Preview {
-    let fQuote = PersistenceController.previewQuotes.first!
-    return ModifyQuote(quote: fQuote)
-        .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
-}
+#warning("Fix preview")
+//#Preview {
+//    let fQuote = PersistenceController.previewQuotes.first!
+//    return ModifyQuote(quote: fQuote)
+//        .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
+//}

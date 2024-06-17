@@ -32,10 +32,12 @@ struct TagSelection: View {
     }
 }
 
-#Preview {
-    @State var tags = Set<Tag>()
-    return NavigationStack{
-        TagSelection(selectedItems: $tags)
-            .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
-    }
-}
+
+#warning("Fix Preview")
+//#Preview {
+//    @State var tags = Set<Tag>()
+//    return NavigationStack{
+//        TagSelection(selectedItems: $tags)
+//            .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
+//    }
+//}

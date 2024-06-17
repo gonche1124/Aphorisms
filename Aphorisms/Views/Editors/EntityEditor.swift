@@ -138,12 +138,13 @@ extension EntityEditor{
 }
 
 
-#Preview{
-    let author = PersistenceController.previewAuthors[0]
-    return EntityEditor(entity: author)
-}
-
-#Preview{
-    let author = PersistenceController.previewAuthors[0]
-    return EntityEditor(entity: author)
-}
+#warning("Fix Preview")
+//#Preview{
+//    let author = PersistenceController.previewAuthors[0]
+//    return EntityEditor(entity: author)
+//}
+//
+//#Preview{
+//    let author = PersistenceController.previewAuthors[0]
+//    return EntityEditor(entity: author)
+//}
