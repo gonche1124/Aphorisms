@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import CoreData
 
 protocol Unwrappable{
     var unwrappedPrincipal:String {get}

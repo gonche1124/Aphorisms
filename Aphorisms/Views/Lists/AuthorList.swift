@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import CoreData
 
 //TODO:
 //1 - When searching authors and nothing is found, hide the count label and show a no-resulst view

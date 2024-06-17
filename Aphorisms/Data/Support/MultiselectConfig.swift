@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import CoreData
 
 /// Struct to hold state of filtered list
 struct SelectionListConfig{

@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import CoreData
 import Swift
 import OSLog
 import NaturalLanguage

@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import CoreData
 import SwiftUI
 
 struct SelectableList<T:NSManagedObject & Unwrappable, Content:View>:View {

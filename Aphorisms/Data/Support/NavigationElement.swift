@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import CoreData
 
 
 enum NavItem:Hashable, Identifiable, CustomStringConvertible {

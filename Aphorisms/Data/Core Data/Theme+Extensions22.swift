@@ -6,8 +6,8 @@
 //
 
 import Foundation
-import CoreData
 import Algorithms
+import SwiftData
 
 extension Theme{
    
@@ -27,11 +27,19 @@ extension Theme{
     }
     
     /// Initializer from a Struct
-    convenience init(fromStruct:ThemeStruct, in context:NSManagedObjectContext) {
-        self.init(context: context)
-        self.name = fromStruct.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        self.nameFuzzy = (name ?? "").fuzzyString
-    }
+//    convenience init(fromStruct:ThemeStruct, in context:NSManagedObjectContext) {
+//        self.init(context: context)
+//        self.name = fromStruct.name.trimmingCharacters(in: .whitespacesAndNewlines)
+//        self.nameFuzzy = (name ?? "").fuzzyString
+//    }
+    
+//    convenience init(fromStruct:ThemeStruct, in context:ModelContext) {
+//        let topic = Theme(name: fromStruct.name)
+//        context.insert(topic)
+////        self.init(context: context)
+////        self.name = fromStruct.name.trimmingCharacters(in: .whitespacesAndNewlines)
+////        self.nameFuzzy = (name ?? "").fuzzyString
+//    }
     
     //Returns the predicate that fetches all quotes with the given Theme
     var quotePredicate:NSPredicate{
@@ -52,7 +60,7 @@ extension Theme:Unwrappable{
 
 extension Theme : Related {
     var total: Int {
-        Int(self.totalQuotes)
+        Int(self.totalQuotes ?? 0)
     }
     
     var opposite: [String] {

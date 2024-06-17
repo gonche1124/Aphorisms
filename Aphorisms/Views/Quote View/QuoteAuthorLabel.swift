@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import CoreData
 
 struct QuoteAuthorLabel: View {
     @ObservedObject var quote:Quote

@@ -6,11 +6,10 @@
 //
 
 import SwiftUI
-import CoreData
 
 struct AuthorPicker: View {
     
-    @ObservedObject var quote:Quote
+    @Binding var quote:Quote
     
     ///Determines if it is presenting the view to selected the themes.
     // only used in macOS

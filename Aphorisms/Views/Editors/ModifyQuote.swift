@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import CoreData
 //1Z9758RW7824567128
 
 struct ModifyQuote: View {

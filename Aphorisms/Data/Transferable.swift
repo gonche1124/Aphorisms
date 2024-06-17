@@ -8,7 +8,6 @@
 import Foundation
 import CoreTransferable
 import UniformTypeIdentifiers
-import CoreData
 
 //extension Quote:Transferable{
 //    

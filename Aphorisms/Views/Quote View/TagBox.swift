@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import CoreData
 
 //TODO: size that fits on vertical/compact layout get a maximum of x ros and then get scroll view
 

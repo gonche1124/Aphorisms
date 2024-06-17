@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import CoreData
 
 struct TagSelection: View {
     /// Binds from the parent view

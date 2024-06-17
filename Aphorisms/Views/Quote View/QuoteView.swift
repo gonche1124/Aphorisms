@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import CoreData
 
 
 extension View {
@@ -101,14 +100,15 @@ extension QuoteView{
 
 
 //MARK: - Preview
-#Preview {
-    
-    let quote = PersistenceController.previewQuotes[0]
-    let moc = PersistenceController.preview.container.viewContext
-    
-    return QuoteView(quote: quote)
-            .frame(maxWidth:450)
-            .environment(\.managedObjectContext, moc)
-}
+#warning("Fix preview")
+//#Preview {
+//    
+//    let quote = PersistenceController.previewQuotes[0]
+//    let moc = PersistenceController.preview.container.viewContext
+//    
+//    return QuoteView(quote: quote)
+//            .frame(maxWidth:450)
+//            .environment(\.managedObjectContext, moc)
+//}
 
 

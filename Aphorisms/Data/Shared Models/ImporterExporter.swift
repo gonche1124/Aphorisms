@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import CoreData
 import Algorithms
 #if os(macOS)
 import AppKit

@@ -6,8 +6,8 @@
 //
 
 import Foundation
-import CoreData
 import Algorithms
+import SwiftData
 
 extension Tag{
     
@@ -34,11 +34,14 @@ extension Tag{
     
     
     /// Initializer from a Struct
-    convenience init(fromStruct:TagStruct, in context:NSManagedObjectContext) {
-        self.init(context: context)
-        self.name = fromStruct.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        self.nameFuzzy = (name ?? "").fuzzyString
-    }
+//    convenience init(fromStruct:TagStruct, in context:ModelContext) {
+//        
+//        let tag = Tag(name: fromStruct.name)
+//        context.insert(tag)
+////        self.init(context: context)
+////        self.name = fromStruct.name.trimmingCharacters(in: .whitespacesAndNewlines)
+////        self.nameFuzzy = (name ?? "").fuzzyString
+//    }
     
     //Returns the predicate that fetches all quotes with the given tag
     var quotePredicate:NSPredicate{
@@ -58,7 +61,7 @@ extension Tag:Unwrappable{
 
 extension Tag:Related {
     var total: Int {
-        Int(self.totalQuotes)
+        22//Int(self.totalQuotes ?? 0)
     }
     
     var opposite: [String] {

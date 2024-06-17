@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import CoreData
 
 /// View that allows to create an entity or to update an entity.
 struct EntityEditor<T:NSManagedObject & Identifiable>: View{

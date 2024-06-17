@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import CoreData
 import SwiftData
 
 struct RelationshipRow<T: NSManagedObject & Related & Unwrappable>: View {

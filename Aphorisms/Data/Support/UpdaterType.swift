@@ -6,8 +6,8 @@
 //
 
 import Foundation
-import CoreData
 import SwiftUI
+import SwiftData
 
 /// Use this enum to encapsulate the different core data entities in the model.
 enum updaterType:Hashable, Identifiable{
@@ -25,23 +25,23 @@ enum updaterType:Hashable, Identifiable{
 extension updaterType{
     
     
-    init?(create entityType: NSManagedObject.Type, withValue:String, in moc:NSManagedObjectContext){
+    init?(create entityType: NSManagedObject.Type, withValue:String, in moc:ModelContext){
         switch entityType{
         case is Tag.Type:
-            let newEntity = Tag(context: moc)
-            newEntity.name = withValue
+            let newEntity = Tag(name: withValue)
+            moc.insert(newEntity)
             self = .tag(newEntity)
         case is Author.Type:
-            let newEntity = Author(context: moc)
-            newEntity.name = withValue
+            let newEntity = Author(name: withValue)
+            moc.insert(newEntity)
             self = .author(newEntity)
         case is Theme.Type:
-            let newEntity = Theme(context: moc)
-            newEntity.name = withValue
+            let newEntity = Theme(name: withValue)
+            moc.insert(newEntity)
             self = .topic(newEntity)
         case is Quote.Type:
-            let newEntity = Quote(context: moc)
-            newEntity.quoteText = withValue
+            let newEntity = Quote(quoteText: withValue)
+            moc.insert(newEntity)
             self = .quote(newEntity)
         default:
             return  nil

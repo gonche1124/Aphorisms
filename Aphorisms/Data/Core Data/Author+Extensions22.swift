@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import CoreData
 import Algorithms
 
 extension Author{
@@ -28,12 +27,12 @@ extension Author{
     }
     
     /// Initializer from a Struct
-    convenience init(fromStruct:AuthorStruct, in context:NSManagedObjectContext) {
-        self.init(context: context)
-        self.name = fromStruct.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        self.nameFuzzy = (name ?? "").fuzzyString
-        
-    }
+//    convenience init(fromStruct:AuthorStruct, in context:NSManagedObjectContext) {
+//        self.init(context: context)
+//        self.name = fromStruct.name.trimmingCharacters(in: .whitespacesAndNewlines)
+//        self.nameFuzzy = (name ?? "").fuzzyString
+//        
+//    }
     
     //Returns the predicate that fetches all quotes with the given Theme
     var quotePredicate:NSPredicate{
@@ -54,7 +53,7 @@ extension Author:Unwrappable{
 
 extension Author : Related {
     var total: Int {
-        Int(self.totalQuotes)
+        22//Int(self.totalQuotes)
     }
     
     var opposite: [String] {
