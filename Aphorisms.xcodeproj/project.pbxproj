@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		8A2BE76F2B1EF66000F544DF /* UpdaterType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2BE76E2B1EF66000F544DF /* UpdaterType.swift */; };
 		8A35DDE22B29779800AF5A3E /* Quote+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A35DDE12B29779800AF5A3E /* Quote+CoreDataProperties.swift */; };
-		8A35DDE32B29787B00AF5A3E /* Model.xcdatamodeld in Resources */ = {isa = PBXBuildFile; fileRef = 8A5FC9672A0E03FB006F5E24 /* Model.xcdatamodeld */; };
 		8A35E0622B03291500655E0E /* ScopeResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A35E0612B03291500655E0E /* ScopeResultsView.swift */; };
 		8A35E0642B03487100655E0E /* CardResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A35E0632B03487100655E0E /* CardResult.swift */; };
 		8A45CCC72C1FD5C300B3C8A6 /* Author.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A45CCC32C1FD5C300B3C8A6 /* Author.swift */; };
@@ -120,7 +119,6 @@
 		8A48B48F29E39C7000EF949F /* NavigationElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationElement.swift; sourceTree = "<group>"; };
 		8A5C189D2A04D32A004DE634 /* NavigationTwoLineTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationTwoLineTitle.swift; sourceTree = "<group>"; };
 		8A5C60312AFA13F900AFB602 /* EntityContextMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityContextMenu.swift; sourceTree = "<group>"; };
-		8A5FC9682A0E03FB006F5E24 /* Model.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Model.xcdatamodel; sourceTree = "<group>"; };
 		8A5FC98A2A0E12BA006F5E24 /* Persistance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistance.swift; sourceTree = "<group>"; };
 		8A73361F2AFB73A6000DD7CD /* Theme+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme+CoreDataClass.swift"; sourceTree = "<group>"; };
 		8A7336202AFB73A6000DD7CD /* Theme+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme+CoreDataProperties.swift"; sourceTree = "<group>"; };
@@ -240,7 +238,6 @@
 				8A48B47829DE845900EF949F /* Assets.xcassets */,
 				8A48B47A29DE845900EF949F /* Aphorisms.entitlements */,
 				8A48B47B29DE845900EF949F /* Preview Content */,
-				8A5FC9672A0E03FB006F5E24 /* Model.xcdatamodeld */,
 				8ABE7D482AE4BA300048F2DD /* Views */,
 				8A8F7FF32B018D4900B8DDBA /* Localizable.xcstrings */,
 			);
@@ -564,7 +561,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8A35DDE32B29787B00AF5A3E /* Model.xcdatamodeld in Resources */,
 				8A48B47D29DE845900EF949F /* Preview Assets.xcassets in Resources */,
 				8A8F7FF42B018D4900B8DDBA /* Localizable.xcstrings in Resources */,
 				8A48B47929DE845900EF949F /* Assets.xcassets in Resources */,
@@ -914,19 +910,6 @@
 			productName = Algorithms;
 		};
 /* End XCSwiftPackageProductDependency section */
-
-/* Begin XCVersionGroup section */
-		8A5FC9672A0E03FB006F5E24 /* Model.xcdatamodeld */ = {
-			isa = XCVersionGroup;
-			children = (
-				8A5FC9682A0E03FB006F5E24 /* Model.xcdatamodel */,
-			);
-			currentVersion = 8A5FC9682A0E03FB006F5E24 /* Model.xcdatamodel */;
-			path = Model.xcdatamodeld;
-			sourceTree = "<group>";
-			versionGroupType = wrapper.xcdatamodel;
-		};
-/* End XCVersionGroup section */
 	};
 	rootObject = 8A48B46929DE845600EF949F /* Project object */;
 }
