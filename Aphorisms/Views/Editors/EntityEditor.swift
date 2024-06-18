@@ -6,9 +6,10 @@
 //
 
 import SwiftUI
+import SwiftData
 
 /// View that allows to create an entity or to update an entity.
-struct EntityEditor<T:NSManagedObject & Identifiable>: View{
+struct EntityEditor<T:PersistentModel>: View{
     
     @Environment(\.managedObjectContext) private var viewContext
     //@Environment(\.countMOC) private var viewContext
@@ -16,7 +17,7 @@ struct EntityEditor<T:NSManagedObject & Identifiable>: View{
     @Environment(\.countMOC) private var countContext // used for duplicates
     @EnvironmentObject var importer: Importer
     
-    @ObservedObject var entity:T
+    @Binding var entity:T
     
     
     // State variables
@@ -26,7 +27,7 @@ struct EntityEditor<T:NSManagedObject & Identifiable>: View{
     
     var body: some View {
         VStack(spacing: 10) {
-            Text(T.entity().name ?? "???")
+            Text(entity.persistentModelID.entityName)
                 .font(.title)
             VStack(alignment: .leading, spacing:3){
                 TextField(text: $stringValue) {
@@ -64,7 +65,9 @@ struct EntityEditor<T:NSManagedObject & Identifiable>: View{
 extension EntityEditor{
     
     private var totDuplicates:Int{
-        countContext.count(for: T.self, withname: stringValue, except: entity)
+        22
+#warning("implement")
+        //countContext.count(for: T.self, withname: stringValue, except: entity)
     }
     
     /// refreshes the UI depending on the state
@@ -93,24 +96,26 @@ extension EntityEditor{
     }
     
     func saveOrCreate(){
+        #warning("Implement")
         //update value
-        entity.setValue(stringValue, forKey: "name")
-        
-        do{
-            try viewContext.save()
-            
-            //merge duplicates and save
-            Task{
-                countContext.perform{
-                    importer.mergeDuplicatesSync(in: countContext)
-                }
-            }
-            
-            
-            presentationMode.wrappedValue.dismiss()
-        }catch{
-            print("error:\(error)")
-        }
+//        entity.setValue(forKey: \.name, to: "stringValue")
+//        //entity.setValue(stringValue, forKey: "name")
+//        
+//        do{
+//            try viewContext.save()
+//            
+//            //merge duplicates and save
+//            Task{
+//                countContext.perform{
+//                    importer.mergeDuplicatesSync(in: countContext)
+//                }
+//            }
+//            
+//            
+//            presentationMode.wrappedValue.dismiss()
+//        }catch{
+//            print("error:\(error)")
+//        }
     }
 }
 

@@ -14,7 +14,7 @@ struct ModifyQuote: View {
     @Environment(\.presentationMode) var presentationMode
     @Environment(\.managedObjectContext) private var viewContext
     
-    @ObservedObject var quote:Quote
+    @Binding var quote:Quote
     
     var viewType:EditType = .edit // helps set up the right titles
     
@@ -28,7 +28,7 @@ struct ModifyQuote: View {
                 }
                 
                 //Author
-                Section{ AuthorPicker(quote: quote) }
+                Section{ AuthorPicker(quote: $quote) }
                 
                 //Theme
                 Section(content: { ThemePicker(quote: quote)}, footer: {

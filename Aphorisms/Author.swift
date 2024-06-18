@@ -9,6 +9,12 @@
 import Foundation
 import SwiftData
 
+protocol UpdateName{
+    func update(name:String)
+}
+
+
+
 
 @Model final public class Author {
     var name: String
@@ -26,4 +32,15 @@ import SwiftData
 
 #warning("The property \"derived\" on Author:totalQuotes is unsupported in SwiftData.")
 
+}
+
+
+
+
+//Makes the name updatebale visible through a protocol.
+extension Author: UpdateName {
+    
+    func update(name:String){
+        self.setValue(forKey: \.name, to: name)
+    }
 }

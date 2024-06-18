@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftData
 
 extension Quote{
     
@@ -39,40 +40,41 @@ extension Quote{
     // MARK: - Themes
     
     //Cannot convert value of type 'Binding<NSSet?>' to expected argument type 'Binding<Set<Theme>>'
-    var themesSet:Set<Theme>{
-        get{
-            themes as? Set<Theme> ?? Set<Theme>()
-        }
-        set{
-            self.themes = newValue as NSSet
-        }
-    }
+//    var themesSet:Set<Theme>{
+//        get{
+//            themes as? Set<Theme> ?? Set<Theme>()
+//        }
+//        set{
+//            self.themes = newValue as NSSet
+//        }
+//    }
     
-    var themesArray:[Theme]{
-        return Array(themes as? Set<Theme> ?? [])
-    }
+//    var themesArray:[Theme]{
+//        return Array(themes as? Set<Theme> ?? [])
+//    }
     
     var sortedThemes:[Theme]{
-        return themesArray.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal}
+        themes.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal}
+        //return themesArray.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal}
     }
     
     //MARK: - Tags
     
-    var tagSet:Set<Tag>{
-        get{
-            tags as? Set<Tag> ?? Set<Tag>()
-        }
-        set{
-            self.tags = newValue as NSSet
-        }
-    }
+//    var tagSet:Set<Tag>{
+//        get{
+//            tags as? Set<Tag> ?? Set<Tag>()
+//        }
+//        set{
+//            self.tags = newValue as NSSet
+//        }
+//    }
     
-    var tagArray:[Tag]{
-        return Array(tags as? Set<Tag> ?? [])
-    }
+//    var tagArray:[Tag]{
+//        return Array(tags as? Set<Tag> ?? [])
+//    }
     
     var sortedTags:[Tag]{
-        return tagArray.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal}
+        tags?.sorted{$0.unwrappedPrincipal > $1.unwrappedPrincipal} ?? []
     }
     
 
@@ -80,20 +82,33 @@ extension Quote{
    
     
     /// Initializer from a strut.
-    convenience init(fromStruct:QuoteStruct, in context:NSManagedObjectContext){
-        self.init(context: context)
+    convenience init(fromStruct:QuoteStruct, in context:ModelContext){
+        
+        let newQuote = Quote(quoteText: fromStruct.quoteText)
+        newQuote.favorite = fromStruct.favorite
+        
         self.quoteText = fromStruct.quoteText.trimmingCharacters(in: .whitespaces)
-        self.quoteTextFuzzy = (quoteText ?? "").fuzzyString
+        //self.quoteTextFuzzy = (quoteText ?? "").fuzzyString
         self.favorite = fromStruct.favorite //?? false
-        self.author = Author(fromStruct: fromStruct.author, in: context)
-        //self.theme = Theme(fromStruct: fromStruct.topic, in: context)
+        
+        //Sets Author
+        let newAuthor = Author(name: fromStruct.authorName)
+            //context.insert(newAuthor)
+        self.author = newAuthor
+        
+        
         
         for topic in fromStruct.topics {
-            self.addToThemes(Theme(fromStruct: topic, in: context))
+            let newTopic = Theme(name: topic.name)
+            //context.insert(newTopic)
+            newQuote.themes.append(newTopic)
         }
         
         for tagStruct in fromStruct.tags{
-            self.addToTags(Tag(fromStruct: tagStruct, in: context))
+            let newTag = Tag(name: tagStruct.name)
+            //context.insert(newTag)
+            newQuote.tags?.append(newTag)
+            //self.addToTags(Tag(fromStruct: tagStruct, in: context))
         }
     }
     
@@ -105,21 +120,23 @@ extension Quote{
     /// Updates the current quote from a given quoteStruct
     func update(from:QuoteStruct) throws {
         
-        guard let moc = self.managedObjectContext else {
-            throw QuoteError.noManagedObjectCContext
-        }
+//        guard let moc = self.managedObjectContext else {
+//            throw QuoteError.noManagedObjectCContext
+//        }
         self.quoteText = from.quoteText
         self.favorite = from.favorite
-        self.author =  Author(fromStruct: from.author,in: moc)
+        self.author =  Author(name: from.authorName)//Author(fromStruct: from.author,in: moc)
         //self.theme = Theme(fromStruct: from.topic, in: moc)
-        self.tags = []
+        self.tags = [] // set to nil the array to start from scratch.
         for tagS in from.tags{
-            self.addToTags(Tag(fromStruct: tagS, in: moc))
+            self.tags?.append(Tag(name: tagS.name))
+            //self.addToTags(Tag(fromStruct: tagS, in: moc))
         }
         
-        self.themes = []
+        self.themes = [] // set to nil the array to start from scratch.
         for topic in from.topics {
-            self.addToThemes(Theme(fromStruct: topic, in: moc))
+            self.themes.append(Theme(name: topic.name))
+            //self.addToThemes(Theme(fromStruct: topic, in: moc))
         }
     }
     

@@ -11,16 +11,21 @@ import SwiftData
 
 
 @Model public class Quote {
+    
+    //Variables
     var authorName: String?
     var favorite: Bool = false
     var quoteText: String
     var quoteTextFuzzy: String
     var author: Author?
+    
+    //Relationships
     @Relationship(inverse: \Tag.quotes) var tags: [Tag]?
     @Relationship(inverse: \Theme.quotes) var themes: [Theme]
+    
+    //Initalizers
     public init(quoteText: String, themes: [Theme] = []) {
         self.quoteText = quoteText
-        self.quoteTextFuzzy = quoteTextFuzzy
         self.themes = themes
         self.quoteTextFuzzy = quoteText.trimmingCharacters(in: .whitespacesAndNewlines)
 

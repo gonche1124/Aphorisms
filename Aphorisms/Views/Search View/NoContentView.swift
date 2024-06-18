@@ -6,8 +6,9 @@
 //
 
 import SwiftUI
+import SwiftData
 
-struct NoContentView<CoreEntity:NSManagedObject>: View {
+struct NoContentView<CoreEntity:PersistentModel>: View {
     
     //Environment Variables
     @EnvironmentObject var appModel: AppModel
@@ -20,7 +21,8 @@ struct NoContentView<CoreEntity:NSManagedObject>: View {
         ContentUnavailableView(label: {
             Label("no results for \(searchString)", systemImage: "magnifyingglass")
         }, description: {
-            Text("Check the spelling, try a new search, or create a new \(CoreEntity.title)")
+            Text("Check the spelling, try a new search, or create a new one")
+            #warning("Implement")//\(CoreEntity.persistentModelID.entityName)")
         }, actions: {
             Button(action: createNewEntityFromSearchString, label: {
                 Label("Create with: \(searchString)", systemImage: "plus")
@@ -30,11 +32,13 @@ struct NoContentView<CoreEntity:NSManagedObject>: View {
     
     /// Creates a new entity with the given search string an shoes the dialog to edit.
     func createNewEntityFromSearchString(){
-        let newEntity = updaterType(create: CoreEntity.self, withValue: searchString, in: moc)
-        appModel.updateEntity = newEntity
+        #warning("Implement")
+//        let newEntity = updaterType(create: CoreEntity.self, withValue: searchString, in: moc)
+//        appModel.updateEntity = newEntity
     }
 }
 
-#Preview {
-    NoContentView()
-}
+#warning("Implement")
+//#Preview {
+//    NoContentView()
+//}

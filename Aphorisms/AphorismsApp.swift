@@ -30,7 +30,7 @@ struct AphorismsApp: App {
 //                    }
         }
         
-        .environment(\.managedObjectContext, persistenceController.container.viewContext)
+//        .environment(\.managedObjectContext, persistenceController.container.viewContext)
         .environment(\.countMOC, persistenceController.container.newBackgroundContext())
 //        .onAppear(){
 //            //loadDemoQuotes()

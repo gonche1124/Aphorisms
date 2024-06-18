@@ -7,8 +7,9 @@
 
 import Foundation
 import SwiftUI
+import SwiftData
 
-struct SelectableList<T:NSManagedObject & Unwrappable, Content:View>:View {
+struct SelectableList<T:PersistentModel & Unwrappable, Content:View>:View {
     
     //Environment
     @EnvironmentObject var appModel : AppModel
@@ -83,9 +84,9 @@ struct SelectableList<T:NSManagedObject & Unwrappable, Content:View>:View {
     /// If  the results re empty, it will create  a new entity
     func createNewEntity(){
         
-        
-        let newEntity = T.init(context: moc)
-        newEntity.setValue(config.searchText, forKey: "name")
+        #warning("Implement")
+//        let newEntity = T.init(context: moc)
+//        newEntity.setValue(config.searchText, forKey: "name")
     }
 }
 
@@ -130,12 +131,13 @@ extension SelectableList{
     
     //SelectionListConfig
 }
-    
-#Preview {
-    NavigationStack{
-        ThemeSelection(selectedItems: .constant(Set()))
-            .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
-    }
-}
+
+#warning("Implement Preview")
+//#Preview {
+//    NavigationStack{
+//        ThemeSelection(selectedItems: .constant(Set()))
+//            .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
+//    }
+//}
 
 

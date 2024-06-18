@@ -22,10 +22,11 @@ enum updaterType:Hashable, Identifiable{
 }
 
 //MARK: - Custom init
+//PersistentModel: https://developer.apple.com/documentation/swiftdata/persistentmodel
 extension updaterType{
     
     
-    init?(create entityType: NSManagedObject.Type, withValue:String, in moc:ModelContext){
+    init?(create entityType: any PersistentModel.Type, withValue:String, in moc:ModelContext){
         switch entityType{
         case is Tag.Type:
             let newEntity = Tag(name: withValue)
@@ -67,7 +68,7 @@ extension updaterType {
     }
     
     /// Returns the NSMAnagedObject associated in the raw value.
-    var object:NSManagedObject{
+    var object:any PersistentModel{
         switch self {
         case .quote(let quote):
             quote
