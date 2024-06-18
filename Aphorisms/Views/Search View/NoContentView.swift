@@ -12,7 +12,7 @@ struct NoContentView<CoreEntity:PersistentModel>: View {
     
     //Environment Variables
     @EnvironmentObject var appModel: AppModel
-    @Environment(\.managedObjectContext) var moc
+    @Environment(\.modelContext) private var modelContext
     
     var searchString:String = ""
     

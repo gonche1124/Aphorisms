@@ -87,14 +87,14 @@ extension Quote{
         let newQuote = Quote(quoteText: fromStruct.quoteText)
         newQuote.favorite = fromStruct.favorite
         
-        self.quoteText = fromStruct.quoteText.trimmingCharacters(in: .whitespaces)
+        //self.quoteText = fromStruct.quoteText.trimmingCharacters(in: .whitespaces)
         //self.quoteTextFuzzy = (quoteText ?? "").fuzzyString
-        self.favorite = fromStruct.favorite //?? false
+        //self.favorite = fromStruct.favorite //?? false
         
         //Sets Author
         let newAuthor = Author(name: fromStruct.authorName)
             //context.insert(newAuthor)
-        self.author = newAuthor
+        newQuote.author = newAuthor
         
         
         
@@ -141,10 +141,10 @@ extension Quote{
     }
     
     ///return a struct from the current Quote Entity.
-    var quoteStruct:QuoteStruct{
-        let tagStructArray = self.tagArray.map{$0.tagStruct}
-        let authorStruct = AuthorStruct(name: unwrappedAuthorName)
-        let topicStructArray = self.themesArray.map{$0.themeStruct}
-        return QuoteStruct(quoteText: self.unwrappedQuoteText, author:authorStruct, topics: topicStructArray, tags: tagStructArray)
-    }
+//    var quoteStruct:QuoteStruct{
+//        let tagStructArray = self.tags?.map{$0.tagStruct} ?? []//.map{$0.tagStruct}
+//        let authorStruct = AuthorStruct(name: unwrappedAuthorName)
+//        let topicStructArray = self.themes.map{$0.themeStruct}
+//        return QuoteStruct(quoteText: self.unwrappedQuoteText, author:authorStruct, topics: topicStructArray, tags: tagStructArray)
+//    }
 }

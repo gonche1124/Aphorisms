@@ -13,7 +13,7 @@ struct QuoteActionToolbar: ToolbarContent {
     
     @EnvironmentObject var updatter: AppModel
     
-    @ObservedObject var quote: Quote
+    @Binding var quote: Quote
      
     var body: some ToolbarContent {
         ToolbarItemGroup{

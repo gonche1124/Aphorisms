@@ -6,11 +6,12 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct QuoteList: View {
     
     /// Environment Variables
-    @Environment(\.managedObjectContext) var moc
+    @Environment(\.modelContext) private var modelContext
     
     // env objects
     @EnvironmentObject var updatter: AppModel

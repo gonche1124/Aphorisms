@@ -12,7 +12,7 @@ struct ModifyQuote: View {
     
     //Environment variables
     @Environment(\.presentationMode) var presentationMode
-    @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.modelContext) private var modelContext
     
     @Binding var quote:Quote
     
@@ -83,7 +83,7 @@ struct ModifyQuote: View {
     /// onSave or onCreate action
     func saveOrCreate(){
         do{
-            try viewContext.save()
+            try modelContext.save()
             presentationMode.wrappedValue.dismiss()
         }catch let error as NSError{
             print("Could not save the changes: \(error.description)")

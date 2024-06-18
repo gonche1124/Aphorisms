@@ -9,7 +9,7 @@ import SwiftUI
 
 struct AddToolBarButton: View {
     
-    @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.modelContext) private var modelContext
 
     @State private var showingPopover = false
     
@@ -22,13 +22,14 @@ struct AddToolBarButton: View {
                 .foregroundColor(.accentColor)
         }
         .sheet(isPresented: $showingPopover, onDismiss: onDismiss){
-            let newQuote = Quote(context:viewContext)
-            ModifyQuote(newQuote, intent: .new)
+            let newQuote = Quote(quoteText: "")
+            modelContext.insert(newQuote)
+            return ModifyQuote(newQuote, intent: .new)
         }
     }
     
     func onDismiss(){
-        viewContext.rollback()
+        modelContext.rollback()
     }
 }
 

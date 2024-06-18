@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 
 
@@ -13,7 +14,7 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
     
     //Environment
     @EnvironmentObject var appModel: AppModel
-    @Environment(\.managedObjectContext) var moc:NSManagedObjectContext
+    @Environment(\.modelContext) private var modelContext
     
     
     //Fetch results
@@ -79,7 +80,7 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
     
     func createNewEntity(){
         
-        appModel.updateEntity = updaterType(create: T.self, withValue: searchString, in: moc)
+        appModel.updateEntity = updaterType(create: T.self, withValue: searchString, in: modelContext)
                 
     }
 }

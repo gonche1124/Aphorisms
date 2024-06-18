@@ -13,7 +13,7 @@ struct SelectableList<T:PersistentModel & Unwrappable, Content:View>:View {
     
     //Environment
     @EnvironmentObject var appModel : AppModel
-    @Environment(\.managedObjectContext) var moc
+    @Environment(\.modelContext) private var modelContext
     
     //Results
     private var fetchRequest:FetchRequest<T>

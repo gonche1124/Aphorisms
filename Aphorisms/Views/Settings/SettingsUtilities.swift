@@ -7,13 +7,14 @@
 
 import SwiftUI
 import OSLog
+import SwiftData
 
 struct SettingsUtilities: View {
     
     //env objects
     @EnvironmentObject var updatter: AppModel
     @EnvironmentObject var importer: Importer
-    @Environment(\.managedObjectContext) var context
+    @Environment(\.modelContext) private var modelContext
     
     @State private var isExporting:Bool = false
     

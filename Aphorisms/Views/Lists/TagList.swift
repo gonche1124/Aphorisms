@@ -6,10 +6,11 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct TagList: View {
     
-    @Environment(\.managedObjectContext) var moc
+    @Environment(\.modelContext) private var modelContext
     @EnvironmentObject var appModel: AppModel
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)], animation: .default)

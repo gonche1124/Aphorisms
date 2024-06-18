@@ -27,12 +27,12 @@ extension View {
 struct QuoteView: View {
     
     //Environment Variables
-    @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) var colorScheme
     @EnvironmentObject var updatter: AppModel
     
-    @ObservedObject var quote:Quote
+    @Binding var quote:Quote
  
     
     var body: some View {
@@ -94,7 +94,7 @@ extension QuoteView{
     //toggles fav.
     func toggleFavorite(){
         self.quote.favorite.toggle()
-        try? viewContext.save()
+        try? modelContext.save()
     }
 }
 

@@ -18,7 +18,7 @@ import SwiftData
 
 struct SettingsRules: View {
     
-    @Environment(\.managedObjectContext) var context
+    @Environment(\.modelContext) private var modelContext
     
     @State var ruleModel = DataCleanupModel()
     

@@ -6,11 +6,11 @@
 //
 
 import SwiftUI
-
+import SwiftData
 
 struct TopicList: View {
     
-    @Environment(\.managedObjectContext) var moc
+    @Environment(\.modelContext) private var modelContext
     @EnvironmentObject var appModel: AppModel
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)], animation: .default)
@@ -27,7 +27,7 @@ struct TopicList: View {
             
             //Information View with the total visible topics
             #if os(iOS)
-            Text(Theme.countOfTotal(in: moc, entityList: topics))
+            Text(Theme.countOfTotal(in: modelContext, entityList: topics))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
                 .listRowSeparator(.hidden)
@@ -47,7 +47,7 @@ struct TopicList: View {
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         #else
-        .navigationSubtitle(Theme.countOfTotal(in: moc, entityList: topics))
+        .navigationSubtitle(Theme.countOfTotal(in: modelContext, entityList: topics))
         #endif
         .overlay{
             if topics.isEmpty{

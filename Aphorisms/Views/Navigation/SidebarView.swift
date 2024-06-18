@@ -6,11 +6,12 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct SidebarView: View {
     
     @Binding var currentSelection:NavItem?
-    @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.modelContext) private var modelContext
     //@Environment(\.countMOC) private var countContext
     @EnvironmentObject var updatter: AppModel
     @EnvironmentObject var importer:Importer
@@ -26,13 +27,13 @@ struct SidebarView: View {
         List(selection:$currentSelection){
             Section("Library"){
                 
-                SidebarRow( NavItem.AllQuotes, totalF: Quote.totalElements(in: viewContext))
+                SidebarRow( NavItem.AllQuotes, totalF: Quote.totalElements(in: modelContext))
                 
-                SidebarRow( NavItem.Authors, totalF: Author.totalElements(in: viewContext))
+                SidebarRow( NavItem.Authors, totalF: Author.totalElements(in: modelContext))
                 
-                SidebarRow( NavItem.Themes, totalF: Theme.totalElements(in: viewContext))
+                SidebarRow( NavItem.Themes, totalF: Theme.totalElements(in: modelContext))
                 
-                SidebarRow( NavItem.Favorites, totalF: Quote.totalElements(in: viewContext, withPredicate: NSPredicate(format: "favorite == true")))
+                SidebarRow( NavItem.Favorites, totalF: Quote.totalElements(in: modelContext, withPredicate: NSPredicate(format: "favorite == true")))
                 
                 #if os(iOS)
                 SidebarRow( NavItem.Search, totalF: 0)

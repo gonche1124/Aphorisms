@@ -12,7 +12,7 @@ struct SplitView: View {
     //Environment objects
     @EnvironmentObject var importer: Importer
     @EnvironmentObject var updatter: AppModel
-    @Environment(\.managedObjectContext) var context:NSManagedObjectContext
+    @Environment(\.modelContext) private var modelContext
     
     @State var selection:NavItem? //= .AllQuotes
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
@@ -61,8 +61,8 @@ struct SplitView: View {
             
             
             Button("ConfirmationDialog.Delete", role: .destructive, action: {
-                context.delete(item.object)
-                _ = try? context.saveIfNeeded()
+                modelContext.delete(item.object)
+                _ = try? modelContext.saveIfNeeded()
               
             })
                 .keyboardShortcut(.defaultAction)
@@ -76,7 +76,7 @@ struct SplitView: View {
     
     ///rollback unsaved changes
     func onDismiss(){
-        context.rollback()
+        modelContext.rollback()
     }
 }
 

@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 //TODO:
 //1 - When searching authors and nothing is found, hide the count label and show a no-resulst view
@@ -13,7 +14,7 @@ import SwiftUI
 
 struct AuthorList: View {
     
-    @Environment(\.managedObjectContext) var moc
+    @Environment(\.modelContext) private var modelContext
     @EnvironmentObject var appModel: AppModel
     
     @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])

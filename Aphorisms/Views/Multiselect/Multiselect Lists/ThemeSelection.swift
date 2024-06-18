@@ -29,11 +29,11 @@ struct ThemeSelection: View {
     }
 }
 
-
-#Preview {
-    NavigationStack{
-        ThemeSelection(selectedItems: .constant(Set()))
-            .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
-    }
-}
+#warning("to impement")
+//#Preview {
+//    NavigationStack{
+//        ThemeSelection(selectedItems: .constant(Set()))
+//            .environment(\.managedObjectContext, PersistenceController.shared.container.viewContext)
+//    }
+//}
 

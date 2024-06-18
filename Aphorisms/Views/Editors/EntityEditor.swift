@@ -11,7 +11,7 @@ import SwiftData
 /// View that allows to create an entity or to update an entity.
 struct EntityEditor<T:PersistentModel>: View{
     
-    @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.modelContext) private var modelContext
     //@Environment(\.countMOC) private var viewContext
     @Environment(\.presentationMode) var presentationMode
     @Environment(\.countMOC) private var countContext // used for duplicates
@@ -91,7 +91,7 @@ extension EntityEditor{
     
     
     func dismiss(){
-        viewContext.rollback()
+        modelContext.rollback()
         presentationMode.wrappedValue.dismiss()
     }
     
