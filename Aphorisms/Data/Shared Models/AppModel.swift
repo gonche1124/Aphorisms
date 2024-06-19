@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUI
+import SwiftData
 
 class AppModel:ObservableObject{
     
@@ -91,7 +92,7 @@ class AppModel:ObservableObject{
 //    }
     
     /// Creates a new Entity of the given type
-    public func createsNew(name:String? = nil, in moc:NSManagedObjectContext){
+    public func createsNew(name:String? = nil, in moc:ModelContext){
         let newEntity = updaterType(create: Tag.self, withValue: name ?? "", in: moc)
         //self.updateEntity = newEntity
 //        let newAuthor = Author(context: moc)

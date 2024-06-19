@@ -13,8 +13,8 @@ struct TagList: View {
     @Environment(\.modelContext) private var modelContext
     @EnvironmentObject var appModel: AppModel
     
-    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)], animation: .default)
-    var tags:FetchedResults<Tag>
+    @Query(sort:\Tag.name, order:.forward) var tags:[Tag]
+
     
     @State private var searchString = ""
     
@@ -46,7 +46,7 @@ struct TagList: View {
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         #else
-        .navigationSubtitle(Tag.countOfTotal(in: moc, entityList: tags))
+        .navigationSubtitle(Tag.countOfTotal(in: modelContext, entityList: tags))
         #endif
         .overlay{
             if tags.isEmpty{

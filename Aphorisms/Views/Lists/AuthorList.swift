@@ -51,12 +51,13 @@ struct AuthorList: View {
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         #else
-        .navigationSubtitle(Author.countOfTotal(in: ModelContext, entityList: authors))
+        
+        .navigationSubtitle("To Implement")//(Author.countOfTotal(in: ModelContext, entityList: authors))
         #endif
         .overlay{
             //Empty results
             if authors.isEmpty {
-                NoContentView(searchString: searchString)
+                NoContentView<Author>(searchString: searchString)
             }
         }
         .onChange(of:searchString){
@@ -68,34 +69,35 @@ struct AuthorList: View {
     }
     
     /// initialier to format the predciate
-    init(){
-        let request = Author.fetchRequest()
-        request.propertiesToFetch = ["name", "totalQuotes"]
-        request.relationshipKeyPathsForPrefetching = ["quotes.themes"]
-        request.sortDescriptors = [NSSortDescriptor(keyPath: \Author.name, ascending: false)]
-        request.fetchBatchSize = 100
-        let fr = FetchRequest(fetchRequest: request, animation: .default)
-        self._authors = fr
-    }
+//    init(){
+//        let request = Author.fetchRequest()
+//        request.propertiesToFetch = ["name", "totalQuotes"]
+//        request.relationshipKeyPathsForPrefetching = ["quotes.themes"]
+//        request.sortDescriptors = [NSSortDescriptor(keyPath: \Author.name, ascending: false)]
+//        request.fetchBatchSize = 100
+//        let fr = FetchRequest(fetchRequest: request, animation: .default)
+//        self._authors = fr
+//    }
         
     /// Returns the mixed Predicate or the base depending on the search string
     func updatePredicate(){
-        if searchString.isEmpty {
-            authors.nsPredicate = NSPredicate(value: true)
-        }else{
-            let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
-            authors.nsPredicate = newPredicate
-        }
+        #warning("Update predicate for SwiftData")
+//        if searchString.isEmpty {
+//            authors.nsPredicate = NSPredicate(value: true)
+//        }else{
+//            let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
+//            authors.nsPredicate = newPredicate
+//        }
     }
 }
 
 struct RelationshipCell:View{
     
-    @ObservedObject var author:Author
+    var author:Author
     
     var body: some View{
         LabeledContent{
-            Text(author.totalQuotes.formatted(.number))
+            Text((author.quotes?.count ?? 0).formatted(.number))
         } label:{
             Text(author.unwrappedName)
             Text(author.themeList.map{$0.unwrappedName}.formatted(.listWrapped2(5)))

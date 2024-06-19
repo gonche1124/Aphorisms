@@ -10,7 +10,7 @@ import SwiftData
 
 
 
-struct ScopeResults<T:NSManagedObject, Content:View>:View{
+struct ScopeResults<T:PersistentModel, Content:View>:View{
     
     //Environment
     @EnvironmentObject var appModel: AppModel
@@ -18,10 +18,12 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
     
     
     //Fetch results
-    private var fetchRequest:FetchRequest<T>
-    private var items: FetchedResults<T>{
-        fetchRequest.wrappedValue
-    }
+//    private var fetchRequest:FetchRequest<T>
+//    private var items: FetchedResults<T>{
+//        fetchRequest.wrappedValue
+//    }
+    @Query() var items:[T]
+    
     
     private var searchString: String
     private var viewTitle:String
@@ -88,12 +90,16 @@ struct ScopeResults<T:NSManagedObject, Content:View>:View{
 extension ScopeResults {
 
     init(_ search:String, min:CGFloat = 120, max:CGFloat = 120, _ element: @escaping (T) -> Content ){
-        let predicate = NSPredicate(format: "%K CONTAINS[cd] %@", T.entity().searchKey, search)
-        fetchRequest = FetchRequest(entity: T.entity(), sortDescriptors: [], predicate: predicate)
+        
+        
+        
+//        let predicate = NSPredicate(format: "%K CONTAINS[cd] %@", T.entity().searchKey, search)
+//        fetchRequest = FetchRequest(entity: T.entity(), sortDescriptors: [], predicate: predicate)
         self.elementView = element
         self.layout = [GridItem(.adaptive(minimum: 120, maximum: 200))]
         self.searchString = search
-        self.viewTitle = T.entity().name ?? "Nil value"
+        self.viewTitle = T.schemaMetadata.description
+        //T.persistentModelID.entityName//T.entity().name ?? "Nil value"
     }
 }
 

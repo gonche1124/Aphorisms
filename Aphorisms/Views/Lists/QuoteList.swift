@@ -16,9 +16,8 @@ struct QuoteList: View {
     // env objects
     @EnvironmentObject var updatter: AppModel
 
-    
-    @FetchRequest(sortDescriptors: [SortDescriptor(\.quoteText)], animation: .default)
-    var quotes:FetchedResults<Quote>
+    @Query(sort:\Quote.quoteText, order:.forward)
+    var quotes:[Quote]
     
     @State private var searchString = ""
     
@@ -66,7 +65,7 @@ struct QuoteList: View {
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         //.navigationBarTitleDisplayMode(.inline)
         #else
-        .navigationSubtitle(Quote.countOfTotal(in: moc, entityList: quotes, preFiltered: basePredicate))
+        .navigationSubtitle(Quote.countOfTotal(in: modelContext, entityList: quotes, preFiltered: basePredicate))
         #endif
         //.searchable(text: $searchText, prompt: "Search for Quotes")
         .onChange(of: searchString){

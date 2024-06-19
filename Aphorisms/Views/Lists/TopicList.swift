@@ -13,8 +13,7 @@ struct TopicList: View {
     @Environment(\.modelContext) private var modelContext
     @EnvironmentObject var appModel: AppModel
     
-    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)], animation: .default)
-    var topics:FetchedResults<Theme>
+    @Query(sort:\Theme.name, order: .forward) var topics:[Theme]
     
     @State private var searchString = ""
     

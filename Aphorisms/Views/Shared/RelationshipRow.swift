@@ -8,9 +8,9 @@
 import SwiftUI
 import SwiftData
 
-struct RelationshipRow<T: NSManagedObject & Related & Unwrappable>: View {
+struct RelationshipRow<T: PersistentModel & Related & Unwrappable>: View {
         
-    @ObservedObject var coreEntity:T
+    var coreEntity:T
     
     var body: some View {
                 LabeledContent{

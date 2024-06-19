@@ -18,23 +18,23 @@ struct SidebarView: View {
     
     //@State private var refreshingID = UUID()
     
-    
-    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
-    var tags:FetchedResults<Tag>
+    @Query(sort:\Tag.name, order: .forward) var tags:[Tag]
     
     var body: some View {
         
         List(selection:$currentSelection){
             Section("Library"){
                 
-                SidebarRow( NavItem.AllQuotes, totalF: Quote.totalElements(in: modelContext))
+                //SidebarRow( NavItem.AllQuotes, totalF: Quote.totalElements(in: modelContext))
+                #warning("Move count to the SideRow definition")
+                SidebarRow( NavItem.AllQuotes, totalF: (try? modelContext.fetchCount(FetchDescriptor<Quote>())) ?? 0)
                 
-                SidebarRow( NavItem.Authors, totalF: Author.totalElements(in: modelContext))
+                SidebarRow( NavItem.Authors, totalF: (try? modelContext.fetchCount(FetchDescriptor<Author>())) ?? 0)
                 
-                SidebarRow( NavItem.Themes, totalF: Theme.totalElements(in: modelContext))
+                SidebarRow( NavItem.Themes, totalF: (try? modelContext.fetchCount(FetchDescriptor<Theme>())) ?? 0)
                 
-                SidebarRow( NavItem.Favorites, totalF: Quote.totalElements(in: modelContext, withPredicate: NSPredicate(format: "favorite == true")))
-                
+                SidebarRow( NavItem.AllQuotes, totalF: (try? modelContext.fetchCount(FetchDescriptor<Quote>(predicate: #Predicate{$0.favorite == true}))) ?? 0)
+                                
                 #if os(iOS)
                 SidebarRow( NavItem.Search, totalF: 0)
                 #endif
