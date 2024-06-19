@@ -75,15 +75,15 @@ struct SidebarView: View {
     
     
     /// Cusotm init to speed things up in Core Data
-    init(currentSelection: Binding<NavItem?>) {
-        self._currentSelection = currentSelection
-        let fr = Tag.fetchRequest()
-        fr.fetchBatchSize = 20
-        fr.propertiesToFetch = ["name", "totalQuotes"]
-        fr.sortDescriptors = [NSSortDescriptor(keyPath: \Tag.name, ascending: true)]
-        let request = FetchRequest(fetchRequest: fr, animation: .default)
-        self._tags = request
-    }
+//    init(currentSelection: Binding<NavItem?>) {
+//        self._currentSelection = currentSelection
+//        let fr = Tag.fetchRequest()
+//        fr.fetchBatchSize = 20
+//        fr.propertiesToFetch = ["name", "totalQuotes"]
+//        fr.sortDescriptors = [NSSortDescriptor(keyPath: \Tag.name, ascending: true)]
+//        let request = FetchRequest(fetchRequest: fr, animation: .default)
+//        self._tags = request
+//    }
 }
 
 

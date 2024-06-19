@@ -11,17 +11,18 @@ import OSLog
 import NaturalLanguage
 
 //@MainActor
-class DataCleanupModel:ObservableObject{
+@Observable
+class DataCleanupModel{
     
-    let bgMOC = PersistenceController.shared.container.newBackgroundContext()
+    //let bgMOC = PersistenceController.shared.container.newBackgroundContext()
     
     //State
-    @Published var isCleaningData:Bool = false
-    @Published var progressStatus:StatusInfo = StatusInfo()
+    var isCleaningData:Bool = false
+    var progressStatus:StatusInfo = StatusInfo()
     
     
     //Author Rules
-    @Published var authorRules:[RegexRule] = 
+    var authorRules:[RegexRule] =
             [RegexRule(title: "Starts with Dash", pattern: #"^-"#, description: "Removes dashes at the start of the name"),
              RegexRule(title: "Starts with doule quotes", pattern: #"^""#, description: "Removes double quotes at the start of the name"),
              RegexRule(title: "Ends with doule quotes", pattern: #""$"#, description: "Removes double quotes at the end of the name"),
@@ -29,7 +30,7 @@ class DataCleanupModel:ObservableObject{
              RegexRule(title: "Biblical Verses", pattern: #" [\d]{1,2}: ?[\d]{1,2}-?[\d]*"#, description: "Removes the trailing verses of biblica references")]
     
     //Theme Rules
-    @Published var themeRules:[RuleWrapper] =
+    var themeRules:[RuleWrapper] =
     [RuleWrapper("Multiple Themes", splitWord: " and ", description: "Splits themes that are combined by the AND connector"),
      RuleWrapper("Lexical Reduction", tagger: .lexicalClass, description: "Uses lexical classes to identify the words e.g. Noun, Adverb, Adjetive and then simplifies the theme"),
      RuleWrapper(titleForDistance: "testing distance fixing", descriuption: "njwe bew hjb fjdf m")
