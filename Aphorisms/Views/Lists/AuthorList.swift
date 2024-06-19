@@ -17,8 +17,8 @@ struct AuthorList: View {
     @Environment(\.modelContext) private var modelContext
     @EnvironmentObject var appModel: AppModel
     
-    @FetchRequest(sortDescriptors: [SortDescriptor(\.name)])
-    var authors:FetchedResults<Author>
+    @Query(sort: \Author.name, order:.forward)
+    var authors:[Author]
     
     @State private var searchString = ""
 
@@ -51,7 +51,7 @@ struct AuthorList: View {
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         #else
-        .navigationSubtitle(Author.countOfTotal(in: moc, entityList: authors))
+        .navigationSubtitle(Author.countOfTotal(in: ModelContext, entityList: authors))
         #endif
         .overlay{
             //Empty results

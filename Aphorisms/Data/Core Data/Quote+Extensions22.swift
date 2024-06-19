@@ -82,33 +82,20 @@ extension Quote{
    
     
     /// Initializer from a strut.
-    convenience init(fromStruct:QuoteStruct, in context:ModelContext){
+    convenience init(fromStruct:QuoteStruct){
         
-        let newQuote = Quote(quoteText: fromStruct.quoteText)
-        newQuote.favorite = fromStruct.favorite
-        
-        //self.quoteText = fromStruct.quoteText.trimmingCharacters(in: .whitespaces)
-        //self.quoteTextFuzzy = (quoteText ?? "").fuzzyString
-        //self.favorite = fromStruct.favorite //?? false
+        self.init(quoteText: fromStruct.quoteText)
+        self.favorite = fromStruct.favorite
         
         //Sets Author
-        let newAuthor = Author(name: fromStruct.authorName)
-            //context.insert(newAuthor)
-        newQuote.author = newAuthor
-        
-        
-        
+        self.author = Author(name: fromStruct.authorName)
+           
         for topic in fromStruct.topics {
-            let newTopic = Theme(name: topic.name)
-            //context.insert(newTopic)
-            newQuote.themes.append(newTopic)
+            self.themes.append(Theme(name: topic.name))
         }
         
         for tagStruct in fromStruct.tags{
-            let newTag = Tag(name: tagStruct.name)
-            //context.insert(newTag)
-            newQuote.tags?.append(newTag)
-            //self.addToTags(Tag(fromStruct: tagStruct, in: context))
+            self.tags?.append(Tag(name: tagStruct.name))
         }
     }
     

@@ -72,11 +72,12 @@ struct SettingsUtilities: View {
             
             Task{
                 do{
-                    let bgMOC = PersistenceController.shared.container.newBackgroundContext()
-                    bgMOC.undoManager = nil
-                    
+//                    let bgMOC = PersistenceController.shared.container.newBackgroundContext()
+//                    bgMOC.undoManager = nil
+                    #warning("Use ModelActor to solve for background contexts")
+                    //https://fatbobman.com/en/posts/concurret-programming-in-swiftdata/
                     defer { importer.isImportingQuotes = false }
-                    try await importer.importFrom(file: selectedPath, using: bgMOC)
+                    try await importer.importFrom(file: selectedPath, using: modelContext)
                     //try bgMOC.save()
                 }catch let error as NSError{
                     fatalError("Unresolved error \(error), \(error.userInfo)")
@@ -91,12 +92,12 @@ struct SettingsUtilities: View {
     
     func importQuotes1000(){
         //background context
-        let bgMOC = PersistenceController.shared.container.newBackgroundContext()
+        //let bgMOC = PersistenceController.shared.container.newBackgroundContext()
         Task{
             do{
-                try await importer.importLocalJSON("AZQuotes1000", using: bgMOC)
-                try await importer.importLocalJSON("WSQuotes1000", using: bgMOC)
-                try bgMOC.save()
+                try await importer.importLocalJSON("AZQuotes1000", using: modelContext)
+                try await importer.importLocalJSON("WSQuotes1000", using: modelContext)
+                try modelContext.save()
                 print("Saved 1000K")
             }catch let error as NSError{
                 print("did not save DEMO:\(error), \(error.userInfo)")

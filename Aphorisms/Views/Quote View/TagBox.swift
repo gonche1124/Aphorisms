@@ -14,10 +14,10 @@ import SwiftUI
 
 struct TagBox: View {
     
-    @ObservedObject var quote:Quote
+    @Binding var quote:Quote
     
     var body: some View {
-        if !quote.tagArray.isEmpty {
+        if !(quote.tags?.isEmpty ?? false) {
             GroupBox(content: {
                 ScrollView(.horizontal){
                     HStack{
@@ -33,7 +33,7 @@ struct TagBox: View {
                 }
                
             }, label: {
-                Text("TagBox.TotalTags: \(quote.tagArray.count)", comment: "Title of the tag box with the number of total tags")
+                Text("TagBox.TotalTags: \(quote.tags?.count ?? 0)", comment: "Title of the tag box with the number of total tags")
                     .foregroundStyle(Color.secondary)
             })
             .frame(maxWidth: .infinity, alignment: .leading)

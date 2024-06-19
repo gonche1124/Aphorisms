@@ -63,20 +63,20 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     }
     
     //Returns the Entity
-    var entity:NSEntityDescription{
-        switch self {
-        case .AllQuotes, .Favorites:
-             Quote.entity()
-        case .Authors:
-             Author.entity()
-        case .Themes:
-             Theme.entity()
-        case .tag:
-             Tag.entity()
-        default:
-             NSManagedObject.entity()
-        }
-    }
+//    var entity:NSEntityDescription{
+//        switch self {
+//        case .AllQuotes, .Favorites:
+//             Quote.entity()
+//        case .Authors:
+//             Author.entity()
+//        case .Themes:
+//             Theme.entity()
+//        case .tag:
+//             Tag.entity()
+//        default:
+//             NSManagedObject.entity()
+//        }
+//    }
 }
 
 

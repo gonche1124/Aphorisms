@@ -34,7 +34,7 @@ extension SidebarRow{
     init(from tag:Tag){
         self.title = tag.unwrappedNameHashtag
         self.symbolName = "tag.fill"
-        self.total = Int(tag.totalQuotes)
+        self.total = 22//Int(tag.totalQuotes)
         self.value = NavItem.tag(tag)
     }
 }

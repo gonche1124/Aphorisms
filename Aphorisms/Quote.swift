@@ -10,7 +10,8 @@ import Foundation
 import SwiftData
 
 
-@Model public class Quote {
+@Model 
+public class Quote {
     
     //Variables
     var authorName: String?

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ThemePicker: View {
     
-    @ObservedObject var quote:Quote
+    @Binding var quote:Quote
     
     ///Determines if it is presenting the view to selected the themes.
     // only used in macOS
@@ -31,7 +31,9 @@ struct ThemePicker: View {
                 }
             }, label: {pickerLabel})
             .popover(isPresented: $isPresenting){
-                ThemeSelection(selectedItems: $quote.themesSet)
+               // ThemeSelection(selectedItems: $quote.themes)
+                    #warning("Fix")
+                    Text("Dummy FIX")
                     .frame(width: 350, height: 400)
             }
             #endif
@@ -44,10 +46,10 @@ struct ThemePicker: View {
     /// Text displat in the button for the Theme Selector
     var labelTitle:String{
         /// No current selection.
-        guard !quote.themesArray.isEmpty else {
+        guard !quote.themes.isEmpty else {
             return "Select a Theme"
         }
-        return "\(quote.themesArray.count) selected"
+        return "\(quote.themes.count) selected"
     }
     
     

@@ -13,6 +13,7 @@ import AppKit
 import UIKit
 #endif
 import OSLog
+import SwiftData
 
 
 
@@ -52,7 +53,7 @@ class Importer:ObservableObject{
     //MARK: - Imprter
     
     /// imports and merges entities from local json file
-    func importLocalJSON(_ named:String, using context:NSManagedObjectContext) async throws{
+    func importLocalJSON(_ named:String, using context:ModelContext) async throws{
         
         await MainActor.run{
             isImportingQuotes = true //set the flag
@@ -66,7 +67,10 @@ class Importer:ObservableObject{
             
             let quoteArray = try decodeQuotesFrom(data: asset.data)
             for quote in quoteArray{
-                _ = Quote(fromStruct: quote, in: context)
+                #warning("fix")
+                let newQuote = Quote(fromStruct: quote, in: context) //TODO: Remove context from init.
+                context.insert(newQuote)
+                //_ = Quote(fromStruct: quote, in: context)
             }
             
             try context.save()
@@ -93,7 +97,7 @@ class Importer:ObservableObject{
      }
     
     /// imports and merges entities from local json file
-    func importFrom(file:URL, using context:NSManagedObjectContext) async throws {
+    func importFrom(file:URL, using context:ModelContext) async throws {
         //update UI
         await MainActor.run{
             isImportingQuotes = true // setts local flag
@@ -131,7 +135,9 @@ class Importer:ObservableObject{
             
             try await context.perform{
                 for quote in quoteBatch{
-                    _ = Quote(fromStruct: quote, in: context)
+                    let newQuote = Quote(fromStruct: quote, in: context) //TODO: remove context from initializer
+                    context.insert(newQuote)
+                    //_ = Quote(fromStruct: quote, in: context)
                 }
                 
                 try context.save()
