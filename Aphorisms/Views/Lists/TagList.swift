@@ -46,11 +46,11 @@ struct TagList: View {
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         #else
-        .navigationSubtitle(Tag.countOfTotal(in: modelContext, entityList: tags))
+        .navigationSubtitle("Implement")//(Tag.countOfTotal(in: modelContext, entityList: tags))
         #endif
         .overlay{
             if tags.isEmpty{
-                NoContentView(searchString: searchString)
+                NoContentView<Tag>(searchString: searchString)
             }
         }
         .onChange(of: searchString){
@@ -63,12 +63,13 @@ struct TagList: View {
     
     /// Returns the mixed Predicate or the base depending on the search string
     func updatePredicate(){
-        if searchString.isEmpty {
-            tags.nsPredicate = NSPredicate(value: true)
-        }else{
-            let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
-            tags.nsPredicate = newPredicate
-        }
+#warning("Implement")
+//        if searchString.isEmpty {
+//            tags.nsPredicate = NSPredicate(value: true)
+//        }else{
+//            let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
+//            tags.nsPredicate = newPredicate
+//        }
     }
 }
 

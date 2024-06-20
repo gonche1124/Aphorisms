@@ -28,9 +28,6 @@
     "Add Quote" : {
 
     },
-    "Apply rules now" : {
-
-    },
     "AppSettings.appeareance.title" : {
       "comment" : "Appearence title of the settings",
       "localizations" : {
@@ -121,14 +118,15 @@
     "Cancel" : {
 
     },
-    "Check the spelling, try a new search, or create a new %@" : {
+    "Check the spelling, try a new search, or create a new  " : {
 
     },
-    "Check the spelling, try a new search, or create a new %@ " : {
+    "Check the spelling, try a new search, or create a new one" : {
 
     },
     "Confirmation.delete.AreYourSure %@" : {
       "comment" : "Confirmation dialog message for deleting entities",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -144,12 +142,6 @@
         }
       }
     },
-    "ConfirmationDialog.Cancel" : {
-
-    },
-    "ConfirmationDialog.Delete" : {
-
-    },
     "Contact Me" : {
 
     },
@@ -159,10 +151,10 @@
     "Delete" : {
 
     },
-    "Delete data?" : {
+    "Double" : {
 
     },
-    "Double" : {
+    "Dummy FIX" : {
 
     },
     "Edit" : {
@@ -195,11 +187,15 @@
     "Fourth Tab Content" : {
 
     },
+    "Implement" : {
+
+    },
     "Import" : {
 
     },
     "ImportButton.Import_Custom" : {
       "comment" : "Import button to indicate action of imoprt quote",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -211,6 +207,7 @@
     },
     "ImportButton.Importing" : {
       "comment" : "label for when the button to indicate it is imoprting",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -533,6 +530,7 @@
     },
     "Splitview.searchPrompt" : {
       "comment" : "prompt for the main searchbar",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -635,6 +633,9 @@
       "comment" : "Static entity title"
     },
     "Themes" : {
+
+    },
+    "To Implement" : {
 
     },
     "Topic" : {

@@ -15,7 +15,7 @@ struct EntityEditor<T:PersistentModel>: View{
     //@Environment(\.countMOC) private var viewContext
     @Environment(\.presentationMode) var presentationMode
     @Environment(\.countMOC) private var countContext // used for duplicates
-    @EnvironmentObject var importer: Importer
+    //@EnvironmentObject var importer: Importer
     
     var entity:T
     

@@ -13,7 +13,7 @@ struct SettingsUtilities: View {
     
     //env objects
     @EnvironmentObject var updatter: AppModel
-    @EnvironmentObject var importer: Importer
+    //@EnvironmentObject var importer: Importer
     @Environment(\.modelContext) private var modelContext
     
     @State private var isExporting:Bool = false
@@ -34,7 +34,7 @@ struct SettingsUtilities: View {
                 }, label: {
                     Text(importingString)
                 })
-                .disabled(importer.isImportingQuotes)
+                //.disabled(importer.isImportingQuotes)
                 
                 Button("Settings.Utilities.ImportURL"){}
             }
@@ -56,53 +56,56 @@ struct SettingsUtilities: View {
     }
     
     var importingString:String{
-        importer.isImportingQuotes ? String(localized: "ImportButton.Importing", comment:"label for when the button to indicate it is imoprting") : String(localized: "ImportButton.Import_Custom", comment: "Import button to indicate action of imoprt quote")
+        "Fix"
+       // importer.isImportingQuotes ? String(localized: "ImportButton.Importing", comment:"label for when the button to indicate it is imoprting") : String(localized: "ImportButton.Import_Custom", comment: "Import button to indicate action of imoprt quote")
     }
     
     
     func importFile(selectedPath:URL){
-        if selectedPath.startAccessingSecurityScopedResource(){
-        //let accessing = url.startAccessingSecurityScopedResource()
-        //    defer {
-        //      if accessing {
-        //        url.stopAccessingSecurityScopedResource()
-        //      }
-        //    }
-            
-            
-            Task{
-                do{
-//                    let bgMOC = PersistenceController.shared.container.newBackgroundContext()
-//                    bgMOC.undoManager = nil
-                    #warning("Use ModelActor to solve for background contexts")
-                    //https://fatbobman.com/en/posts/concurret-programming-in-swiftdata/
-                    defer { importer.isImportingQuotes = false }
-                    try await importer.importFrom(file: selectedPath, using: modelContext)
-                    //try bgMOC.save()
-                }catch let error as NSError{
-                    fatalError("Unresolved error \(error), \(error.userInfo)")
-                }
-                let result = selectedPath.startAccessingSecurityScopedResource()
-            }
-        }else {
-            Logger.importLogger.debug("No Acces to file: \(selectedPath.relativePath)")
-        }
+#warning("Fix")
+//        if selectedPath.startAccessingSecurityScopedResource(){
+//        //let accessing = url.startAccessingSecurityScopedResource()
+//        //    defer {
+//        //      if accessing {
+//        //        url.stopAccessingSecurityScopedResource()
+//        //      }
+//        //    }
+//            
+//            
+//            Task{
+//                do{
+////                    let bgMOC = PersistenceController.shared.container.newBackgroundContext()
+////                    bgMOC.undoManager = nil
+//                    #warning("Use ModelActor to solve for background contexts")
+//                    //https://fatbobman.com/en/posts/concurret-programming-in-swiftdata/
+//                    defer { importer.isImportingQuotes = false }
+//                    try await importer.importFrom(file: selectedPath, using: modelContext)
+//                    //try bgMOC.save()
+//                }catch let error as NSError{
+//                    fatalError("Unresolved error \(error), \(error.userInfo)")
+//                }
+//                let result = selectedPath.startAccessingSecurityScopedResource()
+//            }
+//        }else {
+//            Logger.importLogger.debug("No Acces to file: \(selectedPath.relativePath)")
+//        }
     }
     
     
     func importQuotes1000(){
         //background context
         //let bgMOC = PersistenceController.shared.container.newBackgroundContext()
-        Task{
-            do{
-                try await importer.importLocalJSON("AZQuotes1000", using: modelContext)
-                try await importer.importLocalJSON("WSQuotes1000", using: modelContext)
-                try modelContext.save()
-                print("Saved 1000K")
-            }catch let error as NSError{
-                print("did not save DEMO:\(error), \(error.userInfo)")
-            }
-        }
+#warning("Fix")
+//        Task{
+//            do{
+//                try await importer.importLocalJSON("AZQuotes1000", using: modelContext)
+//                try await importer.importLocalJSON("WSQuotes1000", using: modelContext)
+//                try modelContext.save()
+//                print("Saved 1000K")
+//            }catch let error as NSError{
+//                print("did not save DEMO:\(error), \(error.userInfo)")
+//            }
+//        }
     }
 }
 

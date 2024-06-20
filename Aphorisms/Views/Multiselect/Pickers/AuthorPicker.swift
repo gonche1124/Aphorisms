@@ -9,7 +9,7 @@ import SwiftUI
 
 struct AuthorPicker: View {
     
-    @Binding var quote:Quote
+    @Bindable var quote:Quote
     
     ///Determines if it is presenting the view to selected the themes.
     // only used in macOS

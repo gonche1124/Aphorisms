@@ -46,11 +46,11 @@ struct TopicList: View {
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         #else
-        .navigationSubtitle(Theme.countOfTotal(in: modelContext, entityList: topics))
+        .navigationSubtitle("Implement")//(Theme.countOfTotal(in: modelContext, entityList: topics))
         #endif
         .overlay{
             if topics.isEmpty{
-                NoContentView(searchString: searchString)
+                NoContentView<Theme>(searchString: searchString)
             }
         }
         .onChange(of: searchString){
@@ -62,24 +62,25 @@ struct TopicList: View {
     }
     
     /// initialier to format the predciate
-    init(){
-        let request = Theme.fetchRequest()
-        request.propertiesToFetch = ["name", "totalQuotes"]
-        request.relationshipKeyPathsForPrefetching = ["quotes.authors"]
-        request.sortDescriptors = [NSSortDescriptor(keyPath: \Theme.name, ascending: true)]
-        request.fetchBatchSize = 100
-        let fr = FetchRequest(fetchRequest: request, animation: .default)
-        self._topics = fr
-    }
+//    init(){
+//        let request = Theme.fetchRequest()
+//        request.propertiesToFetch = ["name", "totalQuotes"]
+//        request.relationshipKeyPathsForPrefetching = ["quotes.authors"]
+//        request.sortDescriptors = [NSSortDescriptor(keyPath: \Theme.name, ascending: true)]
+//        request.fetchBatchSize = 100
+//        let fr = FetchRequest(fetchRequest: request, animation: .default)
+//        self._topics = fr
+//    }
     
     /// Returns the mixed Predicate or the base depending on the search string
     func updatePredicate(){
-        if searchString.isEmpty {
-            topics.nsPredicate = NSPredicate(value: true)
-        }else{
-            let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
-            topics.nsPredicate = newPredicate
-        }
+#warning("Implement")
+//        if searchString.isEmpty {
+//            topics.nsPredicate = NSPredicate(value: true)
+//        }else{
+//            let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
+//            topics.nsPredicate = newPredicate
+//        }
     }
 }
 

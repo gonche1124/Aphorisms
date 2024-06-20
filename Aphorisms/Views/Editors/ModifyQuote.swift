@@ -14,7 +14,7 @@ struct ModifyQuote: View {
     @Environment(\.presentationMode) var presentationMode
     @Environment(\.modelContext) private var modelContext
     
-    @Binding var quote:Quote
+    @Bindable var quote:Quote
     
     var viewType:EditType = .edit // helps set up the right titles
     
@@ -28,7 +28,7 @@ struct ModifyQuote: View {
                 }
                 
                 //Author
-                Section{ AuthorPicker(quote: $quote) }
+                Section{ AuthorPicker(quote: quote) }
                 
                 //Theme
                 Section(content: { ThemePicker(quote: quote)}, footer: {
@@ -65,7 +65,8 @@ struct ModifyQuote: View {
     
     /// Can Save or Update Quote
     var canSave:Bool{
-        !quote.unwrappedQuoteText.isEmpty && quote.author != nil && !quote.themesArray.isEmpty
+        false //TODO: Implement
+        //!quote.unwrappedQuoteText.isEmpty && quote.author != nil && !quote.themesArray.isEmpty
     }
     
     /// Themes Footer

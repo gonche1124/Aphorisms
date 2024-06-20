@@ -12,7 +12,7 @@ import UniformTypeIdentifiers
 
 struct SettingsExport: View {
     
-    @EnvironmentObject var importer: Importer
+    //@EnvironmentObject var importer: Importer
     
     /// Export
     @State var exportDocument:JSONDocument?
@@ -36,24 +36,26 @@ struct SettingsExport: View {
             
             
         }
-        .disabled(importer.isExportingQuotes)
-        .opacity(importer.isExportingQuotes ? 0 : 1)
-        .overlay{
-            if importer.isExportingQuotes {
-                StatusProgressView(status: $importer.progressStatus)
-            }
-        }
+#warning("Fix")
+//        .disabled(importer.isExportingQuotes)
+//        .opacity(importer.isExportingQuotes ? 0 : 1)
+//        .overlay{
+//            if importer.isExportingQuotes {
+//                StatusProgressView(status: $importer.progressStatus)
+//            }
+//        }
        
         //Export File
-        .fileExporter(isPresented: $showExport, document: exportDocument, contentType: .json, defaultFilename: defaultName){ result in
-            switch result {
-                    case .success(let url):
-                        print("Saved to \(url)")
-                    case .failure(let error):
-                        print(error.localizedDescription)
-                    }
-                    
-        }
+#warning("Fix")
+//        .fileExporter(isPresented: $showExport, document: exportDocument, contentType: .json, defaultFilename: defaultName){ result in
+//            switch result {
+//                    case .success(let url):
+//                        print("Saved to \(url)")
+//                    case .failure(let error):
+//                        print(error.localizedDescription)
+//                    }
+//                    
+//        }
     }
     
     var defaultName:String{
@@ -62,23 +64,24 @@ struct SettingsExport: View {
     
     //uses the filter to fecth quotes, convert them to data and export into a fle chose by theuse
     func exportQuotes(_ filtered:NSPredicate = NSPredicate(value: true)){
-        importer.isExportingQuotes = true
-        
-//        defer{
-//            importer.isExportingQuotes = false
+#warning("Fix")
+//        importer.isExportingQuotes = true
+//        
+////        defer{
+////            importer.isExportingQuotes = false
+////        }
+//        
+//        importer.progressStatus = StatusInfo(title: "Starting the export process")
+//        sleep(5)
+//        Task{
+//            
+//            if let quotesData = importer.encodeQuotes(predicate: filtered){
+//                let myDocument = JSONDocument(data: quotesData)
+//                exportDocument = myDocument
+//                showExport = true
+//                importer.isExportingQuotes = false
+//            }
 //        }
-        
-        importer.progressStatus = StatusInfo(title: "Starting the export process")
-        sleep(5)
-        Task{
-            
-            if let quotesData = importer.encodeQuotes(predicate: filtered){
-                let myDocument = JSONDocument(data: quotesData)
-                exportDocument = myDocument
-                showExport = true
-                importer.isExportingQuotes = false
-            }
-        }
 
     }
 }

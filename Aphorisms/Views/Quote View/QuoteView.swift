@@ -32,7 +32,7 @@ struct QuoteView: View {
     @Environment(\.colorScheme) var colorScheme
     @EnvironmentObject var updatter: AppModel
     
-    @Binding var quote:Quote
+     var quote:Quote
  
     
     var body: some View {

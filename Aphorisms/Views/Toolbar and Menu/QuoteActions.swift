@@ -37,8 +37,8 @@ struct QuoteActions: View {
         })
         
         //Share
-        ShareLink(item: quote, message: Text("message"),
-                  preview: SharePreview(quote.unwrappedQuoteText) )
+//        ShareLink(item: quote, message: Text("message"),
+//                  preview: SharePreview(quote.unwrappedQuoteText) )
         Divider()
         
         //Delete

@@ -14,7 +14,7 @@ struct SidebarView: View {
     @Environment(\.modelContext) private var modelContext
     //@Environment(\.countMOC) private var countContext
     @EnvironmentObject var updatter: AppModel
-    @EnvironmentObject var importer:Importer
+    //@EnvironmentObject var importer:Importer
     
     //@State private var refreshingID = UUID()
     

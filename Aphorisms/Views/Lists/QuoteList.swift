@@ -65,7 +65,7 @@ struct QuoteList: View {
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         //.navigationBarTitleDisplayMode(.inline)
         #else
-        .navigationSubtitle(Quote.countOfTotal(in: modelContext, entityList: quotes, preFiltered: basePredicate))
+        .navigationSubtitle("Implement")//(Quote.countOfTotal(in: modelContext, entityList: quotes, preFiltered: basePredicate))
         #endif
         //.searchable(text: $searchText, prompt: "Search for Quotes")
         .onChange(of: searchString){
@@ -84,26 +84,28 @@ extension QuoteList{
     init(_ predicate:NSPredicate = NSPredicate(value: true), title:String? = nil){
         
         ///Custom fetch request to optimize the UI and dont fetch unnecesary queries
-        let sort = SortDescriptor(\Quote.quoteText)
-        let request = Quote.fetchRequest()
-        request.predicate = predicate
-        request.propertiesToFetch = ["quoteText", "favorite", "authorName"]
-        request.sortDescriptors = [NSSortDescriptor(sort)]
-        request.fetchBatchSize = 100
-        let fr = FetchRequest(fetchRequest: request, animation: .default)
+//        let sort = SortDescriptor(\Quote.quoteText)
+//        let request = Quote.fetchRequest()
+//        request.predicate = predicate
+//        request.propertiesToFetch = ["quoteText", "favorite", "authorName"]
+//        request.sortDescriptors = [NSSortDescriptor(sort)]
+//        request.fetchBatchSize = 100
+//        let fr = FetchRequest(fetchRequest: request, animation: .default)
         
         self.basePredicate = predicate
-        self._quotes = fr
+        
+        //self._quotes = fr
     }
     
     /// Returns the mixed Predicate or the base depending on the search string
     func updatePredicate(){
-        if searchString.isEmpty {
-            quotes.nsPredicate = basePredicate
-        }else{
-            let newPredicate = NSPredicate(format: "quoteText CONTAINS[cd] %@", searchString)
-            quotes.nsPredicate = NSCompoundPredicate(type: .and, subpredicates: [basePredicate, newPredicate])
-        }
+#warning("Implement")
+//        if searchString.isEmpty {
+//            quotes.nsPredicate = basePredicate
+//        }else{
+//            let newPredicate = NSPredicate(format: "quoteText CONTAINS[cd] %@", searchString)
+//            quotes.nsPredicate = NSCompoundPredicate(type: .and, subpredicates: [basePredicate, newPredicate])
+//        }
     }
 }
 
