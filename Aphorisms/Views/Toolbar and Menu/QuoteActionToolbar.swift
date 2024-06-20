@@ -23,8 +23,8 @@ struct QuoteActionToolbar: ToolbarContent {
                     .foregroundColor(.accentColor)
             })
                 
-            ShareLink(item: quote, message: Text("message"),
-                      preview: SharePreview(quote.unwrappedQuoteText) )
+//            ShareLink(item: quote, message: Text("message"),
+//                      preview: SharePreview(quote.unwrappedQuoteText) )
                 
             
             Button(role: .destructive, action: deleteAction, label: { Label.deleteLabel

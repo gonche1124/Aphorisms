@@ -17,7 +17,7 @@ struct EntityEditor<T:PersistentModel>: View{
     @Environment(\.countMOC) private var countContext // used for duplicates
     @EnvironmentObject var importer: Importer
     
-    @Binding var entity:T
+    var entity:T
     
     
     // State variables
@@ -65,7 +65,7 @@ struct EntityEditor<T:PersistentModel>: View{
 extension EntityEditor{
     
     private var totDuplicates:Int{
-        22
+        return 22
 #warning("implement")
         //countContext.count(for: T.self, withname: stringValue, except: entity)
     }

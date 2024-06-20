@@ -14,7 +14,7 @@ struct AphorismsApp: App {
     //TODO: Add App VIEW Model
     
     @State var updatter:AppModel = AppModel()
-    @State var importer:Importer = Importer(context: PersistenceController.shared.importerContext)
+    //@State var importer:Importer = Importer(context: PersistenceController.shared.importerContext)
         
     var body: some Scene {
         WindowGroup {
@@ -31,48 +31,48 @@ struct AphorismsApp: App {
         }
         
 //        .environment(\.managedObjectContext, persistenceController.container.viewContext)
-        .environment(\.countMOC, persistenceController.container.newBackgroundContext())
+        //.environment(\.countMOC, persistenceController.container.newBackgroundContext())
 //        .onAppear(){
 //            //loadDemoQuotes()
 //        }
-        .environmentObject(updatter)
-        .environmentObject(importer)
+        //.environmentObject(updatter)
+        //.environmentObject(importer)
         
         
         #if os(macOS)
         Settings{
             SettingsContainer()
                 .frame(minWidth: 500, idealWidth: 500, minHeight: 300, idealHeight: 300)
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
-                .environmentObject(updatter)
-                .environmentObject(importer)
+                //.environment(\.managedObjectContext, persistenceController.container.viewContext)
+                //.environmentObject(updatter)
+                //.environmentObject(importer)
         }
         #endif
     }
     
     func loadDemoQuotes(){
         //background context
-        let backgroundContext = persistenceController.container.newBackgroundContext()
-        backgroundContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
-        let io = Importer(context: backgroundContext)
-        Task{
-            do{
-                //Quotes: 161, Author: 87, Themes: 168, tags 152
-                //A. A. Gil-> 16, A-trak-> 12, A triube called quest -> 1
-                try await io.importLocalJSON("AZQuotes100", using: backgroundContext)
-                try await io.importLocalJSON("WSQuotes100", using: backgroundContext)
-                
-                try backgroundContext.performAndWait{
-                    //io.mergeDuplicatesSync([.quotes], in: backgroundContext)
-                    io.mergeDuplicatesSync(in: backgroundContext)
-                    try backgroundContext.save()
-                    print("Saved loadDEMOQuotes using \(backgroundContext.userInfo)")
-                }
-               
-            }catch let error as NSError{
-                print("did not save DEMO:\(error), \(error.userInfo)")
-                print("test 2")
-            }
-        }
+        //let backgroundContext = persistenceController.container.newBackgroundContext()
+        //backgroundContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
+//        let io = Importer(context: backgroundContext)
+//        Task{
+//            do{
+//                //Quotes: 161, Author: 87, Themes: 168, tags 152
+//                //A. A. Gil-> 16, A-trak-> 12, A triube called quest -> 1
+//                try await io.importLocalJSON("AZQuotes100", using: backgroundContext)
+//                try await io.importLocalJSON("WSQuotes100", using: backgroundContext)
+//                
+//                try backgroundContext.performAndWait{
+//                    //io.mergeDuplicatesSync([.quotes], in: backgroundContext)
+//                    io.mergeDuplicatesSync(in: backgroundContext)
+//                    try backgroundContext.save()
+//                    print("Saved loadDEMOQuotes using \(backgroundContext.userInfo)")
+//                }
+//               
+//            }catch let error as NSError{
+//                print("did not save DEMO:\(error), \(error.userInfo)")
+//                print("test 2")
+//            }
+//        }
     }
 }

@@ -14,7 +14,7 @@ import SwiftUI
 
 struct TagBox: View {
     
-    @Binding var quote:Quote
+    var quote:Quote
     
     var body: some View {
         if !(quote.tags?.isEmpty ?? false) {

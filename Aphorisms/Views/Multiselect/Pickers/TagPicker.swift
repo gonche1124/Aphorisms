@@ -9,7 +9,7 @@ import SwiftUI
 
 struct TagPicker: View {
     
-    @ObservedObject var quote:Quote
+    var quote:Quote
     
     ///Determines if it is presenting the view to selected the themes.
     // only used in macOS
@@ -31,7 +31,8 @@ struct TagPicker: View {
                 }
                 }, label: { pickerLabel })
             .popover(isPresented: $isPresenting){
-                TagSelection(selectedItems: $quote.tagSet)
+                Text("Implement")
+                //TagSelection(selectedItems: quote.tags)
                     .frame(width: 350, height: 400)
             }
             #endif
@@ -43,10 +44,10 @@ struct TagPicker: View {
     
     /// Text displat in the button for the Theme Selector
     var labelTitle:String{
-        guard !quote.tagArray.isEmpty else {
+        guard !(quote.tags?.isEmpty ?? true) else {
             return "Add tags"
         }
-        return "\(quote.tagArray.count) selected"
+        return "\(quote.tags?.count) selected"
     }
     
     var pickerLabel:some View{

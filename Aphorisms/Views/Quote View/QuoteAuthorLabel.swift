@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct QuoteAuthorLabel: View {
-    @ObservedObject var quote:Quote
+    
+    var quote:Quote
     
     var body: some View {
         Text(quote.unwrappedQuoteText)

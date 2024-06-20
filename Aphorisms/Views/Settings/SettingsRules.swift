@@ -20,7 +20,7 @@ struct SettingsRules: View {
     
     @Environment(\.modelContext) private var modelContext
     
-    @State var ruleModel = DataCleanupModel()
+    //@State var ruleModel = DataCleanupModel()
     
     let navTitle = String(localized: "Settigns.Rules.title")
     
@@ -66,41 +66,44 @@ struct SettingsRules: View {
     
     /// Array of Authors.
     var authorSegment:some View{
-        ForEach($ruleModel.authorRules){ $rule in
-            Toggle(isOn: $rule.isActive){
-                Text(rule.title)
-                Text(rule.description)
-            }
-        }
+        Text("Implement")
+//        ForEach($ruleModel.authorRules){ $rule in
+//            Toggle(isOn: $rule.isActive){
+//                Text(rule.title)
+//                Text(rule.description)
+//            }
+//        }
     }
     
     /// Array of rules in Theme
     var themesSegment:some View{
-        ForEach($ruleModel.themeRules){ $rule in
-            Toggle(isOn: $rule.isActive){
-                Text(rule.title)
-                Text(rule.description)
-            }
-        }
+        Text("Implement")
+//        ForEach($ruleModel.themeRules){ $rule in
+//            Toggle(isOn: $rule.isActive){
+//                Text(rule.title)
+//                Text(rule.description)
+//            }
+//        }
     }
     
     ///  Button to aaply rules
     var applyRulesButton: some View {
-        HStack{
-            Spacer()
-            Button(action: { ruleModel.processRules()}
-                                   , label: { Text("Apply rules now") })
-            Spacer()
-        }
-        .padding()
-        .disabled(ruleModel.isCleaningData)
-        .opacity(ruleModel.isCleaningData ? 0 : 1)
-        .overlay{
-            if ruleModel.isCleaningData {
-                //Text("processing")
-                StatusProgressView(status: $ruleModel.progressStatus)
-            }
-        }
+        Text("Implement")
+//        HStack{
+//            Spacer()
+//            Button(action: { ruleModel.processRules()}
+//                                   , label: { Text("Apply rules now") })
+//            Spacer()
+//        }
+//        .padding()
+//        .disabled(ruleModel.isCleaningData)
+//        .opacity(ruleModel.isCleaningData ? 0 : 1)
+//        .overlay{
+//            if ruleModel.isCleaningData {
+//                //Text("processing")
+//                StatusProgressView(status: $ruleModel.progressStatus)
+//            }
+//        }
     }
 }
 

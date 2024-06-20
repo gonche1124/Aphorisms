@@ -16,10 +16,11 @@ struct SelectableList<T:PersistentModel & Unwrappable, Content:View>:View {
     @Environment(\.modelContext) private var modelContext
     
     //Results
-    private var fetchRequest:FetchRequest<T>
-    private var items: FetchedResults<T>{
-        fetchRequest.wrappedValue
-    }
+    @Query() var items:[T]
+//    private var fetchRequest:FetchRequest<T>
+//    private var items: FetchedResults<T>{
+//        fetchRequest.wrappedValue
+//    }
     @Binding var selectedItems:Set<T>
     
     @Environment(\.isSearching) private var isSearching
@@ -52,7 +53,7 @@ struct SelectableList<T:PersistentModel & Unwrappable, Content:View>:View {
                 ContentUnavailableView(label: {
                     Label("no results for \(config.searchText)", systemImage: "magnifyingglass")
                 }, description: {
-                    Text("Check the spelling, try a new search, or create a new \(T.entity().name ?? "") ")
+                    Text("Check the spelling, try a new search, or create a new  ") //TODO: Implement
                 }, actions: {
                     Button(action: createNewEntity, label: {
                         Label("Create with: \(config.searchText)", systemImage: "plus")
@@ -98,7 +99,7 @@ extension SelectableList{
     ///   - predicate: <#predicate description#>
     ///   - selectedIems: <#selectedIems description#>
     init(_ config:SelectionListConfig, selection:Binding<Set<T>>, @ViewBuilder _ header: () -> Content) where T == Theme{
-        fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:config.predicate)
+        //fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:config.predicate)
         self._selectedItems = selection
         self.header = header()
         self.isSingleSelection = false
@@ -110,7 +111,7 @@ extension SelectableList{
     ///   - predicate: <#predicate description#>
     ///   - selectedIems: <#selectedIems description#>
     init(_ config:SelectionListConfig, selection:Binding<Set<T>>, @ViewBuilder _ header: () -> Content) where T == Author{
-        fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:config.predicate)
+        //fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:config.predicate)
         self._selectedItems = selection
         self.header = header()
         self.isSingleSelection = true
@@ -122,7 +123,7 @@ extension SelectableList{
     ///   - predicate: <#predicate description#>
     ///   - selectedIems: <#selectedIems description#>
     init(_ config:SelectionListConfig, selection:Binding<Set<T>>, @ViewBuilder _ header: () -> Content) where T == Tag{
-        fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:config.predicate)
+        //fetchRequest = FetchRequest(sortDescriptors: [SortDescriptor(\.name)], predicate:config.predicate)
         self._selectedItems = selection
         self.header = header()
         self.isSingleSelection = false

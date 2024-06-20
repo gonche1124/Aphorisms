@@ -31,34 +31,34 @@ enum DecoderConfigurationError: Error {
   case missingManagedObjectContext
 }
 
-extension Quote : Transferable{
-    static public var transferRepresentation: some TransferRepresentation{
-     
-        //
-//        DataRepresentation(exportedContentType: .plainText){ log in
-//            log
-//        }
-//        DataRepresentation(exportedContentType: .commaSeparatedText){ archive in
-//            try archive.testCSV()
-//        }
-        CodableRepresentation(contentType: .quote)
-//        ProxyRepresentation(exporting: { item in
-//            item.unwrappedQuoteText + " \nby " + item.unwrappedAuthorName
-//        })
-        
-        
-        
-        CodableRepresentation(contentType: .plainText) // sing;e text with everything attributewise
-        //ProxyRepresentation(exporting: \.text)
-//        FileRepresentation(
-//            contentType: .utf8PlainText,
-//            exporting: { note in SentTransferredFile(note.url) },
-//            importing: { received in
-//                let destination = URL(fileURLWithPath: <# ... #>)
-//                try FileManager.default.copyItem(at: received.file, to: destination)
-//                return Self.init(url: destination) })
-//        }
-        
-    }
-          
-}
+//extension Quote : Transferable{
+//    static public var transferRepresentation: some TransferRepresentation{
+//     
+//        //
+////        DataRepresentation(exportedContentType: .plainText){ log in
+////            log
+////        }
+////        DataRepresentation(exportedContentType: .commaSeparatedText){ archive in
+////            try archive.testCSV()
+////        }
+//        CodableRepresentation(contentType: .quote)
+////        ProxyRepresentation(exporting: { item in
+////            item.unwrappedQuoteText + " \nby " + item.unwrappedAuthorName
+////        })
+//        
+//        
+//        
+//        CodableRepresentation(contentType: .plainText) // sing;e text with everything attributewise
+//        //ProxyRepresentation(exporting: \.text)
+////        FileRepresentation(
+////            contentType: .utf8PlainText,
+////            exporting: { note in SentTransferredFile(note.url) },
+////            importing: { received in
+////                let destination = URL(fileURLWithPath: <# ... #>)
+////                try FileManager.default.copyItem(at: received.file, to: destination)
+////                return Self.init(url: destination) })
+////        }
+//        
+//    }
+//          
+//}

@@ -11,7 +11,7 @@ struct QuoteActions: View {
     
     @EnvironmentObject var updatter: AppModel
     @Environment(\.colorScheme) var colorScheme
-    @Binding var quote: Quote
+    var quote: Quote
     
     
     var body: some View {
