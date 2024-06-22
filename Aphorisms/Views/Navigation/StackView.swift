@@ -9,7 +9,7 @@ import SwiftUI
 
 struct StackView: View {
     
-    @EnvironmentObject var updatter: AppModel
+    //@EnvironmentObject var updatter: AppModel
     
     @Binding var selectedSideItem:NavItem?
     //@State private var testingPath = NavigationPath()
@@ -18,7 +18,7 @@ struct StackView: View {
     @Environment(\.isSearching) var isSearching:Bool
     
     var body: some View {
-        NavigationStack(path:$updatter.navPath){
+        NavigationStack{
             Group{
                 if let selection = selectedSideItem{
                     switch selection {

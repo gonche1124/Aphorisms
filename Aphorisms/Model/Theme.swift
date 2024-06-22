@@ -25,3 +25,13 @@ import SwiftData
 #warning("The property \"derived\" on Theme:totalQuotes is unsupported in SwiftData.")
 
 }
+
+
+//MARK: - Predicates
+extension Theme {
+    
+    static var allThemes:FetchDescriptor<Theme>{
+        FetchDescriptor<Theme>()
+    }
+    
+}

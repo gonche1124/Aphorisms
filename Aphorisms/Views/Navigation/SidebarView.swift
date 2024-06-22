@@ -27,13 +27,13 @@ struct SidebarView: View {
                 
                 //SidebarRow( NavItem.AllQuotes, totalF: Quote.totalElements(in: modelContext))
                 #warning("Move count to the SideRow definition")
-                SidebarRow( NavItem.AllQuotes, totalF: (try? modelContext.fetchCount(FetchDescriptor<Quote>())) ?? 0)
+                SidebarRow( NavItem.AllQuotes, totalF: modelContext.safeCount(Quote.allQuotes))
                 
-                SidebarRow( NavItem.Authors, totalF: (try? modelContext.fetchCount(FetchDescriptor<Author>())) ?? 0)
+                SidebarRow( NavItem.Authors, totalF: modelContext.safeCount(Author.allAuthors))
                 
-                SidebarRow( NavItem.Themes, totalF: (try? modelContext.fetchCount(FetchDescriptor<Theme>())) ?? 0)
+                SidebarRow( NavItem.Themes, totalF: modelContext.safeCount(Theme.allThemes))
                 
-                SidebarRow( NavItem.AllQuotes, totalF: (try? modelContext.fetchCount(FetchDescriptor<Quote>(predicate: #Predicate{$0.favorite == true}))) ?? 0)
+                SidebarRow( NavItem.Favorites, totalF: modelContext.safeCount(Quote.favoriteQuotes))
                                 
                 #if os(iOS)
                 SidebarRow( NavItem.Search, totalF: 0)

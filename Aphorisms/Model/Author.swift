@@ -8,12 +8,12 @@
 
 import Foundation
 import SwiftData
+import SwiftUI
 
+//TODO: Move to its own file
 protocol UpdateName{
     func update(name:String)
 }
-
-
 
 
 @Model final public class Author {
@@ -22,7 +22,6 @@ protocol UpdateName{
     var totalQuotes: Int32?
     @Relationship(deleteRule: .cascade, inverse: \Quote.author) var quotes: [Quote]?
     
-    #warning("implement nameFUzzy")
     public init(name: String) {
         self.name = name
         self.nameFuzzy = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -34,6 +33,13 @@ protocol UpdateName{
 
 }
 
+//MARK: - Predicates
+extension Author {
+    
+    static var allAuthors:FetchDescriptor<Author>{
+        FetchDescriptor<Author>()
+    }
+}
 
 
 

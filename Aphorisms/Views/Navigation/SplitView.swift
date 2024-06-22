@@ -11,7 +11,7 @@ struct SplitView: View {
     
     //Environment objects
    // @EnvironmentObject var importer: Importer
-    @EnvironmentObject var updatter: AppModel
+    //@EnvironmentObject var updatter: AppModel
     @Environment(\.modelContext) private var modelContext
     
     @State var selection:NavItem? //= .AllQuotes

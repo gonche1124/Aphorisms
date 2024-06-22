@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 
 enum NavItem:Hashable, Identifiable, CustomStringConvertible {
@@ -62,21 +63,19 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
         return self
     }
     
-    //Returns the Entity
-//    var entity:NSEntityDescription{
-//        switch self {
-//        case .AllQuotes, .Favorites:
-//             Quote.entity()
-//        case .Authors:
-//             Author.entity()
-//        case .Themes:
-//             Theme.entity()
-//        case .tag:
-//             Tag.entity()
+  
+    
+    /// Returns a FetchedDescriptor
+    /// //(try? modelContext.fetchCount(FetchDescriptor<Quote>(predicate: #Predicate{$0.favorite == true}))) ?? 0)
+//    func fetchedDescriptor<T:PersistentModel>()-> FetchDescriptor<T> {
+//        switch self{
+//        case .AllQuotes:
+//            FetchDescriptor<Quote>()
 //        default:
-//             NSManagedObject.entity()
+//            FetchDescriptor<Quote>()
 //        }
 //    }
+    
 }
 
 

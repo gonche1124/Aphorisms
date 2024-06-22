@@ -25,3 +25,12 @@ import SwiftData
 #warning("The property \"derived\" on Tag:totalQuotes is unsupported in SwiftData.")
 
 }
+
+//MARK: - Predicates
+extension Tag {
+    
+    var allTags:FetchDescriptor<Tag>{
+        FetchDescriptor<Tag>()
+    }
+    
+}

@@ -78,9 +78,6 @@
     "Author Sort" : {
 
     },
-    "Author.Title" : {
-      "comment" : "Static entity title"
-    },
     "AuthorList.searchPrompt" : {
       "comment" : "prompt to for the search bar in the Author list",
       "localizations" : {
@@ -352,9 +349,6 @@
     "Quote" : {
       "comment" : "Static entity title"
     },
-    "Quote.Title" : {
-      "comment" : "Static entity title"
-    },
     "Quoteee" : {
 
     },
@@ -552,9 +546,6 @@
     "Tag Sort" : {
 
     },
-    "Tag.Title" : {
-      "comment" : "Static entity title"
-    },
     "TagBox.TotalTags: %lld" : {
       "comment" : "Title of the tag box with the number of total tags",
       "localizations" : {
@@ -628,9 +619,6 @@
     },
     "Theme Sort" : {
 
-    },
-    "Theme.Title" : {
-      "comment" : "Static entity title"
     },
     "Themes" : {
 

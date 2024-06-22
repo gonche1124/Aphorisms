@@ -13,7 +13,7 @@ struct AphorismsApp: App {
     
     //TODO: Add App VIEW Model
     
-    @State var updatter:AppModel = AppModel()
+    //@State var updatter:AppModel = AppModel()
     //@State var importer:Importer = Importer(context: PersistenceController.shared.importerContext)
         
     var body: some Scene {
