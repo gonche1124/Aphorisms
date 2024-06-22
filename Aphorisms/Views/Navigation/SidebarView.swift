@@ -12,9 +12,7 @@ struct SidebarView: View {
     
     @Binding var currentSelection:NavItem?
     @Environment(\.modelContext) private var modelContext
-    //@Environment(\.countMOC) private var countContext
-    @EnvironmentObject var updatter: AppModel
-    //@EnvironmentObject var importer:Importer
+    //@EnvironmentObject var updatter: AppModel
     
     //@State private var refreshingID = UUID()
     
@@ -24,26 +22,20 @@ struct SidebarView: View {
         
         List(selection:$currentSelection){
             Section("Library"){
+                ForEach(NavItem.libraryCases) { item in
+                    SidebarRow(item: item)
+                }
                 
-                //SidebarRow( NavItem.AllQuotes, totalF: Quote.totalElements(in: modelContext))
-                #warning("Move count to the SideRow definition")
-                SidebarRow( NavItem.AllQuotes, totalF: modelContext.safeCount(Quote.allQuotes))
-                
-                SidebarRow( NavItem.Authors, totalF: modelContext.safeCount(Author.allAuthors))
-                
-                SidebarRow( NavItem.Themes, totalF: modelContext.safeCount(Theme.allThemes))
-                
-                SidebarRow( NavItem.Favorites, totalF: modelContext.safeCount(Quote.favoriteQuotes))
-                                
                 #if os(iOS)
-                SidebarRow( NavItem.Search, totalF: 0)
+                SidebarRow(item: NavItem.Search)
+                //SidebarRow( NavItem.Search, totalF: 0)
                 #endif
                 
             }
     
             Section("Tags (\(tags.count))"){
                 ForEach(tags) { tag in
-                    SidebarRow(from: tag)
+                    SidebarRow(item: .tag(tag))
                         .contextMenu{
                             EntityContextMenu(actionItem:.tag(tag))
                         }

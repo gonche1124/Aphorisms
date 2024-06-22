@@ -15,4 +15,22 @@ extension ModelContext {
         return (try? self.fetchCount(descriptor)) ?? 0
     }
     
+    /// Returns the number of objects associated with each navItem or -1 if it is a new case.
+    func count(_ item:NavItem)->Int {
+        switch item {
+        case .AllQuotes:
+            self.safeCount(Quote.allQuotes)
+        case .Authors:
+            self.safeCount(Author.allAuthors)
+        case .Themes:
+            self.safeCount(Theme.allThemes)
+        case .Tags:
+            self.safeCount(Tag.allTags)
+        case .Favorites:
+            self.safeCount(Quote.favoriteQuotes)
+        default:
+            -1
+        }
+    }
+    
 }

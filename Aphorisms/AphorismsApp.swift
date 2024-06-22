@@ -50,7 +50,32 @@ struct AphorismsApp: App {
         #endif
     }
     
-    func loadDemoQuotes(){
+    func loadDemoQuotes() async {
+        
+        
+        guard let mc = try? ModelContainer(for: Quote.self, configurations: ModelConfiguration()) else {
+            fatalError("cant create MC")
+        }
+
+        
+        /// get URL.
+        guard let url = URL(string: "https://dummyjson.com/users") else {
+                   fatalError("There is a problem with the API URL")
+        }
+        
+        do{
+            let (data, _) = try await URLSession.shared.data(from: url)
+            let quotes = try! JSONDecoder().decode([Quote].self, from: data)
+            
+            //Register objects:
+            for quote in quotes {
+                mc.mainContext.insert(quote)
+            }
+        } catch {
+            print(error.localizedDescription)
+        }
+        
+        
         //background context
         //let backgroundContext = persistenceController.container.newBackgroundContext()
         //backgroundContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump

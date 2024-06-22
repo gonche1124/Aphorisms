@@ -29,7 +29,7 @@ import SwiftData
 //MARK: - Predicates
 extension Tag {
     
-    var allTags:FetchDescriptor<Tag>{
+    static var allTags:FetchDescriptor<Tag>{
         FetchDescriptor<Tag>()
     }
     

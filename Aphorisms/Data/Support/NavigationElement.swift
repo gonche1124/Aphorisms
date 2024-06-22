@@ -29,7 +29,14 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     }
     
     var title: String {
-        self.description
+        switch self {
+        case .AllQuotes, .Authors, .Favorites, .Themes, .Tags:
+            self.description
+        case .tag(let tag):
+            tag.unwrappedName
+        default:
+            "TBD"
+        }
     }
     
     var image: String {
@@ -54,27 +61,14 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     
     
     //Used to itertae over a subset of the cases
-//    static var libraryCases:[NavItem]{
-//        [.AllQuotes, .Authors, .Themes, .Favorites]
-//    }
+    static var libraryCases:[NavItem]{
+        [.AllQuotes, .Authors, .Themes, .Favorites]
+    }
     
     //identifiable conformance so it can be iterated in a ForEach loop.
     var id:Self{
         return self
     }
-    
-  
-    
-    /// Returns a FetchedDescriptor
-    /// //(try? modelContext.fetchCount(FetchDescriptor<Quote>(predicate: #Predicate{$0.favorite == true}))) ?? 0)
-//    func fetchedDescriptor<T:PersistentModel>()-> FetchDescriptor<T> {
-//        switch self{
-//        case .AllQuotes:
-//            FetchDescriptor<Quote>()
-//        default:
-//            FetchDescriptor<Quote>()
-//        }
-//    }
     
 }
 

@@ -6,41 +6,25 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct SidebarRow: View {
     
-    var title:String
-    var symbolName:String
-    var total:Int
-    var value:any Hashable
+    @Environment(\.modelContext) var context
+    
+    var item:NavItem
     
     var body: some View{
-        NavigationLink(value:value){
-            Label(title, systemImage: symbolName)
-                .badge(total)
+        NavigationLink(value:item){
+            Label(item.title, systemImage: item.image)
+                .badge(context.count(item))
         }
     }
 }
 
-extension SidebarRow{
-    
-    init(_ with:NavItem,  totalF:Int){
-        self.title = with.title
-        self.symbolName = with.image
-        self.total = totalF
-        self.value = with
-    }
-    
-    init(from tag:Tag){
-        self.title = tag.unwrappedNameHashtag
-        self.symbolName = "tag.fill"
-        self.total = 22//Int(tag.totalQuotes)
-        self.value = NavItem.tag(tag)
-    }
-}
 
 #Preview {
-    SidebarRow(NavItem.AllQuotes, totalF: 40)
+    SidebarRow(item:NavItem.AllQuotes)
         .padding()
         .frame(width: 300)
         //.border(.blue)
