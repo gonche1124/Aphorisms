@@ -11,10 +11,10 @@ import SwiftData
 
 
 @Model 
-public class Quote {
+public class Quote:Codable {
     
     //Variables
-    var authorName: String?
+    //var authorName: String?
     var favorite: Bool = false
     var quoteText: String
     var quoteTextFuzzy: String
@@ -24,14 +24,44 @@ public class Quote {
     @Relationship(inverse: \Tag.quotes) var tags: [Tag]?
     @Relationship(inverse: \Theme.quotes) var themes: [Theme]
     
+    //Derived Attributes:
+    var themeCount:Int{
+        self.themes.count
+    }
+    
+    var tagCount:Int{
+        self.tags?.count ?? 0
+    }
+    
     //Initalizers
     public init(quoteText: String, themes: [Theme] = []) {
         self.quoteText = quoteText
         self.themes = themes
         self.quoteTextFuzzy = quoteText.trimmingCharacters(in: .whitespacesAndNewlines)
-
     }
     
+    
+    //MARK: - Codable conformance:
+    enum CodingKeys:CodingKey {
+        case quoteText, quoteTextFuzzy, favorite, author, topic, tags
+    }
+    
+    required public init(from decoder:Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        quoteText = try container.decode(String.self, forKey: .quoteText)
+        quoteTextFuzzy = (try container.decode(String.self, forKey: .quoteText)).trimmingCharacters(in: .whitespacesAndNewlines)
+        favorite = false
+        author = try container.decode(Author.self, forKey: .author)
+        themes = [try container.decode(Theme.self, forKey: .topic)]
+        tags = try container.decode([Tag].self, forKey:.tags)
+    }
+    
+    public func encode(to encoder:Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(quoteText, forKey: .quoteText)
+        try container.encode(favorite, forKey: .favorite)
+        
+    }
 
 #warning("The property \"derived\" on Quote:authorName is unsupported in SwiftData.")
 

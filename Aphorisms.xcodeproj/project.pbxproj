@@ -170,6 +170,7 @@
 			membershipExceptions = (
 				Author.swift,
 				"Model Support/ModelContext+Extension.swift",
+				"Model Support/Quote+Extension.swift",
 				Quote.swift,
 				Tag.swift,
 				Theme.swift,

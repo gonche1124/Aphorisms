@@ -24,10 +24,13 @@ struct AphorismsApp: App {
             #else
                 SplitView()
                     .modelContainer(for: Quote.self)
+                    .onAppear(){
+                        Task{
+                            await loadDemoQuotes()
+                        }
+                        
+                    }
             #endif
-//                    .onAppear(){
-//                        //loadDemoQuotes()
-//                    }
         }
         
 //        .environment(\.managedObjectContext, persistenceController.container.viewContext)
@@ -57,20 +60,24 @@ struct AphorismsApp: App {
             fatalError("cant create MC")
         }
 
-        
-        /// get URL.
-        guard let url = URL(string: "https://dummyjson.com/users") else {
-                   fatalError("There is a problem with the API URL")
+        guard let asset = NSDataAsset(name: "AZQuotes100") else {
+            fatalError("Missing data asset: AZQuotes100")
         }
         
+        /// get URL.
+//        guard let url = URL(string: "https://dummyjson.com/users") else {
+//                   fatalError("There is a problem with the API URL")
+//        }
+        
         do{
-            let (data, _) = try await URLSession.shared.data(from: url)
-            let quotes = try! JSONDecoder().decode([Quote].self, from: data)
+            //let (data, _) = try await URLSession.shared.data(from: url)
+            let quotes = try! JSONDecoder().decode([Quote].self, from: asset.data)
             
             //Register objects:
             for quote in quotes {
                 mc.mainContext.insert(quote)
             }
+            try mc.mainContext.save()
         } catch {
             print(error.localizedDescription)
         }
