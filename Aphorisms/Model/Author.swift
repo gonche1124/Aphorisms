@@ -18,6 +18,11 @@ protocol UpdateName{
 
 @Model final public class Author:Codable {
     
+    
+    //Index and uniqueness
+    //#Index<Author>([\.name], [\.nameFuzzy])
+    //#Unique<Author>([\.nameFuzzy])
+    
     // Attributes
     var name: String
     var nameFuzzy: String
