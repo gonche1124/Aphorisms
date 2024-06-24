@@ -29,6 +29,8 @@ extension ModelContext {
             self.safeCount(Tag.allTags)
         case .Favorites:
             self.safeCount(Quote.favoriteQuotes)
+        case .tag(let tag):
+            tag.totalQuotes
         default:
             -1
         }

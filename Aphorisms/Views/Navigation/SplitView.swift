@@ -10,20 +10,25 @@ import SwiftUI
 struct SplitView: View {
     
     //Environment objects
-   // @EnvironmentObject var importer: Importer
-    //@EnvironmentObject var updatter: AppModel
     @Environment(\.modelContext) private var modelContext
     
-    @State var selection:NavItem? //= .AllQuotes
+    @State var selectedNavItem:NavItem? //= .AllQuotes
     @State private var columnVisibility = NavigationSplitViewVisibility.automatic
        
     var body: some View {
         
         NavigationSplitView(columnVisibility: $columnVisibility){
-            SidebarView(currentSelection: $selection) 
+            SidebarView(currentSelection: $selectedNavItem)
                 .navigationSplitViewColumnWidth(min: 150, ideal: 250, max: 450)
         } detail: {
-            StackView(selectedSideItem: $selection)
+            StackView(selectedSideItem: $selectedNavItem)
+        }
+        .onAppear {
+            // Hot fix for error message on comand line.
+            Task { @MainActor in
+                try await Task.sleep(for: .seconds(0.05))
+                selectedNavItem = .AllQuotes
+            }
         }
 #warning("Fix")
 //        .toolbar{
@@ -77,9 +82,9 @@ struct SplitView: View {
     }
     
     ///rollback unsaved changes
-    func onDismiss(){
-        modelContext.rollback()
-    }
+//    func onDismiss(){
+//        modelContext.rollback()
+//    }
 }
 
 

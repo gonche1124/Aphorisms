@@ -29,7 +29,7 @@ struct StackView: View {
                     case .Themes:
                         TopicList()
                     case .tag(let tag):
-                        QuoteList(tag.quotePredicate, title: tag.unwrappedName)
+                        QuoteList(tag.quotePredicate, title: tag.name)
                     case .FilteredQuotes(let predicate):
                         QuoteList(predicate)
                     case .Favorites:

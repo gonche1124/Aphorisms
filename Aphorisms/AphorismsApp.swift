@@ -26,7 +26,10 @@ struct AphorismsApp: App {
                     .modelContainer(for: Quote.self)
                     .onAppear(){
                         Task{
-                            await loadDemoQuotes()
+                            if true {
+                                await loadDemoQuotes()
+                            }
+                            
                         }
                         
                     }
@@ -55,7 +58,6 @@ struct AphorismsApp: App {
     
     func loadDemoQuotes() async {
         
-        
         guard let mc = try? ModelContainer(for: Quote.self, configurations: ModelConfiguration()) else {
             fatalError("cant create MC")
         }
@@ -63,11 +65,6 @@ struct AphorismsApp: App {
         guard let asset = NSDataAsset(name: "AZQuotes100") else {
             fatalError("Missing data asset: AZQuotes100")
         }
-        
-        /// get URL.
-//        guard let url = URL(string: "https://dummyjson.com/users") else {
-//                   fatalError("There is a problem with the API URL")
-//        }
         
         do{
             //let (data, _) = try await URLSession.shared.data(from: url)

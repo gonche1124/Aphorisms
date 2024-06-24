@@ -14,7 +14,7 @@ struct QuoteList: View {
     @Environment(\.modelContext) private var modelContext
     
     // env objects
-    @EnvironmentObject var updatter: AppModel
+    //@EnvironmentObject var updatter: AppModel
 
     @Query(sort:\Quote.quoteText, order:.forward)
     var quotes:[Quote]
@@ -52,7 +52,6 @@ struct QuoteList: View {
                             .frame(maxWidth: .infinity)
                     }
                     .padding()
-                    //.border(.red)
                 }
                 .contextMenu{ QuoteActions(quote: item) }
                 .listRowSeparator(.hidden)
@@ -79,6 +78,10 @@ struct QuoteList: View {
 
 //Actions and inits
 extension QuoteList{
+    
+    
+    
+    
     
     /// initialier based on a predicate. and a title
     init(_ predicate:NSPredicate = NSPredicate(value: true), title:String? = nil){

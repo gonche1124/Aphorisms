@@ -12,6 +12,11 @@ import SwiftData
 
 @Model public class Tag: Codable {
     
+    //Index and uniqueness
+    #Index<Tag>([\.name], [\.nameFuzzy])
+    #Unique<Tag>([\.nameFuzzy])
+    
+    
     //Attributes
     var name: String
     var nameFuzzy: String
@@ -55,6 +60,16 @@ extension Tag {
     
     static var allTags:FetchDescriptor<Tag>{
         FetchDescriptor<Tag>()
+    }
+    
+    var quotesFetchDescriptor:FetchDescriptor<Quote>{
+        FetchDescriptor<Quote>(predicate: self.quotesPredicate, sortBy:[SortDescriptor(\Quote.quoteText)])
+    }
+    
+    var quotesPredicate:Predicate<Quote>{
+        return #Predicate<Quote>{ quote in
+            quote.tags?.contains(self) ?? false
+        }
     }
     
 }

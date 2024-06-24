@@ -12,6 +12,11 @@ import SwiftData
 
 @Model public class Theme: Codable {
     
+    //Index and uniqueness
+    #Index<Theme>([\.name], [\.nameFuzzy])
+    #Unique<Theme>([\.nameFuzzy])
+    
+    //Attributes
     var name: String
     var nameFuzzy: String
     var quotes: [Quote]?
@@ -56,6 +61,16 @@ extension Theme {
     
     static var allThemes:FetchDescriptor<Theme>{
         FetchDescriptor<Theme>()
+    }
+    
+    var quotesFetchDescriptor:FetchDescriptor<Quote>{
+        FetchDescriptor<Quote>(predicate: self.quotesPredicate, sortBy:[SortDescriptor(\Quote.quoteText)])
+    }
+    
+    var quotesPredicate:Predicate<Quote>{
+        return #Predicate<Quote>{ quote in
+            quote.themes.contains(self)
+        }
     }
     
 }

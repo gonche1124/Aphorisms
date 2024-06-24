@@ -20,8 +20,8 @@ protocol UpdateName{
     
     
     //Index and uniqueness
-    //#Index<Author>([\.name], [\.nameFuzzy])
-    //#Unique<Author>([\.nameFuzzy])
+    #Index<Author>([\.name], [\.nameFuzzy])
+    #Unique<Author>([\.nameFuzzy])
     
     // Attributes
     var name: String
@@ -66,6 +66,16 @@ extension Author {
     
     static var allAuthors:FetchDescriptor<Author>{
         FetchDescriptor<Author>()
+    }
+    
+    var quotesFetchDescriptor:FetchDescriptor<Quote>{
+        FetchDescriptor<Quote>(predicate: self.quotesPredicate, sortBy:[SortDescriptor(\Quote.quoteText)])
+    }
+    
+    var quotesPredicate:Predicate<Quote>{
+        return #Predicate<Quote>{ quote in
+            quote.author == self
+        }
     }
 }
 

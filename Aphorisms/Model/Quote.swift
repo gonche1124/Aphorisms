@@ -13,6 +13,10 @@ import SwiftData
 @Model 
 public class Quote:Codable {
     
+    //Index and uniqueness
+    #Index<Quote>([\.quoteText], [\.quoteTextFuzzy], [\.favorite])
+    #Unique<Quote>([\.quoteTextFuzzy])
+    
     //Variables
     //var authorName: String?
     var favorite: Bool = false

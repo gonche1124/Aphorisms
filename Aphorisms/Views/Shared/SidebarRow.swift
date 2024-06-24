@@ -19,6 +19,12 @@ struct SidebarRow: View {
             Label(item.title, systemImage: item.image)
                 .badge(context.count(item))
         }
+        .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave)) { noti in
+            print("😀 \(#function) didSave from ModelContext")
+        }
+//        .onReceive(NotificationCenter.default.publisher(for: .NSManagedObjectContextDidSave)){ noti in
+//            print("😀 \(#function) didSave from Core Data")
+//        }
     }
 }
 
