@@ -61,23 +61,7 @@ protocol UpdateName{
 
 }
 
-//MARK: - Predicates
-extension Author {
-    
-    static var allAuthors:FetchDescriptor<Author>{
-        FetchDescriptor<Author>()
-    }
-    
-    var quotesFetchDescriptor:FetchDescriptor<Quote>{
-        FetchDescriptor<Quote>(predicate: self.quotesPredicate, sortBy:[SortDescriptor(\Quote.quoteText)])
-    }
-    
-    var quotesPredicate:Predicate<Quote>{
-        return #Predicate<Quote>{ quote in
-            quote.author == self
-        }
-    }
-}
+
 
 
 

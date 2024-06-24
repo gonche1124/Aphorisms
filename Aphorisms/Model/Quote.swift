@@ -72,16 +72,4 @@ public class Quote:Codable {
 }
 
 
-//MARK: - Predicates
-extension Quote {
-    
-    static var allQuotes:FetchDescriptor<Quote>{
-        FetchDescriptor<Quote>()
-    }
-    
-    /// FetchedDescriptor for all quotes that are favorites.
-    static var favoriteQuotes:FetchDescriptor<Quote>{
-        FetchDescriptor<Quote>(predicate: #Predicate{$0.favorite == true})
-    }
-    
-}
+

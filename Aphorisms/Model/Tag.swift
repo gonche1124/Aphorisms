@@ -55,21 +55,4 @@ import SwiftData
 
 }
 
-//MARK: - Predicates
-extension Tag {
-    
-    static var allTags:FetchDescriptor<Tag>{
-        FetchDescriptor<Tag>()
-    }
-    
-    var quotesFetchDescriptor:FetchDescriptor<Quote>{
-        FetchDescriptor<Quote>(predicate: self.quotesPredicate, sortBy:[SortDescriptor(\Quote.quoteText)])
-    }
-    
-    var quotesPredicate:Predicate<Quote>{
-        return #Predicate<Quote>{ quote in
-            quote.tags?.contains(self) ?? false
-        }
-    }
-    
-}
+

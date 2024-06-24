@@ -56,21 +56,4 @@ import SwiftData
 }
 
 
-//MARK: - Predicates
-extension Theme {
-    
-    static var allThemes:FetchDescriptor<Theme>{
-        FetchDescriptor<Theme>()
-    }
-    
-    var quotesFetchDescriptor:FetchDescriptor<Quote>{
-        FetchDescriptor<Quote>(predicate: self.quotesPredicate, sortBy:[SortDescriptor(\Quote.quoteText)])
-    }
-    
-    var quotesPredicate:Predicate<Quote>{
-        return #Predicate<Quote>{ quote in
-            quote.themes.contains(self)
-        }
-    }
-    
-}
+

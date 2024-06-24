@@ -12,12 +12,9 @@ struct QuoteList: View {
     
     /// Environment Variables
     @Environment(\.modelContext) private var modelContext
-    
-    // env objects
-    //@EnvironmentObject var updatter: AppModel
 
-    @Query(sort:\Quote.quoteText, order:.forward)
-    var quotes:[Quote]
+    //@Query(sort:\Quote.quoteText, order:.forward)
+    @Query var quotes:[Quote]
     
     @State private var searchString = ""
     
@@ -64,7 +61,7 @@ struct QuoteList: View {
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         //.navigationBarTitleDisplayMode(.inline)
         #else
-        .navigationSubtitle("Implement")//(Quote.countOfTotal(in: modelContext, entityList: quotes, preFiltered: basePredicate))
+        .navigationSubtitle("Showing \(quotes.count) quotes")  //(Quote.countOfTotal(in: modelContext, entityList: quotes, preFiltered: basePredicate))
         #endif
         //.searchable(text: $searchText, prompt: "Search for Quotes")
         .onChange(of: searchString){
@@ -79,26 +76,16 @@ struct QuoteList: View {
 //Actions and inits
 extension QuoteList{
     
-    
-    
-    
-    
-    /// initialier based on a predicate. and a title
-    init(_ predicate:NSPredicate = NSPredicate(value: true), title:String? = nil){
-        
-        ///Custom fetch request to optimize the UI and dont fetch unnecesary queries
-//        let sort = SortDescriptor(\Quote.quoteText)
-//        let request = Quote.fetchRequest()
-//        request.predicate = predicate
-//        request.propertiesToFetch = ["quoteText", "favorite", "authorName"]
-//        request.sortDescriptors = [NSSortDescriptor(sort)]
-//        request.fetchBatchSize = 100
-//        let fr = FetchRequest(fetchRequest: request, animation: .default)
-        
-        self.basePredicate = predicate
-        
-        //self._quotes = fr
+    /// initiates the view based on a SwifdtData predicate.
+    init(predicate: Predicate<Quote>){
+        _quotes = Query(filter: predicate, animation: .default)
     }
+    
+    /// initiates the view based on a SwifdtData FetchedDescriptor.
+    init(fetchDescriptor: FetchDescriptor<Quote>){
+        _quotes = Query(fetchDescriptor, animation: .default)
+    }
+    
     
     /// Returns the mixed Predicate or the base depending on the search string
     func updatePredicate(){

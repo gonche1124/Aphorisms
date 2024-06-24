@@ -9,9 +9,68 @@ import SwiftUI
 import SwiftData
 
 
-enum NavItem:Hashable, Identifiable, CustomStringConvertible {
+enum NavItem: Identifiable, CustomStringConvertible {
     
-    case AllQuotes, Favorites, Authors, Themes, tag(Tag), FilteredQuotes(NSPredicate), Search, Tags
+    case AllQuotes, Favorites, Authors, Themes, tag(Tag), FilteredQuotes(Predicate<Quote>), Search, Tags
+    
+}
+
+
+
+
+extension NavItem:Hashable {}
+
+/// Equatable Conformance
+//extension NavItem:Equatable{
+//    static func == (lhs: NavItem, rhs: NavItem) -> Bool {
+//      
+//        
+//        switch (lhs, rhs) {
+//        case (.FilteredQuotes(let lPred),.FilteredQuotes(let rPred)):
+//            return lPred.description == rPred.description
+//        case (.AllQuotes, _):
+//            <#code#>
+//        case (.Favorites, _):
+//            <#code#>
+//        case (.Authors, _):
+//            <#code#>
+//        case (.Themes, _):
+//            <#code#>
+//        case (.tag(_), _):
+//            <#code#>
+//        case (.Search, _):
+//            <#code#>
+//        case (.Tags, _):
+//            <#code#>
+//        case (_, .AllQuotes):
+//            <#code#>
+//        case (_, .Favorites):
+//            <#code#>
+//        case (_, .Authors):
+//            <#code#>
+//        case (_, .Themes):
+//            <#code#>
+//        case (_, .tag(_)):
+//            <#code#>
+//        case (_, .Search):
+//            <#code#>
+//        case (_, .Tags):
+//            <#code#>
+//        }
+//        
+//    }
+//}
+
+
+
+extension NavItem {
+    
+    //identifiable conformance so it can be iterated in a ForEach loop.
+    var id:Self{
+        return self
+    }
+    
+    
     
     /// CustomStringConvertible conformance
     var description: String {
@@ -63,11 +122,6 @@ enum NavItem:Hashable, Identifiable, CustomStringConvertible {
     //Used to itertae over a subset of the cases
     static var libraryCases:[NavItem]{
         [.AllQuotes, .Authors, .Themes, .Favorites]
-    }
-    
-    //identifiable conformance so it can be iterated in a ForEach loop.
-    var id:Self{
-        return self
     }
     
 }

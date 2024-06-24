@@ -23,17 +23,19 @@ struct StackView: View {
                 if let selection = selectedSideItem{
                     switch selection {
                     case .AllQuotes:
-                        QuoteList(NSPredicate(value: true), title: "aa")
+                        QuoteList(predicate: Quote.allQuotesPredicate)
                     case .Authors:
                         AuthorList()
                     case .Themes:
                         TopicList()
                     case .tag(let tag):
-                        QuoteList(tag.quotePredicate, title: tag.name)
+                        QuoteList(predicate: tag.quotesPredicate)
+                        //QuoteList(tag.quotePredicate, title: tag.name)
                     case .FilteredQuotes(let predicate):
-                        QuoteList(predicate)
+                        QuoteList(predicate:predicate)
                     case .Favorites:
-                        QuoteList(NSPredicate(format: "favorite == true"))
+                        QuoteList(predicate: Quote.favoritesPredicate)
+                        //QuoteList(NSPredicate(format: "favorite == true"))
                     case .Search:
                         SearchresultsView()
                     case .Tags:
