@@ -64,7 +64,7 @@ struct AuthorList: View {
             updatePredicate()
         }
         .navigationDestination(for: Author.self){ author in
-            QuoteList(author.quotePredicate, title:author.unwrappedName)
+            QuoteList(predicate:author.quotesPredicate, title:author.name)
         }
     }
     

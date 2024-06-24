@@ -519,6 +519,9 @@
     "Show_Tags" : {
 
     },
+    "Showing %lld quotes" : {
+
+    },
     "Splitview.searchPrompt" : {
       "comment" : "prompt for the main searchbar",
       "extractionState" : "stale",

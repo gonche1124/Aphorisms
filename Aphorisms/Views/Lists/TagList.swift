@@ -57,7 +57,7 @@ struct TagList: View {
             updatePredicate()
         }
         .navigationDestination(for: Theme.self){ topic in
-            QuoteList(topic.quotePredicate, title: topic.unwrappedName)
+            QuoteList(predicate:topic.quotesPredicate, title: topic.unwrappedName)
         }
     }
     

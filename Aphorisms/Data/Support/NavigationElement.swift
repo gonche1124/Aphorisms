@@ -9,69 +9,26 @@ import SwiftUI
 import SwiftData
 
 
-enum NavItem: Identifiable, CustomStringConvertible {
+enum NavItem {
     
     case AllQuotes, Favorites, Authors, Themes, tag(Tag), FilteredQuotes(Predicate<Quote>), Search, Tags
     
 }
 
-
-
-
+// MARK: - Hashable
 extension NavItem:Hashable {}
 
-/// Equatable Conformance
-//extension NavItem:Equatable{
-//    static func == (lhs: NavItem, rhs: NavItem) -> Bool {
-//      
-//        
-//        switch (lhs, rhs) {
-//        case (.FilteredQuotes(let lPred),.FilteredQuotes(let rPred)):
-//            return lPred.description == rPred.description
-//        case (.AllQuotes, _):
-//            <#code#>
-//        case (.Favorites, _):
-//            <#code#>
-//        case (.Authors, _):
-//            <#code#>
-//        case (.Themes, _):
-//            <#code#>
-//        case (.tag(_), _):
-//            <#code#>
-//        case (.Search, _):
-//            <#code#>
-//        case (.Tags, _):
-//            <#code#>
-//        case (_, .AllQuotes):
-//            <#code#>
-//        case (_, .Favorites):
-//            <#code#>
-//        case (_, .Authors):
-//            <#code#>
-//        case (_, .Themes):
-//            <#code#>
-//        case (_, .tag(_)):
-//            <#code#>
-//        case (_, .Search):
-//            <#code#>
-//        case (_, .Tags):
-//            <#code#>
-//        }
-//        
-//    }
-//}
 
-
-
-extension NavItem {
-    
-    //identifiable conformance so it can be iterated in a ForEach loop.
+// MARK: - Identifiable
+extension NavItem: Identifiable {
+   
     var id:Self{
         return self
     }
-    
-    
-    
+}
+
+//MARK: - CustomStringConvertible
+extension NavItem: CustomStringConvertible {
     /// CustomStringConvertible conformance
     var description: String {
         switch self {
@@ -86,6 +43,10 @@ extension NavItem {
             String("NavItem.TBD")
         }
     }
+}
+
+
+extension NavItem {
     
     var title: String {
         switch self {

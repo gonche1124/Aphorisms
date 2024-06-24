@@ -33,9 +33,9 @@ extension Author{
 //    }
     
     //Returns the predicate that fetches all quotes with the given Theme
-    var quotePredicate:NSPredicate{
-        NSPredicate(format: "author.name == %@", unwrappedName)
-    }
+//    var quotePredicate:NSPredicate{
+//        NSPredicate(format: "author.name == %@", unwrappedName)
+//    }
     
     /// returns a struct
     var authorStruct:AuthorStruct{

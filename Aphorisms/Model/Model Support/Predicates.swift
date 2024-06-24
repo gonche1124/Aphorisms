@@ -33,8 +33,8 @@ extension Author {
     }
     
     var quotesPredicate:Predicate<Quote>{
-        return #Predicate<Quote>{ quote in
-            quote.author == self
+        #Predicate<Quote>{ quote in
+            (quote.author?.nameFuzzy) ?? "" == self.nameFuzzy
         }
     }
 }
