@@ -171,7 +171,6 @@
 				Author.swift,
 				"Model Support/ModelContext+Extension.swift",
 				"Model Support/Predicates.swift",
-				"Model Support/Quote+Extension.swift",
 				"Model Support/SampleData.swift",
 				Quote.swift,
 				Tag.swift,

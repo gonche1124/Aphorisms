@@ -15,7 +15,6 @@ import SwiftData
 struct AuthorList: View {
     
     @Environment(\.modelContext) private var modelContext
-    @EnvironmentObject var appModel: AppModel
     
     @Query(sort: \Author.name, order:.forward)
     var authors:[Author]
@@ -37,22 +36,24 @@ struct AuthorList: View {
             #endif
             
             //All Authors
-            ForEach(authors){ author in
+            ForEach(filteredAuthors){ author in
                 NavigationLink(value: author){
-                    RelationshipRow(coreEntity: author)
+                    AuthorRow(for: author)
                         .contextMenu{
                             EntityContextMenu(actionItem: .author(author))
                         }
                 }
             }
         }
-        .listStyle(.plain)
+        //.listStyle(.bordered)
+        //.listStyle(.plain)
         .navigationTitle(title)
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
         #else
         
-        .navigationSubtitle("To Implement")//(Author.countOfTotal(in: ModelContext, entityList: authors))
+        .navigationSubtitle(subtitle)
+        .searchable(text: $searchString, placement: .toolbar, prompt: searchPrompt)
         #endif
         .overlay{
             //Empty results
@@ -60,58 +61,55 @@ struct AuthorList: View {
                 NoContentView<Author>(searchString: searchString)
             }
         }
-        .onChange(of:searchString){
-            updatePredicate()
-        }
         .navigationDestination(for: Author.self){ author in
             QuoteList(predicate:author.quotesPredicate, title:author.name)
         }
     }
     
-    /// initialier to format the predciate
-//    init(){
-//        let request = Author.fetchRequest()
-//        request.propertiesToFetch = ["name", "totalQuotes"]
-//        request.relationshipKeyPathsForPrefetching = ["quotes.themes"]
-//        request.sortDescriptors = [NSSortDescriptor(keyPath: \Author.name, ascending: false)]
-//        request.fetchBatchSize = 100
-//        let fr = FetchRequest(fetchRequest: request, animation: .default)
-//        self._authors = fr
-//    }
-        
-    /// Returns the mixed Predicate or the base depending on the search string
-    func updatePredicate(){
-        #warning("Update predicate for SwiftData")
-//        if searchString.isEmpty {
-//            authors.nsPredicate = NSPredicate(value: true)
-//        }else{
-//            let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
-//            authors.nsPredicate = newPredicate
-//        }
+    /// Filtrerd list based on string.
+    var filteredAuthors:[Author] {
+        guard !searchString.isEmpty else { return authors}
+        return authors.filter{$0.unwrappedFuzzy.localizedStandardContains(searchString)}
     }
-}
-
-struct RelationshipCell:View{
     
-    var author:Author
-    
-    var body: some View{
-        LabeledContent{
-            Text((author.quotes?.count ?? 0).formatted(.number))
-        } label:{
-            Text(author.unwrappedName)
-            Text(author.themeList.map{$0.unwrappedName}.formatted(.listWrapped2(5)))
+    /// Displays the total number of authors shown on screen.
+    var subtitle:String{
+        #warning("Rethink in a more efficient way")
+        if authors.count == 0 {
+            return ""
+        }
+        
+        if authors.count == filteredAuthors.count {
+            return "Showing all \(authors.count) authors"
+        } else {
+            return "Showing \(filteredAuthors.count) out of the \(authors.count) authors"
         }
     }
 }
 
+//MARK: -
+private struct AuthorRow:View{
+    
+    var author:Author
+    
+    var body:some View{
+        LabeledContent{
+            Text((author.totalQuotes).formatted(.number))
+        } label:{
+            Text(author.name)
+            Text(author.themeList.map{$0.name}.formatted(.listWrapped2(5)))
+        }
+    }
+    
+    init(for author: Author) {
+        self.author = author
+    }
+}
 
 //MARK: - Preview
-#warning("Fix preview")
-//#Preview{
-//    let moc = PersistenceController.preview.container.viewContext
-//    return NavigationStack{
-//                AuthorList()
-//            }
-//            .environment(\.managedObjectContext, moc)
-//}
+#Preview(traits: .sampleData){
+    NavigationStack{
+        AuthorList()
+    }
+    
+}

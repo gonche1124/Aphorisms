@@ -91,7 +91,10 @@ extension Theme {
     
     var quotesPredicate:Predicate<Quote>{
         return #Predicate<Quote>{ quote in
-            quote.themes.contains(self)
+            //quote.themes.contains(self)
+            quote.themes.contains {
+                $0.nameFuzzy == self.nameFuzzy
+            }
         }
     }
     

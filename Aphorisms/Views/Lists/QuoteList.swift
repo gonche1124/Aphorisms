@@ -77,7 +77,7 @@ struct QuoteList: View {
 extension QuoteList{
     
     /// initiates the view based on a SwifdtData predicate.
-    init(predicate: Predicate<Quote>, title:String = ""){
+    init(predicate: Predicate<Quote>, title:String = "Quotes"){
         _quotes = Query(filter: predicate, animation: .default)
         self.title = title
     }
