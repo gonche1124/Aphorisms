@@ -53,35 +53,33 @@ struct TopicList: View {
                 NoContentView<Theme>(searchString: searchString)
             }
         }
-        .onChange(of: searchString){
-            updatePredicate()
-        }
+        
         .navigationDestination(for: Theme.self){ topic in
             QuoteList(predicate: topic.quotesPredicate, title: topic.name)
         }
     }
     
-    /// initialier to format the predciate
-//    init(){
-//        let request = Theme.fetchRequest()
-//        request.propertiesToFetch = ["name", "totalQuotes"]
-//        request.relationshipKeyPathsForPrefetching = ["quotes.authors"]
-//        request.sortDescriptors = [NSSortDescriptor(keyPath: \Theme.name, ascending: true)]
-//        request.fetchBatchSize = 100
-//        let fr = FetchRequest(fetchRequest: request, animation: .default)
-//        self._topics = fr
-//    }
-    
-    /// Returns the mixed Predicate or the base depending on the search string
-    func updatePredicate(){
-#warning("Implement")
-//        if searchString.isEmpty {
-//            topics.nsPredicate = NSPredicate(value: true)
-//        }else{
-//            let newPredicate = NSPredicate(format: "name CONTAINS[cd] %@", searchString)
-//            topics.nsPredicate = newPredicate
-//        }
+    /// Filtrerd list based on string.
+    var filteredTopics:[Theme] {
+        guard !searchString.isEmpty else { return topics}
+        return topics.filter{$0.unwrappedFuzzy.localizedStandardContains(searchString)}
     }
+    
+    /// Displays the total number of authors shown on screen.
+    var subtitle:String{
+        #warning("Rethink in a more efficient way")
+        if topics.count == 0 {
+            return ""
+        }
+        
+        if topics.count == filteredTopics.count {
+            return "Showing all \(topics.count) authors"
+        } else {
+            return "Showing \(filteredTopics.count) out of the \(topics.count) authors"
+        }
+    }
+
+    
 }
 
 
