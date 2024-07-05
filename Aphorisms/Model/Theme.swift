@@ -55,5 +55,13 @@ import SwiftData
 
 }
 
+extension Theme{
+    
+    //Returns the list aof associated themes.
+    var authorList:[Author]{
+        self.quotes?.compactMap{$0.author}.uniqued().map{$0} ?? []
+    }
+}
+
 
 

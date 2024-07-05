@@ -20,9 +20,9 @@ extension Author{
     }
     
     ///Unique list of Themes
-    var themeList:[Theme]{
-        self.quotes?.flatMap{$0.themes}.uniqued().map{$0} ?? []
-    }
+//    var themeList:[Theme]{
+//        self.quotes?.flatMap{$0.themes}.uniqued().map{$0} ?? []
+//    }
     
     /// Initializer from a Struct
 //    convenience init(fromStruct:AuthorStruct, in context:NSManagedObjectContext) {

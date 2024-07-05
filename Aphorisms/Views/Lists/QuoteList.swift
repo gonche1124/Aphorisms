@@ -23,7 +23,7 @@ struct QuoteList: View {
     var title:String = String(localized: "QuoteList.Title", comment: "Title for the Quote List view")
     private var searchPrompt:String = String(localized:"QuoteList.searchPrompt",comment: "prompto for the search bar in the Quote list")
     
-    private var basePredicate :NSPredicate = NSPredicate(value: true)
+    //private var basePredicate :NSPredicate = NSPredicate(value: true)
     
     var body: some View {
         List{

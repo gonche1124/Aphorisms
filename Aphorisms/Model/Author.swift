@@ -72,3 +72,13 @@ extension Author: UpdateName {
         self.setValue(forKey: \.name, to: name)
     }
 }
+
+extension Author {
+    
+    //Returns the list aof associated themes.
+    var themeList:[Theme]{
+        self.quotes?.flatMap{$0.themes}.uniqued().map{$0} ?? []
+    }
+    
+}
+

@@ -11,7 +11,7 @@ import SwiftData
 struct TopicList: View {
     
     @Environment(\.modelContext) private var modelContext
-    @EnvironmentObject var appModel: AppModel
+    //@EnvironmentObject var appModel: AppModel
     
     @Query(sort:\Theme.name, order: .forward) var topics:[Theme]
     
@@ -34,14 +34,19 @@ struct TopicList: View {
             
             //All Themes
             ForEach(topics){ theme in
+                NavigationLink(value:theme){
+                    ThemeRow(for: theme)
+                }
+                .contextMenu{
+                    EntityContextMenu(actionItem: .topic(theme))
+                }
+                
                 NavigationLink(value: theme){
                   RelationshipRow(coreEntity: theme)
-                }.contextMenu{
-                    EntityContextMenu(actionItem: .topic(theme))
                 }
             }
         }
-        .listStyle(.plain)
+        //.listStyle(.grouped)
         .navigationTitle(title)
         #if os(iOS)
         .searchable(text: $searchString, placement: .navigationBarDrawer, prompt: searchPrompt)
@@ -78,22 +83,34 @@ struct TopicList: View {
             return "Showing \(filteredTopics.count) out of the \(topics.count) authors"
         }
     }
+}
 
+//MARK: -
+private struct ThemeRow:View{
     
+    var topic:Theme
+    
+    var body:some View{
+        LabeledContent{
+            Text((topic.total).formatted(.number))
+        } label:{
+            Text(topic.name)
+            Text(topic.authorList.map{$0.name}.formatted(.listWrapped2(5)))
+        }
+    }
+    
+    init(for topic: Theme) {
+        self.topic = topic
+    }
+}
+
+//MARK: - Preview
+#Preview(traits: .sampleData){
+    NavigationStack{
+        TopicList()
+    }
 }
 
 
-//MARK: - Preview
-#warning("Fix Preview")
-//#Preview {
-//
-//    let moc = PersistenceController.preview.container.viewContext
-//    
-//    return NavigationStack{
-//        TopicList()
-//            .environment(\.managedObjectContext, moc)
-//    }
-//    
-//}
 
 

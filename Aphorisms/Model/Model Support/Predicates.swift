@@ -71,11 +71,30 @@ extension Tag {
         FetchDescriptor<Quote>(predicate: self.quotesPredicate, sortBy:[SortDescriptor(\Quote.quoteText)])
     }
     
+    /// This thros an error, SwiftData nt ready yet???
     var quotesPredicate:Predicate<Quote>{
+        
+       
+        
         return #Predicate<Quote>{ quote in
-            quote.tags?.contains(self) ?? false
+            
+        
+            //newE.evaluate(quote).contains{$0 == self.nameFuzzy}
+            
+            if let tagArray = quote.tags {
+                tagArray.contains{
+                    $0.nameFuzzy == self.nameFuzzy
+                }
+            } else {
+                false
+            }
+           // quote.tags.flatMap{ $0.contains{$0.nameFuzzy == self.nameFuzzy}} ?? false
         }
     }
+    
+//    var quoteListID:[Quote]{
+//        self.quoteList
+//    }
 }
 
 //MARK: -
@@ -89,9 +108,9 @@ extension Theme {
         FetchDescriptor<Quote>(predicate: self.quotesPredicate, sortBy:[SortDescriptor(\Quote.quoteText)])
     }
     
+    /// Predicate for all the quotes that contain a theme.
     var quotesPredicate:Predicate<Quote>{
         return #Predicate<Quote>{ quote in
-            //quote.themes.contains(self)
             quote.themes.contains {
                 $0.nameFuzzy == self.nameFuzzy
             }

@@ -21,10 +21,10 @@ extension Theme{
     }
     
     ///Unique list of Themes
-    var authorList:[Author]{
-        let quoteSet =  quotes as? Set<Quote> ?? []
-        return quoteSet.compactMap{$0.author}.uniqued().map{$0}
-    }
+//    var authorList:[Author]{
+//        let quoteSet =  quotes as? Set<Quote> ?? []
+//        return quoteSet.compactMap{$0.author}.uniqued().map{$0}
+//    }
     
     /// Initializer from a Struct
 //    convenience init(fromStruct:ThemeStruct, in context:NSManagedObjectContext) {
